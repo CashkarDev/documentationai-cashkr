@@ -18,6 +18,7 @@ Stage and main have diverged. A feature reaches prod through a separate PR to `m
 | Feature | Area | Stage PR | Prod |
 |---|---|---|---|
 | Sell together list + `groupId` | Customer | #573 | No |
+| Sell together `groupId` in vendor APIs + ownership check | Vendor + Customer | #607 (open) | No |
 | My devices + bill upload | Customer | #574, #589, #591 | No |
 | Download my data as PDF | Customer | #571, #572 | No |
 | Order Success offers, ads, products | Customer | #586 | No |
@@ -86,6 +87,6 @@ Three security checks still run in `log` mode on prod: `OTP_SIGNUP_CHECK`, `INVO
 ## Still pending
 
 - **Main cherry-picks** for the stage-only features above, in dependency order (for example My devices: #574 → #589 → #591 together).
-- **Sell together for vendors:** `groupId` in the 5 vendor order APIs, group reschedule, group lock and split. The plan is in the app team's doc "Sell Together: groupId in vendor APIs".
+- **Sell together for vendors:** `groupId` in the 5 vendor order APIs is in PR #607 (open). Still to build: `groupSize`, one-page paging, group reschedule, group lock and split. The plan is in the app team's doc "Sell Together: groupId in vendor APIs".
 - **Order Success cards:** admin CRUD and ck-admin screen.
 - **Reassigned order view:** back to prod after the rollback is understood. A release timer needs a product decision.

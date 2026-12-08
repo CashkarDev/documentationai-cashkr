@@ -7,14 +7,16 @@ Backend work for the customer app and website between 23 Nov and 8 Dec 2026. Eac
 
 ## Sell together
 
-**Stage** · PR #573 · Migration `20261203150000_sell_together`
+**Stage** · PR #573 · Migration `20261203150000_sell_together` · Vendor APIs: PR #607 (open)
 
 A customer can save several devices into one list and book them as one pickup. Each device is still its own lead, and all leads of one pickup share a `groupId`.
 
 **How it works**
 - New table `SellTogetherItem` (enum `SellTogetherStatus`). Code in `src/services/sellTogether/`.
 - `POST lead/:id` accepts an optional `groupId` (8–64 characters: letters, digits, `-`, `_`). It is saved on `MasterLeads.pickupGroupId`, only if that field is still empty, so a retry cannot move a lead to another group. If saving it fails, the booking still succeeds.
-- `GET customer/orders` returns `groupId` on every row (`null` for a single lead).
+- `GET customer/orders` and `GET customer/orders/:id` return `groupId` (`null` for a single lead). The detail API got it in PR #607.
+- **Ownership check (PR #607):** the app makes the `groupId`, so the backend treats it as untrusted input. `tagLeadWithPickupGroup` in `src/services/sellTogether/pickupGroup.ts` does not save a `groupId` that another customer's lead, booked in the last 30 days, already has. That lead stays on its own card and a warning is logged. The check reads the `bookedAt` index, because `pickupGroupId` has no index.
+- **Vendor APIs (PR #607):** `order/available`, `order/inProgress`, `order/details`, `order/complete` and `order/failed` return `groupId` on every lead. A cancelled or failed lead keeps its `groupId`, so the group shows it cancelled.
 - When the list is read, each booked item follows its lead: lead `Completed` → item `sold`; lead `Failed` → item back to `saved` and `orderId` cleared.
 
 **How to use**
@@ -30,7 +32,7 @@ A customer can save several devices into one list and book them as one pickup. E
 Customer tokens only; others get 403 `NOT_ALLOWED`.
 
 <Callout kind="alert">
-Vendor APIs do not return `groupId` yet, so the vendor app still sees each device as a separate order. The plan for vendor APIs, group reschedule, group lock and split is in the app team's doc "Sell Together: groupId in vendor APIs".
+Still missing: `groupSize` (needs a `CONCURRENTLY` index on `pickupGroupId` first), keeping a group on one `order/available` page, group lock, group reschedule, split and assigning a whole group to one vendor. Until then the vendor app locks and reschedules each lead with its own call. The plan is in the app team's doc "Sell Together: groupId in vendor APIs".
 </Callout>
 
 ## My devices
