@@ -25,10 +25,10 @@ The Cashboy home has four tabs at the bottom: **Active**, **Completed**, **Atten
 
 ### Active tab
 
-- A greeting (`Hi, {name}`), a notifications bell with an unread badge, and a menu button.
+- A greeting (`Hi, \{name\}`), a notifications bell with an unread badge, and a menu button.
 - **Shift card**:
   - Off shift: *You are off shift · Punch in to start your pickups*, with a **Punch in with selfie** button. *Takes a quick selfie. Your shop sees your shift time.*
-  - On shift: *You are on shift · {duration} on shift. Punch out when you finish for the day.*, with a **Punch out** button. Punching out asks *End your shift?* and records a selfie and location.
+  - On shift: *You are on shift · \{duration\} on shift. Punch out when you finish for the day.*, with a **Punch out** button. Punching out asks *End your shift?* and records a selfie and location.
   - Shift done: *Shift done for today. See you tomorrow.*
 - **Your pickups today**: today's assigned orders, showing device, area, slot and customer name. The first one is tagged **Next**.
 - **Coming up**: assigned orders for later dates.
@@ -77,7 +77,7 @@ Tap **Assign** (or **Change**). The app first re-checks the order with the serve
 
 <Step title="Remove" icon="user-x">
 
-Tap **Remove**. After the same server check, confirm **Remove cashboy?** — *{name} will no longer be assigned to this order.* On success: **Cashboy removed** — *You can assign another one.* The order goes back to the vendor.
+Tap **Remove**. After the same server check, confirm **Remove cashboy?** — *\{name\} will no longer be assigned to this order.* On success: **Cashboy removed** — *You can assign another one.* The order goes back to the vendor.
 
 </Step>
 
@@ -113,7 +113,7 @@ If the vendor removes the Cashboy, or moves the order to another Cashboy, while 
 
 1. Stops location tracking for that order.
 2. Sends the Cashboy back to their home and opens the **You are off this pickup** screen.
-3. Shows *Your shop moved the {device} pickup (#{order id}) to another Cashboy.* (or *Your shop moved this pickup to another Cashboy.* when the device is unknown).
+3. Shows *Your shop moved the \{device\} pickup (#\{order id\}) to another Cashboy.* (or *Your shop moved this pickup to another Cashboy.* when the device is unknown).
 4. Offers a **See my pickups** button that returns to the Active tab.
 
 With the old design, the Cashboy goes back to the In Progress list and sees a short **Order removed** dialog — *Your vendor has removed you from this order.*
