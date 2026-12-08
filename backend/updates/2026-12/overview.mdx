@@ -1,0 +1,91 @@
+---
+title: "Backend updates: 23 Nov – 8 Dec 2026"
+description: "Every important backend change from 23 Nov to 8 Dec 2026, where it is live, the switches that control it and what is still pending."
+---
+
+About 60 backend PRs were merged between 23 Nov and 8 Dec 2026. Most of them are on **stage**. Prod has the security fixes, the S6 screen answer, lead source and the admin tables. Details are on three pages:
+
+- [Customer app and website](/backend/updates/2026-12/customer-app-and-website)
+- [Vendor app and orders](/backend/updates/2026-12/vendor-app-and-orders)
+- [OTP, security, catalog and platform](/backend/updates/2026-12/otp-security-and-platform)
+
+<Callout kind="info">
+Stage and main have diverged. A feature reaches prod through a separate PR to `main`, cherry-picked from `origin/main`, not by merging stage. The prod deploy runs `prisma migrate deploy`, so a feature's migrations go to prod with it.
+</Callout>
+
+## Where each feature is live
+
+| Feature | Area | Stage PR | Prod |
+|---|---|---|---|
+| Sell together list + `groupId` | Customer | #573 | No |
+| My devices + bill upload | Customer | #574, #589, #591 | No |
+| Download my data as PDF | Customer | #571, #572 | No |
+| Order Success offers, ads, products | Customer | #586 | No |
+| Home banners: placement and link | Customer | #557 | No |
+| One stage per order (tracker) | Customer | #532 | No |
+| Your requests timeline, call someone else | Customer | #525, #547 | No |
+| Cancel from website or app | Customer | #527 | No |
+| Reschedule until 1 hour before slot | Customer | #592 | No |
+| Addresses: default, delete, edit rules | Customer | #528, #529, #533, #535 | No |
+| Address city follows pincode | Customer | #567 | Yes (#569) |
+| v=2 answers for pincode, coupon, sign-up | Customer | #563 | No |
+| Errors keep their real status | Customer | #548 | No |
+| Order lock codes, no charge for lost races | Vendor | #560 | No |
+| Faster available orders | Vendor | #561 | No |
+| Vendor profile fields | Vendor | #541, #542 | No |
+| Reschedule after the visit (revisit) | Vendor | #579 | No |
+| Revised offer (requote) | Vendor + Customer | #523, #543 | No (flag off) |
+| Battery service photo | Vendor | #594 | No |
+| Fail reasons after requote | Vendor | #578 | No |
+| Device issue note on completion | Vendor | #517 | Yes |
+| Incoming call push | Vendor | #596 | No |
+| Reassigned order opens clean | Vendor | #597 | Rolled back (#598 → #600) |
+| Live pickup tracking improvements | Vendor + Customer | #534, #539 | No |
+| Cashboy endpoints vendor-only | Vendor | #559 | No |
+| Remove cashboy from order | Vendor | #473 | Yes (#558) |
+| Rejected applicant may reapply once | Vendor | #593 | No |
+| Vendor stories ETag / 304 | Vendor | #570 | No |
+| OTP rules for customers | OTP | #575 | No |
+| OTP day block for vendors | OTP | #590 | No |
+| Vendor OTP verify status codes | OTP | #562 | No |
+| OTP session bound to its number | Security | #575 | Yes (#576) |
+| Sign-up needs a recent OTP | Security | #581 | Yes (#580) |
+| Security review fixes (invoice, socket, OTP key) | Security | #530 | No |
+| Payment approve route removed | Security | #566 | Yes (#565) |
+| Public rate limit | Security | — | Yes (#513) |
+| S6 "Deep scratches" (phone, tablet, watch) | Catalog | #549, #582, #587 | Yes (#550, #583, #588) |
+| TV, AC, Drone, Desktop on common APIs | Catalog | #568 | No |
+| Lead source | Orders | — | Yes (#436) |
+| Support emails become Issue Reports | Vendor | — | Yes (#520) |
+| `admin_role`, mailbox tables, admin migrations | Platform | #553, #555 | Yes (#552, #556, #540) |
+| Notification log (phase 1) | Platform | #599 | No |
+| Customer inbox cleanup job | Platform | #531 | No |
+
+## Switches (env flags)
+
+All of these are safe by default. Change them in the server's `.env` and restart.
+
+| Env | Default | What it controls |
+|---|---|---|
+| `REQUOTE_OFFER_ENABLED` | off | Customer accepts or declines a lower requote |
+| `REQUOTE_OFFER_TTL_MINUTES` | 10 | How long the offer stays open |
+| `OTP_SIGNUP_CHECK` | `log` | Sign-up needs a recent OTP (`log`, `enforce`, `off`) |
+| `INVOICE_AUTH_MODE` | `log` | Invoice download auth (`log`, `enforce`, `off`) |
+| `PUBLIC_RATE_LIMIT_MODE` | `log` | Public catalogue caps (`log`, `enforce`, `off`) |
+| `DELETE_ACCOUNT_REQUIRE_CODE` | off | SMS code before account delete |
+| `PINCODE_WAITLIST_NOTIFY_ENABLED` | off | WhatsApp "pincode now serviceable" job |
+| `DATA_EXPORT_JOB_ENABLED` | on | Download my data job (every 10 minutes) |
+| `MY_DEVICES_PRICE_JOB_ENABLED` | on | My devices daily price (4:30 AM IST) |
+| `INBOX_CLEANUP_ENABLED` | on | Nightly inbox cleanup (03:30 IST) |
+| `NOTIFICATION_LOG_ENABLED` | off | Writes to `NotificationLog` |
+
+<Callout kind="alert">
+Three security checks still run in `log` mode on prod: `OTP_SIGNUP_CHECK`, `INVOICE_AUTH_MODE` and `PUBLIC_RATE_LIMIT_MODE`. They refuse nothing until someone checks the "would block" lines in the logs and sets `enforce`.
+</Callout>
+
+## Still pending
+
+- **Main cherry-picks** for the stage-only features above, in dependency order (for example My devices: #574 → #589 → #591 together).
+- **Sell together for vendors:** `groupId` in the 5 vendor order APIs, group reschedule, group lock and split. The plan is in the app team's doc "Sell Together: groupId in vendor APIs".
+- **Order Success cards:** admin CRUD and ck-admin screen.
+- **Reassigned order view:** back to prod after the rollback is understood. A release timer needs a product decision.

@@ -1,0 +1,191 @@
+---
+title: "Customer app and website (Nov–Dec 2026)"
+description: "Backend work for the new customer app and website, 23 Nov – 8 Dec 2026: what each feature does, how it is built and how to call it."
+---
+
+Backend work for the customer app and website between 23 Nov and 8 Dec 2026. Each feature says where it is live, how it is built and how to use it. Unless marked **Prod**, the work is on **stage only** and still needs a cherry-pick to `main`.
+
+## Sell together
+
+**Stage** · PR #573 · Migration `20261203150000_sell_together`
+
+A customer can save several devices into one list and book them as one pickup. Each device is still its own lead, and all leads of one pickup share a `groupId`.
+
+**How it works**
+- New table `SellTogetherItem` (enum `SellTogetherStatus`). Code in `src/services/sellTogether/`.
+- `POST lead/:id` accepts an optional `groupId` (8–64 characters: letters, digits, `-`, `_`). It is saved on `MasterLeads.pickupGroupId`, only if that field is still empty, so a retry cannot move a lead to another group. If saving it fails, the booking still succeeds.
+- `GET customer/orders` returns `groupId` on every row (`null` for a single lead).
+- When the list is read, each booked item follows its lead: lead `Completed` → item `sold`; lead `Failed` → item back to `saved` and `orderId` cleared.
+
+**How to use**
+
+| Call | Answer |
+|---|---|
+| `GET /api/v1/customer/sell-together` | 200, saved items, newest first. Empty list = 200 `[]` |
+| `POST /api/v1/customer/sell-together` | 201 with the item. 20 items already saved → 409 `LIST_FULL` |
+| `GET /api/v1/customer/sell-together/:itemId` | 200, or 404 if it isn't the caller's |
+| `PATCH /api/v1/customer/sell-together/:itemId` | Any subset of item fields. `status: "booked"` needs the caller's own `orderId`, else 404 `ORDER_NOT_FOUND`. The app cannot set `sold` |
+| `DELETE /api/v1/customer/sell-together/:itemId` | 200, or 404 if it isn't the caller's |
+
+Customer tokens only; others get 403 `NOT_ALLOWED`.
+
+<Callout kind="alert">
+Vendor APIs do not return `groupId` yet, so the vendor app still sees each device as a separate order. The plan for vendor APIs, group reschedule, group lock and split is in the app team's doc "Sell Together: groupId in vendor APIs".
+</Callout>
+
+## My devices
+
+**Stage** · PRs #574, #589, #591 · Migrations `20261203180000_my_devices`, `20261204150000_my_devices_bill`
+
+The customer keeps a list of devices they own. The backend gives each one a daily resale price, a "price will drop" card and a "warranty ends" card. The customer can attach a purchase bill.
+
+**How it works**
+- Same table as Sell together, with a `list` column (`sell_together` or `my_devices`). The two lists never mix. Up to 50 devices per customer.
+- **Price:** `computeEvaluationPrice` on the saved answers, against today's catalogue price. The device's age moves one step (W1 → W4) for every ~3 months since it was added.
+- **Insights:** `insights.priceDrop` = today's price minus the price one age step later. `insights.warranty` = today's price minus the oldest-age price, shown when the warranty end date is in the future. `insights.market` is not sent (no data).
+- The server cannot price Laptop, Desktop, Drone, TV or AC, or answers that are not the coded evaluateDevice body. Then the app's own price stays and no insights are sent.
+- **Daily job:** `src/jobs/myDevicesPrice.job.ts`, 4:30 AM IST, primary instance only.
+- **Bill upload:** table `customer_uploads`. Files are private; links are signed and work for 1 hour. File type is read from the file's first bytes, not the client header.
+
+**How to use**
+- `/api/v1/customer/devices`: the same five calls as Sell together (`GET`, `POST`, `GET /:itemId`, `PATCH /:itemId`, `DELETE /:itemId`).
+- To get server prices, save **exactly the evaluateDevice request body** in `answers`, for example `warrantyStatus: "W1"`, `screenCondition: "S0"`.
+- `warranty`: `underWarranty` and `endsAt` (`YYYY-MM-DD` or null). A bad date → 422.
+- `POST /api/v1/customer/uploads` (multipart): `type=bill`, `clientUploadId`, `files` = 1–3 JPEG/PNG or 1 PDF. Photo up to 3 MB, PDF up to 8 MB, request up to 10 MB (else 413). Wrong type → 415. The same `clientUploadId` returns the first upload.
+- Put the bill on a device with `bill: { uploadId, store, ... }` on `POST`/`PATCH`. `PATCH` with `bill: null` removes it.
+- Upload rate limit: 30 per 15 minutes **per customer** (not per IP, because all website traffic comes from one proxy IP).
+
+| Env | Default | Use |
+|---|---|---|
+| `MY_DEVICES_PRICE_JOB_ENABLED` | on | `false` pauses the daily price job |
+
+## Download my data as PDF
+
+**Stage** · PRs #571, #572 · Migration `20261203120000_data_export_pdf`
+
+"Download my data" now gives a readable PDF next to the JSON.
+
+**How it works**
+- The 10-minute data export job builds the JSON, then renders the PDF from the same object (`src/services/dataExport/dataExportPdf.ts`, pdfkit, A4) and saves both. Status is `READY` only when both exist.
+- Saved in `DataExportRequest.pdf` (bytea). Both copies are deleted after 7 days.
+- Bank account is masked as `XXXX1234`; UPI as `ay•••@okhdfc`. Prices print as `Rs. 32,000` because the built-in font has no ₹ sign.
+
+**How to use**
+- Customer token only; returns the caller's latest ready file.
+- `404 NOT_READY`: nothing ready yet. `404 PDF_NOT_READY`: an older file without a PDF; the customer must request again (allowed once every 24 hours).
+
+## Order Success page: offers, ads and products
+
+**Stage** · PR #586 · Migration `20261204120000_screen_ads`
+
+The Order Success page shows OFFER cards, SPONSORED ads and "For your next phone" products from one API.
+
+**How it works**
+- One table `screen_ads` with `kind` = `promo`, `ad` or `product`, plus `screen`, `isActive`, `startDate`, `endDate`, `order`.
+- Only active rows inside their dates, sorted by `order`, at most 5 per list. A row missing a required field is skipped. Ads and products need an `https` URL.
+- Always returns 200, even on a DB error (empty lists), so the page never breaks.
+
+**How to use**
+- `GET /api/v1/ads?screen=pickup-booked&orderId=...` (customer token). Response has `promos`, `ads`, `productsTitle`, `products`.
+- Stage test cards: run `prisma/migrations/seed_screen_ads_stage_manual.sql` on stage only. Never on production.
+
+<Callout kind="info">
+There is no admin screen for these cards yet. Admin CRUD (`/api/v1/admin/ads`) and the ck-admin page are pending.
+</Callout>
+
+## Home banners: placement and link
+
+**Stage** · PR #557
+
+`Banners` has placement and link fields, so the app Home sliders can show a banner in a chosen place and open a link on tap. The ck-admin side is in ck-admin PR #628.
+
+## One stage per order (tracker)
+
+**Stage** · PR #532
+
+Each customer order has one clear stage with a time, for the 5-step tracker on the app and website.
+
+**How it works:** pure rules in `src/services/customerStage/customerStage.rules.ts`.
+
+| Order state | Stage | Time from |
+|---|---|---|
+| Generated / PickupDelayed | `FINDING_CASHBOY` | `bookedAt`, else `createdAt` |
+| Assigned | `ASSIGNED` | `assignedAt` |
+| OutForPickup | `ON_THE_WAY` | the OutForPickup status log |
+| OutForPickup + arrived | `REACHED` | `arrivedAt` |
+| InspectionStarted | `CHECKING` | `inspectionStartedAt` |
+| Completed | `PAID` | `completedAt` |
+| Failed | `CANCELLED` | `cancellationRequestedAt`, else `updatedAt` |
+
+**How to use:** `GET /customer/orders` rows carry `stage`, `stageLabel`, `stageAt`. `GET /customer/orders/:id` also returns `stages`, each with `key`, `label`, `state` (`done`, `current` or `todo`) and `at`.
+
+## Your requests: timeline and "call someone else"
+
+**Stage** · PRs #525, #547 · Migration `20261201150000_callback_contact_model_request_notes`
+
+Customers can see where their call-back or support case is: Saved → Waiting for the team → Reply from Cashkr → Solved.
+
+**How it works**
+- Built from existing columns on `cx_case` and `cx_callback`.
+- Old chats (30+ days, no ticket, no order) are left out of the list.
+- A call-back can be booked for another person. Their number becomes the number the CX desk dials.
+
+**How to use**
+- `GET /customer/requests` and `GET /customer/requests/:id`: each row has `ref` (`T-100042`, `CR-xxxxxx` or `CB-xxxxxx`), `title`, `urgent`, `order`, `steps` and a one-line `statusLine` in IST (for example "We'll call Papa on 2 Dec, 11:00 am").
+- `POST customer/callbacks` takes optional `contactPhone` and `contactName`. The phone must be a 10-digit Indian mobile, else 422 `INVALID_CONTACT`.
+- `POST model-request` saves optional `notes` (up to 500 characters) and `whatsappOptIn`. `GET model-request` now returns `slug` for models that were added, so "See price" can open the model page.
+
+## Cancel a pickup from the website or app
+
+**Stage** · PR #527 · Migration `20261128120000_cancellation_reason_pickup_time`
+
+**How it works**
+- The cancel is instant until the Cashboy is on the way. At `OutForPickup` or `InspectionStarted` it is refused with 409 and "contact support".
+- New reason `PICKUP_TIME_DOESNT_WORK`. The website shows Reschedule next to it.
+
+**How to use**
+- `GET /customer/cancel-reasons`: the sheet's title, description and reasons (`code`, `label`, `requiresText`).
+- `POST /customer/lead/:leadId/cancel-request` with `reasonCode`, optional `reasonText` and `source` = `WEBSITE` or `CUSTOMER_APP`. Without `source`, the old default (chat) applies.
+
+## Customer reschedule until 1 hour before the slot
+
+**Stage** · PR #592
+
+Checkout promises "free reschedule till 1 hr before". The backend now enforces it.
+
+| Order | Customer reschedule |
+|---|---|
+| Generated, Reserved, InProgress + Assigned/Reserved | Allowed until 60 minutes before the slot starts |
+| Same, inside the last 60 minutes | 409 `RESCHEDULE_CUTOFF` |
+| OutForPickup | 409 `RESCHEDULE_NOT_ALLOWED` ("Your Cashboy is already on the way…") |
+| InspectionStarted, Completed, Failed, PickupDelayed | 409 `RESCHEDULE_NOT_ALLOWED` |
+
+**How it works:** `src/services/lead/customerReschedule.rules.ts` and `pickupSlot.service.ts` (`RESCHEDULE_CUTOFF_MINUTES = 60`, IST). An order whose slot cannot be read is never blocked. Vendor and cashboy reschedules are unchanged.
+
+**How to use:** same `PUT /order/reschedule`. Errors come as `success: false`, `code`, `message`.
+
+## Addresses
+
+**Stage** (city fix also **Prod**, PR #569) · PRs #528, #529, #533, #535, #567
+
+| Change | Rule | API |
+|---|---|---|
+| Default pickup address (#529) | One default per customer. First address becomes default; deleting the default hands it to Home, else the oldest. Migration `20261128140000_addresses_default` backfilled one default per customer | `POST /user/address/:addressId/default`; `GET /user/address` returns `isDefault`, default first |
+| Delete a saved address (#528) | Soft delete (`Addresses.deletedAt`). A real delete would cascade and delete the orders that use it | `DELETE /user/address/:addressId` |
+| Block delete while an order uses it (#535) | Open order = placed and not Completed/Failed | 409 with "This address is used by an open order…" |
+| Edit an order's address (#533) | Only while the order is booked and no vendor or Cashboy has taken it | `PUT /customer/lead/:leadId/address`; else 409 `ORDER_TAKEN` or `ORDER_NOT_OPEN` |
+| City follows the pincode (#567, #569) | When the pincode is known, the city comes from `Pincodes`, not the client. Migration `20261202170000_address_city_follows_pincode` fixed old rows | No change for callers |
+
+## v=2 answers for pincode, coupon and sign-up
+
+**Stage** · PR #563
+
+`search/pincode`, `coupon/apply` and `user/registercustomer` sent normal answers ("pincode not served", "coupon expired") as errors, which made their success rates look low.
+
+**How to use:** send `?v=2` on the URL or `"v": 2` in the JSON body to get the new shapes and status codes. Without it, the app in the stores gets exactly the old answer. The one change for everyone: two sign-up requests for the same number at the same moment no longer cause a 500.
+
+## Errors keep their real status
+
+**Stage** · PR #548
+
+The global error handler sent every thrown `ApiError` as HTTP 500, so the app showed its outage screen for a normal 404 or 409. It now uses the error's own status (400–599). For example, `PATCH user/address` with an unknown id now gives 404, not 500.

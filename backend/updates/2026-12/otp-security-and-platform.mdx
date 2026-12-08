@@ -1,0 +1,170 @@
+---
+title: "OTP, security, catalog and platform (Nov–Dec 2026)"
+description: "OTP limits, security fixes, catalog and pricing changes, and platform tables and jobs, 23 Nov – 8 Dec 2026."
+---
+
+OTP, security, catalog and platform work between 23 Nov and 8 Dec 2026. Unless marked **Prod**, the work is on **stage only**.
+
+## OTP rules for customers
+
+**Stage** · PR #575 · Migration `20261203190000_otp_access_and_events`
+
+| Rule | Value |
+|---|---|
+| Sends | 3 (1 + 2 resends), then a 10-minute wait |
+| Wrong codes | 3 wrong codes → 10-minute lock |
+| Daily cap | 15 per number, resets at midnight IST (it used to be 24 hours from the first send) |
+| Admin block | Per number in `OtpAccess`, checked at send and verify, never expires |
+| Rejected or barred vendors | No OTP (`VENDOR_NOT_LIVE`) |
+
+**How it works:** every send, resend, refusal and verify is written to `OtpEvent` (refusals sampled once a minute per number).
+
+**How to use (apps):** new codes `OTP_WAIT`, `OTP_DAILY_LIMIT`, `OTP_COOLDOWN`, `TOO_MANY_ATTEMPTS`, `OTP_BLOCKED`, `OTP_SESSION_INVALID`, `VENDOR_NOT_LIVE`. Send answers carry `resendsLeft`; 429 answers carry `retryAfter`. Run the migration before the ck-admin Vendor OTP page goes out.
+
+## OTP day block for vendors and cashboys
+
+**Stage** · PR #590 · Migration `20261204180000_otp_day`
+
+Applies to `otp/sendotptovendor`, `otp/sendotptocustomer` (userType vendor) and `otp/verifyotpforvendor`. Customer rules are unchanged.
+
+**Rules (per IST day, reset at midnight)**
+- Codes 1–3 at least 60 s apart, then a 10-minute wait; codes 4–6, wait; code 7. The 8th request is the day block.
+- A right code resets the day's count. 3 wrong codes give a 10-minute wait that a new send does not lift.
+- Admin **approve** in ck-admin adds 1 or 2 codes (at most 2 a day). Admin **reject** blocks the number until 23:59:59 IST. The manual Block on the Vendor OTP page does not reset at midnight.
+
+**Answers**
+
+| Case | Answer |
+|---|---|
+| Sent | 200 with `resendsLeft` and `dailyLeft` |
+| Less than 60 s since last code | 429 `OTP_COOLDOWN` |
+| 10-minute wait | 429 `OTP_WAIT` with `retryAfter` and `blockedUntil` |
+| Day block | 403 `OTP_BLOCKED`, `daily` |
+| Rejected today by admin | 403 `OTP_BLOCKED`, `daily_rejected` |
+| Manual block, rejected or barred vendor | 403 `OTP_BLOCKED`, `admin` |
+
+**How it works:** table `OtpDay`, one row per phone per IST date. Request times stay in `OtpEvent`.
+
+## Vendor OTP verify: real status codes
+
+**Stage** · PR #562
+
+`POST otp/verifyotpforvendor` used to answer 500 for every refusal (wrong code, expired, missing fields, removed cashboy). A wrong code never counted towards the lockout. Every refusal now has its own status and `code`, and the route is faster (about 1 s p90 before).
+
+## OTP session only logs in its own number
+
+**Prod** · PR #576 (main), part of #575 (stage)
+
+**Problem:** anyone could request an OTP on their own number and verify it with another customer's or vendor's number, and get logged in as them.
+
+**How it works:** each successful send stores session id → phone in Redis for 30 minutes. Customer, vendor/cashboy and store-vendor verify refuse a session that was not sent to the number they name. Customer gets 401 `OTP_SESSION_INVALID`. No DB or app change.
+
+## Sign-up needs a recent OTP
+
+**Prod** · PRs #580 (main), #581 (stage)
+
+`/user/registercustomer`, `/user/registerVendor` and `/user/registerStoreVendor` created an account for any new number, with no OTP.
+
+**How it works:** a successful OTP verify for an unregistered number marks it in Redis for 24 hours (`src/utils/otpSignupProof.ts`). Sign-up checks the mark first. If Redis is down, it lets the sign-up through and logs it.
+
+| Env | Default | Use |
+|---|---|---|
+| `OTP_SIGNUP_CHECK` | `log` | `log` refuses nothing and logs `would refuse`. Set `enforce` after checking the app sign-ups in the logs. `off` disables |
+| `OTP_SIGNUP_TTL_SEC` | 86400 | How long the mark lasts |
+
+With `enforce`, an unverified sign-up gets 403 "Please verify your phone number with an OTP first, then sign up." (`?v=2` callers also get `code: OTP_NOT_VERIFIED`).
+
+## Security review fixes (28 Nov)
+
+**Stage** · PR #530
+
+| Finding | Fix |
+|---|---|
+| Invoice download had no auth: anyone with an order id got the customer's name, phone, address and payout | New `invoiceAccess` middleware: only the order's customer, vendor, Cashboy or an admin token |
+| Any unknown token was treated as SUPPORT on the socket and could join every chat and every live tracking | `src/socket/socketAccess.ts`: only admin tokens are SUPPORT; a Cashboy acts only in their vendor's rooms; `join_tracking` only for the order's people or an admin |
+| Vendor OTP verify allowed unlimited tries | 3 wrong codes → 10-minute lock, 429 `TOO_MANY_ATTEMPTS`. Wrong code still answers 202 with `attemptsLeft` |
+| The `2factor` package logged our API key, session id and the code | `src/utils/twoFactorVerify.ts` makes the same call without logging |
+
+| Env | Default | Use |
+|---|---|---|
+| `INVOICE_AUTH_MODE` | `log` | `log` only logs `[invoiceAccess] would block`. Download an invoice from the website, app and admin panel; if no "would block" lines, set `enforce`. `off` disables |
+
+## Unauthenticated payment approve removed
+
+**Prod** (#565) · Stage (#566)
+
+`GET /api/v1/payment/approve/:paymentId` and `/reject/:paymentId` had no auth, and `paymentId` is a sequential number. Anyone could approve a manual credit purchase and add credits to a vendor. Both routes are removed. Admins approve manual payments from ck-admin, which writes the DB itself.
+
+## Rate limit on public catalogue and price calculator
+
+**Prod** · PR #513
+
+| Endpoint | Cap per visitor |
+|---|---|
+| `POST /evaluateDevice` | 30 per 5 minutes |
+| Brands, device lists, series, variants, camera lenses, search, analytics, `/public/*` | 120 per minute |
+
+Our own servers, `PUBLIC_RATE_LIMIT_TRUSTED_IPS` and requests with a valid `x-ck-web-key` are never capped. When the website forwards `x-client-ip`, that visitor is capped instead of the website server.
+
+| Env | Default | Use |
+|---|---|---|
+| `PUBLIC_RATE_LIMIT_MODE` | `log` | `log` only logs `would block`; `enforce` answers 429; `off` disables |
+
+## Screen answer S6 "Deep scratches"
+
+**Prod** · Phone #549/#550, Tablet #582/#583, Watch #587/#588, label fix #584/#585
+
+A new screen answer between "scratches" and "cracked". It is a new code (S6) because S1 already means different things on old phone orders and on watches.
+
+**How it works**
+- Migrations add a nullable `S6` column on `ClassMobile`, `ClassTablet` and `ClassWatch`, plus a switched-off `IssuesImages` row for each.
+- `screenCode.ts` refuses S6 for any device whose class has no S6 value above 0. Otherwise S6 would take nothing off and quote the full price.
+- On watches the label is "Deep scratches or small chip".
+
+**How to use:** pricing fills S6 for each class in the admin panel, then switch on the `IssuesImages` row. Order for watches: backend → admin → fill S6 on every watch class → website.
+
+## TV, AC, Drone and Desktop on the common catalog APIs
+
+**Stage** · PR #568
+
+The app's old catalog calls for these types (`getAllTVModels`, `getACDeviceInfo` and others) never existed in this backend. The common endpoints broke for them because some class tables have no `tier` or `credit` column.
+
+**How it works:** `DeviceController.classSelect(deviceType)` selects `tier` and `credit` only when the device registry says the type has them.
+
+**How to use:** use `GET /device/:brand`, `GET /variants` and `GET /series` for these types too. `/series` returns 400 "models are not grouped by series" for Laptop and Desktop instead of a 500.
+
+## Lead source
+
+**Prod** · PR #436
+
+`POST /api/v1/lead` takes an optional `leadSource`, saved on `MasterLeads.leadSource`. Today the only value is `model_detection` (the order started from "Sell This Device" on Mobile or Tablet). Missing = normal brand → model flow. A bad value is dropped and the order still goes through.
+
+## Vendor support emails become Issue Reports
+
+**Prod** · PR #520
+
+`VendorIssueReport` gets `source` (null = app, `email` = mailbox), `emailFrom`, `emailSubject` and `emailMessageIds`. `GET /issue-report/my` returns only app-filed reports, so emailed reports never reach the vendor app.
+
+## Admin tables brought into the backend
+
+| Table | PR | Why |
+|---|---|---|
+| `admin_role` | **Prod** #552, stage #553 | Admin › Roles could not save roles on prod, because the table was only ever handed over as SQL. Model `AdminJobRole`; ck-admin reads and writes it with raw SQL |
+| `mailbox`, `mail_config` | **Prod** #556, stage #555 | ck-admin's Mailboxes screen needs them. Without the models here, the next `migrate dev` would drop them |
+| 8 admin stage migrations | **Prod** #540 | Columns ck-admin stage reads (for example `MasterLeads.quotedBasePrice`, `VendorRegistrationDraft`, marketing tables), needed before the admin revamp goes to prod |
+
+<Callout kind="info">
+Migrations live only in this backend repo. ck-admin mirrors the schema and runs `prisma generate`, never `db push` or its own migrations.
+</Callout>
+
+## Notification log (phase 1)
+
+**Stage** · PR #599
+
+New `NotificationLog` table, two enums and `src/lib/notificationLog.ts` (`recordNotification`). Nothing calls it yet, and it writes nothing unless `NOTIFICATION_LOG_ENABLED=true`.
+
+## Customer inbox cleanup
+
+**Stage** · PR #531
+
+The customer inbox shows only the last 90 days (`INBOX_KEEP_DAYS`), but every row stayed in `CustomerNotification`. A nightly job (`jobs/inboxCleanup.job.ts`, 03:30 IST, primary instance) deletes older rows, 5,000 per statement, up to 40 batches a run. Set `INBOX_CLEANUP_ENABLED=false` to pause it.

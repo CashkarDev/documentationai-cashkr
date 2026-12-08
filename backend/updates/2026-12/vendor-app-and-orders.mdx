@@ -1,0 +1,183 @@
+---
+title: "Vendor app and orders (Nov–Dec 2026)"
+description: "Backend work for the vendor app, cashboys and the order flow, 23 Nov – 8 Dec 2026: what each change does, how it is built and how to use it."
+---
+
+Backend work for the vendor app, cashboys and the order flow between 23 Nov and 8 Dec 2026. Unless marked **Prod**, the work is on **stage only** and still needs a cherry-pick to `main`.
+
+## Order lock: clear refusal codes, no charge for lost races
+
+**Stage** · PR #560
+
+**Problem:** every lock refusal came back as 403, so the app could not tell "no credits" from "someone else took it". Two vendors locking the same lead gave the loser a 500. The vendor was charged for all planned leads before the transaction, even ones another vendor took in between.
+
+**How it works**
+- `src/services/lead/leadLockRefusal.ts` maps each refusal to a status and a `code`.
+- Each lead is assigned with a conditional `updateMany` (`vendorId` is null and the status is lockable), and the row count is checked. A lost race gives 0 rows, not an error.
+- Leads are locked in `leadId` order, so two vendors never deadlock.
+- If the tapped lead was not assigned, the whole transaction rolls back: nothing is assigned and nothing is charged. The vendor is charged only for leads actually locked.
+
+**How to use:** `POST /api/orders/lock`. Refusals now return `success: false`, `code`, `message` (for example 409 `LEAD_TAKEN`, `INVALID_LEAD_STATUS`, `LEAD_NOT_FOUND`). `success` and `message` keep the old shape, so old apps still work.
+
+## Faster available orders list
+
+**Stage** · PR #561
+
+`GET /api/orders/available` is the vendor app's home list (1.36 lakh calls in 30 days, p90 594 ms).
+
+**How it works**
+- The status filter changed from `NOT IN (InProgress, Completed, Reserved, New, Failed)` to `IN (Generated, PickupDelayed)`. It is the same set, but Postgres can now use the existing `MasterLeads_primaryStatus_secondaryStatus_idx` index instead of reading every row. A test fails if someone adds a new status value, so they have to decide if vendors should see it.
+- `authorize` loads the user rows once and reuses them for the blacklist check. Nothing is cached across requests, so a ban still works on the very next call.
+
+No API change.
+
+## Vendor profile fields
+
+**Stage** · PRs #541, #542 · Migration `20261201120000_vendor_partner_code`
+
+The vendor app's Profile screen shows real data instead of placeholders.
+
+| Field | API | Source |
+|---|---|---|
+| `partnerCode` (for example `CKP-1042`) | `GET /user/getVendor` | New column `Vendors.partnerCode`. Existing vendors were numbered by join date from `CKP-1001`; new vendors continue from the sequence |
+| `createdAt` | `GET /user/getVendor` | Join date |
+| `level` (`name`, `score`) | `GET /user/getVendor` | Latest `VendorScore` from the ck-admin cron. `null` if no scorecard yet; the app hides the badge |
+| `area` | `GET /user/getVendor` | Vendor's city |
+| `kyc` (`verified`, `uploaded`, `total: 6`, `missing`) | `GET /user/getVendor` | The 6 onboarding documents |
+| `paidOutAmount` | `GET /vendor/stats` | Rupees paid to customers on Done orders, including BuyBack bonus. Follows the same date filter as the Done count |
+
+## Reschedule after the visit (revisit)
+
+**Stage** · PR #579
+
+The vendor inspects, maybe sends a requote, and the customer says "come tomorrow". Before this, the order got stuck: the next day's "Out for pickup" was refused with 409.
+
+**How it works** (`src/services/lead/revisitReschedule.service.ts`, one transaction)
+- Applies when a vendor or cashboy calls `PUT order/reschedule` after the inspection code was verified.
+- Deletes the verified code, so the old code no longer works and the customer sees `leadOtp: null`.
+- Puts the order back to `InProgress` / `Assigned` and emits tracking `ASSIGNED`.
+- Sets `isRevisit = true`, `rescheduleReason = "RESCHEDULED_AFTER_VISIT"` and increases `visitCount`.
+- Clears the inspection timer and the "Arrived" fields, so the next visit starts fresh.
+
+**How to use:** same `PUT order/reschedule`. A normal reschedule (code not yet verified) works as before. A double tap gets 409.
+
+## Revised offer (requote) for the customer
+
+**Stage** · PRs #523, #543 · Behind `REQUOTE_OFFER_ENABLED` (off)
+
+When the vendor requotes, the customer accepts or declines the new price in the app or website. Completion waits for the answer.
+
+**How it works**
+- An offer opens **only when the new price is lower** than the old one. At the same or higher price there is nothing to refuse, so the Cashboy does not wait.
+- An older pending offer is marked `SUPERSEDED` when a new requote comes in.
+- Completing while the offer is pending or declined gives 409 `REQUOTE_OFFER_PENDING` or `REQUOTE_OFFER_DECLINED`.
+
+**How to use**
+- `GET order/:leadId/offer` (vendor/cashboy) and `GET customer/lead/:leadId/offer` return the offer and `serverTime`. Apps run the countdown on `serverTime`, not the phone clock.
+
+| Env | Default | Turn on when |
+|---|---|---|
+| `REQUOTE_OFFER_ENABLED` | off | Both apps with the offer screens are released |
+| `REQUOTE_OFFER_TTL_MINUTES` | 10 | Ops decides |
+
+## Battery service photo on requote
+
+**Stage** · PR #594 · Migration `20261205190000_battery_service_image`
+
+When the battery issue is picked on a requote (Mobile/Tablet `T14`, Watch `T9`, Laptop/Mac `P8`), the vendor app sends a photo of the battery service screen.
+
+**How it works:** new nullable column `batteryServiceImage` on `DataMobiles`, `DataTablets`, `DataLaptops`, `DataWatches`, `DataMacs`. The file goes to S3 like other requote images. It counts as a requote image, so the app does not ask for every proof photo again at completion.
+
+**How to use:** send `batteryServiceImage` (multipart, image/jpeg) on `PUT /orders/requote`. It is returned by `GET /orders/details`. Deploy the backend before the ck-admin PR, because ck-admin reads the full `Data*` row.
+
+## Fail reasons after a requote
+
+**Stage** · PR #578
+
+"Not Interested in Selling" and "Others" were refused with 422 after a requote.
+
+**How to use:** `POST /api/v1/order/failed?a=Vendor&failedType=AfterRequote`
+- `status=NotInterestedInSelling` or `FailedByCustomer` (= "Others") are now accepted.
+- These two take `selfPhoto` as proof (the customer refused at the door, so there is no signature). Every other after-requote reason still needs `signaturePhoto`.
+- For "Others", `reason` is required, 10–150 characters. It is saved in `FailedReason`.
+
+## Device issue note on completion
+
+**Prod** · PR #517 · Migration `20261124120000_master_leads_device_issue_reason`
+
+`POST /api/orders/complete` takes an optional `deviceIssueReason`. It is saved on `MasterLeads.deviceIssueReason` (up to 500 characters) for the order auditor. Filler like "no", "nil", "na", "ok" is saved as null. It is never a reason to refuse a completion.
+
+## Incoming call push: which order is the customer calling about
+
+**Stage** · PR #596
+
+When a customer calls a vendor or cashboy through the masked DID, the partner gets a push just before the phone rings, for example "Rahul · iPhone 13 · Pickup #CK1234". Tapping it opens the order.
+
+**How it works**
+- `src/services/acefoneService/incomingCallNotify.service.ts`, called without waiting from the 4 customer → partner transfers in `handleUnifiedCall`, so call routing is never slowed down.
+- If only the DID owner is known, the customer's latest callable order with that vendor is used.
+- The customer's phone number is never in the push.
+- Also fixed: customer → partner calls on a dedicated DID were not written to `call_history`.
+
+**How to test on stage:** call `...447` (or a vendor's dedicated DID) from the customer's number on an Assigned, OutForPickup or InspectionStarted order. Check the push, tap → order, and the `call_history` row.
+
+## Reassigned order opens clean for the new vendor
+
+**Stage** · PR #597 · Prod: merged as #598, then **rolled back** (#600, 8 Dec)
+
+After an admin moves an order from Vendor A to Vendor B, B's app used to show A's calls, moves, disposition and failed attempt.
+
+**How it works:** `src/services/lead/currentAssignment.service.ts` finds where the current vendor's hold starts (the newest assign log or their own lock, whichever is later).
+- `GET /order/activity` hides events before that point, but keeps "Order re-assigned to you".
+- `GET /orders/details` shows only the current vendor's credit rows, disposition and failed attempt.
+- Nothing is deleted. The admin panel still sees the full history.
+
+## Live pickup tracking
+
+**Stage** · PRs #534, #539
+
+**How it works**
+- After a dropped connection, the customer gets the next live position, not old ones. On `join_tracking` the screen gets the current status, route and latest position at once.
+- At most one position per second per order. Late pings (up to 30 s older than the newest) are dropped, so the bike never jumps back.
+- One tracked order per agent. The order is cached per ride for 15 s; stage changes made through this server clear it at once.
+
+**How to use (vendor app):** every `agent_location_update` gets an ack.
+
+| Ack | App should |
+|---|---|
+| `ok: true` | Keep sending |
+| `INVALID_ORDER`, `NOT_ASSIGNED`, `ORDER_CLOSED` | Stop pinging this order |
+| `INVALID_LOCATION`, `SERVER_ERROR` | Keep sending |
+
+The stop codes also come as `tracking_error` within about 5 s when ck-admin cancels, fails, reschedules or hands the order to a cashboy. The customer app gets `agent_location_stopped` with `reason` (`AGENT_ON_ANOTHER_ORDER`, `ORDER_CLOSED` or `AGENT_CHANGED`). The vendor app must start pinging only after its Out for Pickup call succeeds.
+
+## Cashboy endpoints are vendor-only
+
+**Stage** (#559) · **Prod** for remove-from-order (#558)
+
+**Problem:** a cashboy token carries its vendor's `vendorId`, so a cashboy could act as the vendor: assign or remove cashboys, delete other cashboys, register new ones.
+
+**How it works:** new `vendorOnly` middleware (`src/middleware/vendorOnly.ts`) on `/cashboy/assign`, `/cashboy/remove`, `/cashboy/delete`, `/cashboy/removeCashBoy` and `/user/registerCashBoy`. Other tokens get 403 `NOT_ALLOWED`.
+
+**How to use**
+- `POST /cashboy/delete` now reports the real result: 404 `CASHBOY_NOT_FOUND`, 409 `CASHBOY_HAS_ORDERS` (deleting would cascade-delete their orders; use `DELETE /cashboy/removeCashBoy` to unlink instead), 422 `VALIDATION_ERROR`.
+- `DELETE /cashboy/remove` (remove the assigned cashboy from an order) works on prod now. Only the vendor who owns the order, only before inspection (`Assigned` / `OutForPickup`). It sends the `ORDER_UNASSIGNED` push.
+
+## A rejected applicant may apply again once
+
+**Stage** · PR #593 · Migration `20261205150000_vendor_reapply_blocked`
+
+A rejected vendor application (never approved) can apply again once from the Partner app, unless the admin ticked "Block this number from applying again".
+
+**How it works**
+- New column `Vendors.reapplyBlocked`. Rule in `src/services/vendorReapply.ts`: rejected, never approved, not blocked.
+- Such a number gets an OTP and `isRegistered: false`, so the app opens the sign-up form. No app change.
+- `registerVendor` renames the old row's phone to `REJECTED_<number>_<id8>` and creates the new pending application in one transaction. If the old application was decided in the meantime, it answers 409.
+
+Deploy this before the ck-admin PR.
+
+## Vendor stories cache (ETag / 304)
+
+**Stage** · PR #570
+
+`GET /vendor/stories` now sends an ETag and `Cache-Control`. The app sends `If-None-Match` and gets 304 when nothing changed, instead of downloading the whole rail again. List APIs that are gzipped now also send `Content-Length`, so Firebase Performance can see response sizes.

@@ -1654,6 +1654,32 @@
             ]
           },
           {
+            "group": "Updates: Nov–Dec 2026",
+            "icon": "sparkles",
+            "pages": [
+              {
+                "path": "backend/updates/2026-12/overview",
+                "title": "Overview and status",
+                "icon": "list-checks"
+              },
+              {
+                "path": "backend/updates/2026-12/customer-app-and-website",
+                "title": "Customer app and website",
+                "icon": "smartphone"
+              },
+              {
+                "path": "backend/updates/2026-12/vendor-app-and-orders",
+                "title": "Vendor app and orders",
+                "icon": "truck"
+              },
+              {
+                "path": "backend/updates/2026-12/otp-security-and-platform",
+                "title": "OTP, security and platform",
+                "icon": "shield"
+              }
+            ]
+          },
+          {
             "group": "Customer & Auth",
             "icon": "user",
             "pages": [

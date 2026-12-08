@@ -9,6 +9,18 @@ Changes to this documentation site. Product release notes live with the owning t
 History before August 2026 has not been backfilled. Entries below start from the documentation restructure.
 </Callout>
 
+<Update label="2026-12-08" description="Backend updates for 23 Nov – 8 Dec 2026 documented" tags={["backend", "customer-app", "vendor-app", "security"]}>
+## What changed
+
+- Added an **Updates: Nov–Dec 2026** group to the Backend tab. It covers about 60 backend PRs: Sell together, My devices, data export PDF, Order Success ads, customer reschedule and cancel rules, addresses, order lock, revisit reschedule, revised offer, live tracking, OTP limits, and the security fixes.
+- Each feature says where it is live (stage or prod), how it is built (files, tables, migrations) and how to call it.
+- The [overview](/backend/updates/2026-12/overview) lists every feature's status and every env switch.
+
+<Callout kind="alert">
+Most of this work is on stage only. Three security checks (`OTP_SIGNUP_CHECK`, `INVOICE_AUTH_MODE`, `PUBLIC_RATE_LIMIT_MODE`) still run in `log` mode and refuse nothing until set to `enforce`.
+</Callout>
+</Update>
+
 <Update label="2026-08-19" description="Vendor and cashboy attendance documented" tags={["vendor-app", "admin-panel", "attendance"]}>
 ## What changed
 
