@@ -5,172 +5,132 @@ description: Understand how call disposition works in the Vendor App, where it a
 
 ## Overview
 
-Call disposition records what happened when the vendor contacted the customer about an in-progress lead or order.
+Call disposition (shown in the app as the **call result**) records what happened when the vendor called the customer about an In Progress order.
 
-It exists so operations and Admin teams can see, for each lead, whether the customer was connected, not reachable, or requested a reschedule or other outcome.
-
-<Callout kind="info">
-
-Calls to customers are placed through the vendor's **dedicated DID number**, so the customer sees a Cashkr-controlled caller ID rather than the vendor's personal mobile. That routing does not change anything on this page — disposition is still required once per lead. See [Dedicated DID Number](/dedicated-did-number).
-
-</Callout>
-
-## Where call disposition appears
-
-Call disposition appears inside an **In Progress** lead or order in the Vendor App.
-
-When a vendor opens an in-progress lead, the app shows the call disposition action as the first thing to complete before moving ahead in the flow.
+It exists so operations and Admin teams can see, for each order, whether the customer was reached, confirmed the pickup, asked to reschedule, or cancelled.
 
 <Callout kind="info">
 
-Call disposition is part of the In Progress orders workflow. When the vendor calls the customer, they update the call disposition to record what happened on the call.
+Calls are placed through a **CashKr number (DID)**, so the customer sees a Cashkr-controlled caller ID. See [Calling the Customer](/vendor-app-calling) and [Dedicated DID Number](/dedicated-did-number).
 
 </Callout>
 
-## Step-by-step: submit call disposition
+## When the call result is asked for
+
+1. A new order in **Orders → Booked** shows only one button: **Call {name}**.
+2. When the vendor opens the call sheet (by tapping **Call**), the app marks the order as waiting for a call result.
+3. Back on the order, the bottom button becomes **Save call result**, the Steps list shows *"Save what happened on the call"*, and the order card in Booked shows the pill **Save what happened on the call**. The order also counts in the Orders badge.
+4. While the result is pending, **Chat** is greyed out and **Out for pickup** / **Fail** are hidden.
+
+<Callout kind="alert">
+
+The result is asked for **after every call made before Out for pickup**, not only the first one. It is also asked for if the vendor opened the call sheet and tapped **Cancel** without dialling.
+
+</Callout>
+
+### When it is not asked for
+
+Once the order is **Out for pickup** (or later — inspection started, code verified), calling the customer **never** asks for a call result. The Call button only places the call. There is no disposition step after Out for pickup.
+
+## Step-by-step: save the call result
 
 <Steps>
 
-<Step title="Open an in-progress lead" icon="play-circle">
-
-- Open the Vendor App.
-- Go to your **In Progress** orders.
-- Select the specific lead or order you are working on.
-
-Your screen shows the lead or order details with call-related actions.
-
-</Step>
-
 <Step title="Call the customer" icon="phone">
 
-- Use the call option from the in-progress lead to contact the customer.
-- Complete the call attempt.
-
-The call routes through the platform and presents your dedicated DID number to the customer. See [Calling the Customer](/vendor-app-calling).
-
-You should now be ready to record what happened on this call.
+Open the order and tap **Call {name}** (or **Call** on the customer card). Confirm on the call sheet and talk to the customer.
 
 </Step>
 
-<Step title="Submit call disposition" icon="check-circle">
+<Step title="Open Save call result" icon="clipboard-list">
 
-- Look for the **Call Disposition** section on the in-progress lead.
-- Select the appropriate outcome, for example **Connected**, **Not Reachable**, or **Reschedule Requested**.
-- Submit the disposition.
+Back in the app, tap **Save call result**. A sheet opens: **What happened on the call?** — *"This decides the next step for the order."*
 
-Once you submit, the system saves the disposition and unlocks the next actions for this lead.
+</Step>
+
+<Step title="Pick the outcome and a reason" icon="check-circle">
+
+Choose **Connected** or **Not connected**, then one reason chip. **Save** stays disabled until both are picked.
+
+</Step>
+
+<Step title="Save" icon="save">
+
+Tap **Save**. The sheet closes, the order refreshes, and the next actions (**Fail** and **Out for pickup**) appear. If saving fails, the error is shown inside the sheet and the order stays locked.
 
 </Step>
 
 </Steps>
 
-<Callout kind="info">
+## Call result options
 
-Vendor opens an in-progress lead. The first mandatory step is **Submit Call Disposition** (for example, Connected, Not Reachable, Reschedule Requested). Only after disposition is updated, next steps become available.
+| Outcome | Reason | What happens next |
+| --- | --- | --- |
+| **Connected** | **Pickup confirmed** | Out for pickup and Fail become available. |
+| **Connected** | **Reschedule** | The **Move the pickup** sheet opens straight away. See [Reschedule](/reschedule). |
+| **Connected** | **Cancelled** | Saved as a result only. The vendor then uses **Fail** with the right reason. |
+| **Connected** | **Call back later** | Saved; Out for pickup and Fail become available. |
+| **Not connected** | **Switched off** | Saved; Out for pickup and Fail become available. |
+| **Not connected** | **Ringing, no answer** | Saved; Out for pickup and Fail become available. |
+| **Not connected** | **Not reachable** | Saved; Out for pickup and Fail become available. |
+| **Not connected** | **Busy** | Saved; Out for pickup and Fail become available. |
 
-</Callout>
+The value sent to the backend is the outcome and reason together, for example `Connected-Pickup Confirmed` or `Not Connected-Switch Off`.
 
-## Common disposition outcomes
+### Sell together groups
 
-Use call disposition to capture the main outcome of the call. Typical examples include:
-
-- **Connected** — Vendor spoke to the customer and progressed the discussion.
-- **Not Reachable** — Vendor could not reach the customer after the call attempt.
-- **Reschedule Requested** — Customer asked to reschedule the pickup or call.
-- **Customer asked to cancel** — Customer indicated they do not want to continue with the order.
-
-These examples are not an exhaustive list; the exact options depend on the configured Vendor App UI.
+If the order belongs to a **Sell together** group (one customer, several devices), the saved call result is applied to every other order in the group as well.
 
 ## Key rules and behaviors
 
 <Callout kind="info">
 
-Call disposition is required once per lead before any other action. The app blocks further actions on that lead until you submit a disposition.
+- A call result must be saved before **Out for pickup** or **Fail** is shown.
+- Every call before Out for pickup needs a new result.
+- No result is asked for after Out for pickup.
+- **Connected → Reschedule** opens the reschedule sheet directly.
 
 </Callout>
 
-After you submit a valid call disposition:
+After a call result is saved:
 
-- The app unlocks next steps for the lead or order.
-- The system saves the disposition to the Admin Panel for tracking and reporting.
-- The disposition appears in the Admin activity logs so teams can see what happened on the call.
-
-The system expects one required disposition per lead; if you call the customer multiple times, any additional logic should be defined at product level before adding to this flow.
-
-## System logic
-
-When the vendor submits a call disposition, the system must store at least the following data:
-
-- **Disposition value** — For example, `Connected`, `Not Reachable`, `Reschedule Requested`, or another configured label.
-- **Timestamp** — Exact date and time when the vendor submitted the disposition.
-- **Lead or order ID** — The identifier of the in-progress lead or order the disposition belongs to.
-- **Vendor or agent identity** — The vendor or agent who submitted the disposition.
-
-The system then syncs this record into the Admin Panel:
-
-- Add an **activity log entry** under the corresponding lead or order.
-- Make the disposition value and timestamp available for **tracking and reporting** in Admin views.
-
-<Callout kind="tip">
-
-For development, ensure the same disposition payload is used for both the Vendor App request and the Admin Panel activity log, so reporting and per-lead history always align.
-
-</Callout>
-
-## Connections
-
-Call disposition is closely tied to other parts of the Vendor App and Admin flows:
-
-- **Calling the customer** — The call itself is placed through the vendor's dedicated DID number. Disposition records the outcome of that call.
-- **In Progress orders workflow** — Vendors open an in-progress lead, call the customer, and then update the call disposition to record what happened before continuing.
-- **Operations monitoring** — The operations team uses Admin activity logs to monitor orders, check if customers were reachable, and see if reschedules or cancellations were requested.
-- **Reporting and analytics** — Saved dispositions feed Admin Panel reports for reachability rates, reschedule trends, and cancellation patterns per vendor or region.
-
-These connections rely on call disposition being consistently captured once per lead.
-
-## Common states and errors
-
-In the Vendor App and API, handle these common states and error scenarios:
-
-- **Missing required field**  
-  The vendor tries to submit disposition without selecting a value. Show a clear validation message and keep the lead locked until a value is selected.
-
-- **User tries to proceed without disposition**  
-  The vendor attempts another action on the lead (for example, progressing the order) before submitting disposition. Block the action and prompt them to submit call disposition first.
-
-- **Network or sync failure**  
-  The vendor selects a disposition but the network request fails. Keep the lead in a state where disposition is still required, show an error message, and prompt the vendor to retry when connectivity is restored.
+- The next actions unlock on the order page.
+- The backend stores the result against the order, and it shows in the order's **Order activity** and in Admin activity logs.
 
 <Callout kind="info">
 
-Never mark the lead as having a completed disposition if the submission to the backend or Admin activity log fails. The lead must remain blocked until the system confirms a successful save.
+The "waiting for a call result" flag is kept **on the phone that made the call**. If the vendor opens the same order on a different phone (or a Cashboy's phone), that phone only knows whether a result was ever saved on the server.
 
 </Callout>
+
+## System logic
+
+When the vendor saves a call result, the system stores at least:
+
+- **Disposition value** — outcome and reason, for example `Connected-Pickup Confirmed`.
+- **Timestamp** — when it was saved.
+- **Order ID** — the order it belongs to.
+- **Vendor or Cashboy identity** — who saved it.
+
+The record then shows in the Admin Panel order activity log and in reachability/reschedule/cancellation reports.
+
+## Common states and errors
+
+- **Save is greyed out** — both an outcome and a reason must be picked.
+- **Save fails** — the error shows inside the sheet; the order stays at **Save call result**. Retry when the connection is back.
+- **Out for pickup / Fail missing** — the call result has not been saved yet.
 
 ## Developer and tester notes
 
 <Callout kind="tip">
 
-Use these notes to align Vendor App, API, and Admin Panel behavior during implementation and QA.
+- Verify each option sends the expected `Outcome-Reason` value, and that the chip text matches the value.
+- Verify **Connected → Reschedule** opens the Move the pickup sheet.
+- Verify calling after Out for pickup does not ask for a result.
+- Verify a Sell together group gets the same result on every member order.
+- Verify the result appears in Order activity and the Admin activity log.
 
 </Callout>
-
-- **Single required disposition per lead**  
-  Enforce the rule "required once per lead before any other action" at the backend level, not only in the UI. Attempts to progress a lead without a saved disposition should return a clear error.
-
-- **Consistent data model**  
-  Ensure the disposition record always includes disposition value, timestamp, lead or order ID, and vendor or agent identity, and that the same identifiers are used in Admin activity logs.
-
-- **Activity log verification**  
-  In tests, after submitting a disposition from the Vendor App, verify that:
-  - The corresponding Admin Panel lead or order shows a new activity log entry.
-  - The value, timestamp, and vendor match the Vendor App submission.
-
-- **Retry and idempotency**  
-  For flaky networks, treat repeated submissions of the same disposition for the same lead as idempotent where possible, so vendors do not accidentally create conflicting records.
-
-- **Alignment with In Progress orders docs**  
-  When updating the In Progress orders flow, keep the call disposition behavior and wording consistent with this page so vendors see the same concepts across screens and documentation.
 
 ## Related pages
 
@@ -178,13 +138,13 @@ Use these notes to align Vendor App, API, and Admin Panel behavior during implem
 
 <Card title="Calling the Customer" href="/vendor-app-calling" icon="phone" cta="See calling flow">
 
-How the call is placed from the Vendor App and what caller ID the customer sees.
+How the call is placed and what caller ID the customer sees.
 
 </Card>
 
-<Card title="Dedicated DID Number" href="/dedicated-did-number" icon="phone-call" cta="How it works">
+<Card title="Connected vs Not Connected" href="/connected-vs-not-connected-dispositions" icon="list" cta="Dispositions guide">
 
-The DID assignment model, telephony routing, and open questions on inbound calls and recording.
+How ops teams read the two outcome groups.
 
 </Card>
 

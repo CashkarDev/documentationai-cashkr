@@ -1,0 +1,43 @@
+---
+title: My Devices
+description: The My devices tab in the Customer App, adding owned devices, on-phone bill scan, and selling a saved device.
+---
+
+<Callout kind="info">
+
+New in the redesigned Customer App (December 2026). Backend `customer/devices` (PR #574) is on **stage**; confirm prod before announcing.
+
+</Callout>
+
+## Overview
+
+**My devices** is the second tab. The customer keeps a list of the devices they own, with purchase details and the bill. Login is required.
+
+## Add a device
+
+1. Tap **Add** and pick category → brand → model → storage.
+2. **No condition questions** are asked when adding (only when selling).
+3. Optionally add the **bill**.
+
+## Bill scan
+
+- The customer takes a photo or picks a PDF/image of the bill.
+- Text is read **on the phone** with Google ML Kit; nothing is uploaded while reading.
+- A **Check & save** form shows what was found (such as purchase date and price). The customer corrects and saves.
+- The bill file is then uploaded (`customer/uploads`) and linked to the device (`PATCH customer/devices`).
+
+The bill is kept on the device record only; it is **not** sent to the order or the Vendor App.
+
+## Book for sell
+
+**Book for sell** on a saved device asks the condition questions first, then continues the normal [Sell Device Flow](/sell-device-flow---customer-app).
+
+## Switched off
+
+Device value chart and price alerts are behind `g5_price_watch` (off).
+
+## Tester checklist
+
+- Add a device without a bill, then add a bill to it.
+- Scan a clear bill and a blurry one; edit the found values.
+- Book for sell from a saved device; questions appear, then the price.

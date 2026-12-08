@@ -1,309 +1,170 @@
 ---
-title: Add Agents
-description: Manage vendor pickup agents by adding their name, phone number, and Gmail, with validation, duplicate checks, internal-vendor rules for rejected applicant numbers, and admin visibility.
+title: Team & Cashboys
+description: How a vendor sees their team, adds a Cashboy in three steps (details, Aadhaar, phone OTP), checks a Cashboy's shift and attendance, and removes them from the team.
 ---
 
 ## Overview
 
-Use the Add Agents screen in the Vendor App to register agents who handle pickups on behalf of a vendor. Each agent is stored with a name, phone number, and Gmail address under the vendor's account.
+Pickup agents are now called **Cashboys**. A vendor manages them from the **Team** screen in the Vendor App. A Cashboy logs in to the same app with their own phone number, punches in with a selfie, and handles the pickups the vendor assigns to them.
 
 <Callout kind="info">
 
-Each agent belongs to a specific vendor account. The system validates entries, prevents duplicate agents based on phone or email, and exposes vendor–agent relationships to admins for review.
+This page describes the new design. It is on by default on stage builds. On production, vendors and Cashboys turn it on from **Settings → Try the new design**. With the old design, vendors still see the older **My Agents / Add Agent** screens, which have no OTP step.
 
 </Callout>
 
-## What the screen shows
+Open the Team screen from any of these places:
 
-The Add Agents screen focuses on the vendor's agent list and the action to create new agents.
+- **More → Business → Team**. The row shows how many Cashboys you have and how many are on shift, for example `3 Cashboys · 1 on shift`.
+- The team card on the **Home** tab.
 
-- **Agent list**: Shows existing agents for the logged-in vendor, typically including agent name and contact details.
-- **Add new agent action**: A button such as Add new agent that opens the agent creation form.
-- **Required fields in the form**:
-  - **Agent name**: The display name for the agent.
-  - **Phone number**: The agent's primary contact number.
-  - **Gmail / email**: The agent's Gmail address used for communication and identification.
+## The Team screen
 
-## Step-by-step: add a new agent
+The header shows **Team** and the number of Cashboys. The add-person icon at the top and the **Add a Cashboy** button at the bottom both open the add flow. Pull down to refresh.
+
+When the vendor has Cashboys, the screen shows:
+
+- **On shift**: how many Cashboys are punched in right now, out of the total.
+- **Pickups today**: how many of today's in-progress orders are assigned to the team.
+- **One card per Cashboy**, sorted with on-shift people first, then those who finished their shift, then those not punched in. Each card shows:
+  - Photo (or initials) and short name.
+  - Shift line: `On shift since 9:40 AM`, `Shift ended at 6:10 PM`, or `Not punched in today`.
+  - Status pill: **On shift**, **Late** (on shift but punched in late), **Done**, or **Off**.
+  - Today's pickups, for example `2 pickups today`, or `No pickups today`.
+  - A **Call** button when a phone number is on file.
+- A note at the bottom: *Shift times come from the Cashboy's punch-in selfie.*
+
+With no Cashboys, the screen shows **No Cashboys yet** — *Add a Cashboy to share pickups with your team.*
+
+## Add a Cashboy
+
+The add flow has three steps. A progress bar and the subtitle (`Step 1 of 3 · details`) show where the vendor is. The back arrow goes to the previous step. The details stay filled in.
 
 <Steps>
 
-<Step title="Open the Add Agents screen" icon="users">
+<Step title="Step 1 — Details" icon="user">
 
-- Log in to the Vendor App with a valid vendor account.
-- Navigate to the section where vendor agents are managed.
-- Open the **Add Agents** screen to view existing agents and the add action.
+All fields are required:
 
-</Step>
+- **Photo**: tap the circle to open the in-app camera. *Clear face, no cap or sunglasses.*
+- **First name** and **Last name** (up to 50 characters each).
+- **Mobile number**: 10 digits. *They log in to the app with this number.*
+- **Email**: must be a valid address.
+- **Address**: house, street, area, pincode (up to 200 characters).
 
-<Step title="Tap Add new agent" icon="plus">
-
-- On the Add Agents screen, tap the **Add new agent** button.
-- The app opens a form with fields for agent name, phone number, and Gmail.
-
-</Step>
-
-<Step title="Fill in agent details" icon="edit">
-
-- Enter the **agent name** as it should appear to admins and in reports.
-- Enter a valid **phone number** for the agent.
-- Enter the agent's **Gmail / email** address.
-- Confirm that all details are correct before saving.
+Tap **Next: Aadhaar**. If something is missing, the bar at the bottom names the first problem, such as *Take the Cashboy's photo* or *Enter a valid 10-digit mobile number*.
 
 </Step>
 
-<Step title="Save the agent" icon="check-circle">
+<Step title="Step 2 — Aadhaar" icon="id-card">
 
-- Tap the **Add** or **Save** button to submit the form.
-- If all validations pass, the system creates the agent record under the current vendor.
-- The new agent appears in the agent list for that vendor.
+Capture the **front** and **back** of the Cashboy's Aadhaar card with the in-app camera. *Both sides, all four corners visible, no glare.* Tap a captured side to retake it.
+
+A note explains: *{name} can start once they log in and punch in with a selfie.*
+
+Tap **Next: verify number**. The button stays disabled until both sides are captured.
+
+</Step>
+
+<Step title="Step 3 — Verify number" icon="shield-check">
+
+The app sends a 6-digit OTP to the Cashboy's mobile number. Ask the Cashboy to read it out. The screen says: *Ask {name} to read out the 6-digit OTP from their SMS. {name} will log in with this number.*
+
+- Enter the code. When all 6 digits are in, the app checks the code and then adds the Cashboy. The button reads **Verify and add {name}**.
+- **Didn't get it? Send OTP again** is available after a 60-second countdown.
+- **Change number** goes back to step 1 to fix the number.
+
+On success, a dialog shows **{name} added to your team** and the Team screen refreshes.
 
 </Step>
 
 </Steps>
 
+### OTP errors and locks
+
+| What the vendor sees | Meaning |
+| --- | --- |
+| *This number is already registered. Use a different number.* | The number already belongs to an account. Use another number. |
+| *Wrong OTP. N tries left.* | The code did not match. The field clears so the vendor can re-enter it. |
+| *Could not send the OTP. Check your internet and try again.* | The OTP request failed. |
+| Bottom button shows **Try again in mm:ss** with a timer | Too many OTPs were sent to this number. *You can send a new OTP when the timer ends.* |
+| Bottom button shows **OTP requests blocked** | CashKr has blocked OTPs for this number. *Call support to unlock it, or change the number.* A **Call support** button is shown. |
+
+<Callout kind="info">
+
+The OTP uses the same send/verify OTP service as vendor login, with the user type set to Cashboy. A lock or block is remembered on the phone for that number, so closing and reopening the screen does not clear it. The timer only appears when the backend sends an unlock time.
+
+</Callout>
+
+## Cashboy detail
+
+Tap a Cashboy card to open their detail page. It shows:
+
+- **Today**: shift status pill, **Punch in** time, **Hours** worked, **Punch out** time (or *Not yet*), and the punch-in selfie with its address when available.
+- **Monthly attendance calendar**: switch months with the arrows (future months are not allowed). Each day is colour-marked. Tap a day to see that day's attendance. Below the calendar are **Present**, **Absent** and **Late** counts.
+- **Today's pickups**: the orders assigned to this Cashboy today. Tap one to open the order.
+- A **Call** icon in the header when a phone number is on file.
+
+### Remove a Cashboy from the team
+
+At the bottom of the detail page, tap **Remove {name} from your team** and confirm (*They will be removed from your team.*). The Cashboy leaves the team list and the vendor info refreshes. If the server rejects the request, an error message shows and nothing changes.
+
+To take a Cashboy off a single order instead, see [Cashboy App](/cashboy-app#assign-or-remove-a-cashboy-on-an-order).
+
 ## Rejected vendor applicant numbers (internal vendors only)
 
 <Callout kind="alert">
 
-**This capability is restricted to internal vendors.** A vendor not marked as internal cannot add the phone number of a rejected vendor applicant as an agent, and should continue to see a generic conflict error.
+This is a backend rule. The app does not show anything special for it. A vendor that is not internal sees the generic *This number is already registered* error.
 
 </Callout>
 
-When someone applies to become a vendor and the application is **rejected**, their phone number remains in the system attached to that closed application. Internal vendors can add such a number as one of their agents.
+When a vendor application is **rejected**, the applicant's phone number stays attached to the closed application. A vendor marked **Internal Vendor** by an admin (on [New Vendors - B2C](/new-vendors---b2c) or [Vendors - B2C](/b2c-vendors)) can add that number as a Cashboy. Rejected applicants are often still good field staff.
 
-This exists because a rejected applicant is often still a viable field operative — they wanted to work in device buyback but did not meet the criteria to run their own vendor account. Internal vendors can bring them on as agents working under the internal vendor's account instead.
+- **Only the phone number is freed.** The applicant's registered email is not released. Use a different email.
+- **The rejection still stands.** The person does not get vendor access. They work as a Cashboy under the internal vendor.
+- **Keep errors generic.** Never tell a vendor that a number belongs to a rejected application.
 
-### Who can do this
+<Expandable title="Open questions (not confirmed in code)" default-open="false">
 
-A vendor is internal when an admin has enabled the **Internal Vendor** toggle on their profile. That toggle is set either during approval on [New Vendors - B2C](/new-vendors---b2c) or later from the vendor detail panel on [Vendors - B2C](/b2c-vendors).
+- Whether the rejected application record is linked to the new Cashboy.
+- Whether two internal vendors can add the same rejected number.
+- Whether an active Cashboy can re-apply as a vendor on the same number.
+- Whether there is a waiting period after rejection.
 
-<Columns cols={2}>
-
-<Card title="Internal vendor" icon="check-circle">
-
-Can add a rejected applicant's phone number as an agent. The number is accepted rather than blocked as a conflict.
-
-</Card>
-
-<Card title="External vendor" icon="x-circle">
-
-Cannot. Attempting to add a rejected applicant's number fails with a generic conflict error.
-
-</Card>
-
-</Columns>
-
-### Only the phone number is freed
-
-<Callout kind="alert">
-
-**The phone number is the only field released for reuse.** The email address the applicant registered with is **not** freed. Supply a different email for the agent record.
-
-</Callout>
-
-In practice, an internal vendor adding a rejected applicant fills the form like this:
-
-| Field | Behaviour |
-| --- | --- |
-| **Phone number** | The applicant's registered number can be reused. This is the point of the feature. |
-| **Email / Gmail** | Must be a different address. The applicant's registered email stays tied to the closed application and is rejected. |
-| **Agent name** | Entered normally, with the usual validation. |
-
-### Visibility
-
-<Callout kind="info">
-
-This capability is **known only to internal vendors**. The rejected applicant is **not notified** when their number is added as an agent, and there is no consent step in the flow.
-
-Do not surface the capability in external-vendor UI, help text, or error messages.
-
-</Callout>
-
-### What this does not change
-
-- **Rejection still stands.** Adding the number as an agent does not reverse, reopen, or re-approve the rejected vendor application. The person does not gain vendor access.
-- **The agent works under the internal vendor.** They are an agent on that vendor's account, with the same scoping as any other agent — they see orders their vendor assigns to them.
-- **All other validation still applies.** Name, phone format, and email format rules are unchanged, as are duplicate checks within the same vendor's own agent list.
-
-### Open questions
-
-<Callout kind="alert">
-
-The following behaviours are **not yet confirmed**. They are listed so the gaps are visible rather than assumed. Someone with implementation knowledge should confirm and remove this section.
-
-</Callout>
-
-<Expandable title="What happens to the rejected vendor record itself?" default-open="false">
-Unknown. It is not documented whether the closed application is left untouched, marked as converted to an agent, or linked to the new agent record.
-
-This matters for auditing — without a link, nobody reviewing an internal vendor's agent list can tell which agents were previously rejected applicants.
 </Expandable>
 
-<Expandable title="Can two internal vendors add the same rejected number?" default-open="false">
-Unknown. Duplicate checks are documented as scoped to a single vendor, so the same number could potentially become an agent under two different internal vendors at once. It is not documented whether this is blocked.
-</Expandable>
+## Admin visibility
 
-<Expandable title="Can a rejected applicant who is now an agent re-apply as a vendor?" default-open="false">
-Unknown. It is not documented whether being an active agent blocks a fresh vendor application on the same number, or what happens to the agent record if a later application is approved.
-</Expandable>
+The Cashboys linked to a vendor appear in the vendor details in the Admin Panel. Attendance comes from the Cashboy's punch-in and punch-out selfies.
 
-<Expandable title="Is there a time limit after rejection?" default-open="false">
-Unknown. It is not documented whether a number becomes available immediately on rejection, only after a waiting period, or whether very old rejections remain eligible indefinitely.
-</Expandable>
+## Tester checklist
 
-## Field rules and validation
-
-Field-level validation ensures that only usable and consistent agent data is stored.
-
-<ParamField body="agentName" param-type="string" required="true" show-location="false">
-
-Agent's full name. Must not be empty and should contain readable characters (no only-symbol entries). Use the name that the vendor and admin teams recognize.
-
-</ParamField>
-
-<ParamField body="phoneNumber" param-type="string" required="true" show-location="false">
-
-Agent's contact phone number. Required and must be in a valid phone format with the correct number of digits for the supported region. Reject clearly invalid patterns such as alphabetic characters or too few digits.
-
-If the number belongs to a rejected vendor applicant, it is accepted only when the logged-in vendor is an internal vendor.
-
-</ParamField>
-
-<ParamField body="email" param-type="string" required="true" show-location="false">
-
-Agent's Gmail or email address. Required and must follow a standard email format. Reject entries that do not contain a valid local part, `@` symbol, and domain.
-
-Unlike the phone number, an email tied to a rejected vendor application is **not** released for reuse. A different address is required, including for internal vendors.
-
-</ParamField>
-
-<Callout kind="info">
-
-The form should block submission until all required fields are present and valid. Show inline error messages next to invalid fields and keep the Add or Save action disabled or failing with clear feedback.
-
-</Callout>
-
-## System logic
-
-The system applies consistent backend rules when a vendor adds an agent.
-
-- **Scoped to vendor**: The app creates each agent record under the currently logged-in vendor's ID so agents do not leak across vendors.
-- **Duplicate checks**: Before saving, the system checks for existing agents for the same vendor with the same phone number or email and rejects duplicates.
-- **Internal vendor check for rejected numbers**: When the submitted phone number matches a rejected vendor application, the backend allows the agent to be created only if the requesting vendor is flagged as internal. Enforce this server-side, not only in the app.
-- **Phone only, never email**: The reuse exemption applies to the phone number field alone. An email belonging to a rejected application is still treated as taken, regardless of whether the requesting vendor is internal.
-- **Invalid entry prevention**: The backend revalidates phone and email formats and rejects invalid submissions even if the client-side validation is bypassed.
-- **Auditability**: Vendor–agent relationships are stored so admins can review which agents belong to which vendor and when they were created or updated.
-
-<Callout kind="info">
-
-Admins can see the list of agents linked to a vendor in the vendor details section of the Admin Panel. This supports monitoring, troubleshooting, and compliance reviews.
-
-</Callout>
-
-## Connections
-
-The Add Agents feature links vendor-side operations with admin oversight and pickup handling.
-
-- **Admin Panel**: In the Admin Panel, vendor details include a section that displays all agents associated with that vendor, using the same data entered in the Vendor App.
-- **New Vendors - B2C**: Rejected applications on that page are the source of the numbers internal vendors can reuse as agents.
-- **Pickups and orders**: When a vendor uses agents to manage pickups or handle orders, the stored agent information can be used to attribute actions or communication to specific agents, improving traceability and support.
-- **Reporting**: Because each agent is tied to a vendor ID, reporting and analytics can group activity by both vendor and agent where needed.
-
-## Common states and errors
-
-The Add Agents flow should clearly communicate both success and failure states.
-
-**Successful save**
-
-- The app closes the agent form or resets it.
-- A confirmation message appears, and the new agent shows in the agent list for that vendor.
-
-**Typical validation and error cases**
-
-- **Duplicate phone number**:
-  - Error when the phone number already exists for an agent under the same vendor.
-  - Show a message such as: `An agent with this phone number already exists for this vendor.`
-
-- **Duplicate email / Gmail**:
-  - Error when the email already exists for an agent under the same vendor.
-  - Show a message such as: `An agent with this email already exists for this vendor.`
-
-- **Rejected applicant number, non-internal vendor**:
-  - Error when the number belongs to a rejected vendor application and the requesting vendor is not internal.
-  - Show a message that does not disclose why the number is in the system, for example: `This phone number cannot be added as an agent.`
-
-- **Rejected applicant email, any vendor**:
-  - Error when the email belongs to a rejected vendor application. Only the phone number is freed for reuse.
-  - Show a generic message such as: `This email cannot be used. Enter a different email address.`
-
-- **Invalid phone format**:
-  - Error when the phone field contains non-numeric characters (beyond allowed symbols) or an incorrect length.
-  - Show a targeted message and keep focus on the phone field.
-
-- **Invalid email format**:
-  - Error when the email does not match a valid email pattern.
-  - Show a targeted message and keep focus on the email field.
-
-- **Save failure (network or server)**:
-  - Error when the backend cannot create the agent record.
-  - Show a non-technical message and allow retry, for example: `Something went wrong while saving the agent. Try again.`
-
-<Callout kind="alert">
-
-Never state that a number or email was rejected as a vendor application. That would leak another person's application outcome, and would turn the agent form into a lookup tool for checking whether any given number applied and was refused. Keep these errors generic.
-
-</Callout>
-
-## Developer and tester notes
+- Add a Cashboy with each field missing in turn and confirm the bottom bar names the problem.
+- Try an already-registered number and confirm the *already registered* error at step 3.
+- Enter a wrong OTP and confirm the tries-left message. Send OTPs repeatedly and confirm the timer lock on the bottom button.
+- Confirm the new Cashboy can log in with that number and appears on the Team screen.
+- Remove a Cashboy and confirm they disappear from the Team list.
 
 <Callout kind="tip">
 
-Use these checks to validate that the Add Agents implementation behaves consistently across client and backend.
+Only test the OTP step with internal test numbers. Each send delivers a real SMS.
 
 </Callout>
-
-- **Vendor scoping**:
-  - Confirm that agents created while logged in as Vendor A do not appear for Vendor B.
-  - Inspect stored data to ensure the vendor ID is correctly linked to each agent.
-
-- **Internal vendor gating**:
-  - As an **internal** vendor, add an agent using the phone number of a rejected vendor application and a fresh email. Confirm it succeeds.
-  - As an **internal** vendor, attempt the same number with the applicant's **original email**. Confirm it fails — only the phone is freed.
-  - As an **external** vendor, attempt the rejected number. Confirm it is rejected, and that the error does not reveal the application outcome.
-  - Bypass the client and call the API directly as an external vendor. Confirm the backend still blocks it.
-  - Flip a vendor from internal to external and confirm the behaviour changes accordingly.
-
-- **Duplicate prevention**:
-  - Attempt to create two agents for the same vendor with the same phone number.
-  - Attempt to create two agents for the same vendor with the same email.
-  - Verify that the backend blocks duplicates even if the client-side check is bypassed.
-
-- **Validation coverage**:
-  - Test empty, partially filled, and invalid combinations of name, phone, and email.
-  - Ensure the app shows clear, field-specific error messages and does not create records with invalid data.
-
-- **Admin visibility**:
-  - After creating agents in the Vendor App, open the corresponding vendor in the Admin Panel.
-  - Verify that the vendor details section correctly lists the new agents and their contact information.
-
-- **Resilience**:
-  - Simulate network failures or server errors during save.
-  - Confirm that the app handles failures gracefully, does not create duplicate agents on retry, and surfaces a clear message to the user.
 
 ## Related pages
 
 <Columns cols={2}>
 
-<Card title="New Vendors - B2C" href="/new-vendors---b2c" icon="user-plus" cta="See rejection flow">
+<Card title="Cashboy App" href="/cashboy-app" icon="bike" cta="See the Cashboy side">
 
-Where vendor applications are accepted or rejected, and where the Internal Vendor toggle is first set.
+What a Cashboy sees after login, plus assigning and removing Cashboys on orders.
 
 </Card>
 
-<Card title="Vendors - B2C" href="/b2c-vendors" icon="users" cta="Open vendor list">
+<Card title="More, Score & Settings" href="/more-and-score" icon="settings" cta="Open overview">
 
-The vendor detail panel where the Internal Vendor toggle lives and where a vendor's agents are visible to admins.
+Other More tab features, including attendance, training and settings.
 
 </Card>
 

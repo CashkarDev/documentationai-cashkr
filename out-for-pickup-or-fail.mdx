@@ -5,261 +5,247 @@ description: Decide whether to move an In Progress order to pickup or fail it, i
 
 ## Overview
 
-Use **Out for Pickup** to move a qualified lead into pickup and inspection, or **Fail** to close a lead that cannot continue. This choice controls whether the order proceeds to on-site inspection or is permanently closed as a failed lead.
+After the call result is saved, the order page shows two choices at the bottom: **Fail** and **Out for pickup**.
+
+- **Out for pickup** — the vendor (or Cashboy) is leaving for the customer. The full address, directions and live location sharing turn on, and the order moves to **Orders → Active**.
+- **Fail** — the order cannot continue. The vendor picks a reason, takes a selfie (and a photo or signature for some reasons), and the order closes as failed.
 
 <Callout kind="info">
 
-- **Out for Pickup**: Proceed with pickup and inspection. Customer receives an out-for-pickup email and the vendor will complete OTP-based verification on-site.
-- **Fail**: Stop the order. The lead flow ends and the system records the failure reason and timestamp.
+**Fail** stays available after Out for pickup and after the inspection code is verified. The list of reasons changes once the device has been checked.
 
 </Callout>
 
 ## Where this step happens
 
-This decision happens **after you record the call outcome** on the Call Disposition screen.
-
-- Complete [Call Disposition](/call-disposition) for an **In Progress** order.
-- Return to the order under [InProgress Orders](/inprogress-orders).
-- On the order detail, choose **Out for Pickup** or **Fail** based on the outcome of your call.
+1. Open the order from **Orders → Booked**.
+2. Call the customer and **Save call result**. See [Call Disposition](/call-disposition).
+3. **Fail** and **Out for pickup** now appear at the bottom of the order page.
 
 ## Out for Pickup flow
 
-Use Out for Pickup when the customer agrees to sell and you will proceed with pickup and inspection.
-
 <Steps>
 
-  <Step title="Mark order as Out for Pickup" icon="arrow-right">
+<Step title="Tap Out for pickup" icon="bike">
 
-  - On the In Progress order detail, tap **Out for Pickup**.
-  - Confirm that you are proceeding with pickup.
+On the order page tap **Out for pickup**.
 
-  After this, the system updates the order to out-for-pickup state.
+</Step>
 
-  </Step>
+<Step title="Allow location all the time" icon="map-pin">
 
-  <Step title="Customer receives Out for Pickup email" icon="mail">
+On Android the app checks three things before letting the vendor continue: **GPS is on**, **Location allowed**, and **Allowed all the time**. If any is missing, a sheet opens: **Allow location all the time** — *"The customer sees your live location while you are on the way. You can go Out for Pickup only after this is allowed."*
 
-  - The customer receives an **Out for Pickup** email with pickup details.
-  - The website and Customer App reflect the updated status so the customer can track progress.
+- Each item shows **Done** or **Needed**.
+- The main button fixes the next missing item: **Turn on GPS**, **Allow location**, or **Open Settings**.
+- The sheet explains the manual steps: tap **Open Settings** → **Permissions** → **Location** → **Allow all the time**, then press back. The app continues by itself once it is allowed.
+- Tip shown: *"Settings not opening the right page? Go to Settings → Apps → Cashkr Partners → Permissions → Location → Allow all the time."*
+- **Cancel** closes the sheet and the order stays where it was.
 
-  Use this as confirmation that the order has moved from call stage to pickup stage.
+</Step>
 
-  </Step>
+<Step title="Check the Out for pickup page" icon="map">
 
-  <Step title="Start inspection and enter lead OTP" icon="terminal">
+The page shows:
 
-  - On the vendor app, the order now shows an **Inspection Started** option.
-  - Visit the customer, start inspection, and tap **Inspection Started**.
-  - Ask the customer for the **lead OTP** they received.
-  - Enter the lead OTP into the app to verify the customer and the lead.
-  - The **inspection timer** starts automatically when you tap **Inspection Started**, displaying a countdown based on the device type's configured inspection duration.
+- A map pin of the customer's location (if the address has one).
+- **Pickup area** (or *"Area not shared yet"*).
+- **When you tap Out for pickup**: *"The full address and flat number show here"*, *"Directions open in Google Maps"*, *"You can share your location with the customer in chat"*.
+- The **Cashboy row** — vendors can still assign or change the Cashboy here.
 
-  After successful OTP verification, the app unlocks final order actions.
+</Step>
 
-  </Step>
+<Step title="Slide when you leave" icon="arrow-right">
 
-  <Step title="Complete order or requote after OTP verification" icon="check-circle">
+Slide **Slide when you leave for pickup**. The status changes to **Out for pickup**, a confirmation shows (*"The lead status has been successfully updated to 'Out for Pickup'"*), and the **pickup map** opens automatically.
 
-  - Once the OTP is verified, the app shows **Complete Order** and **Requote** buttons.
-  - Tap **Complete Order** when you finish inspection and agree on the initial price.
-  - Tap **Requote** if the final price must change based on actual device condition. For failing after a changed quote, follow the dedicated [Fail After Requote](/fail-after-requote) flow.
+</Step>
 
-  These actions move the order from pickup/inspection into final resolution.
+<Step title="Ride to the customer and slide Arrived" icon="navigation">
 
-  </Step>
+On the pickup map, use **Start navigation** to open Google Maps, and slide **Arrived** at the building. The customer is then sent the inspection code. See [Pickup Map & Location Tracking](/pickup-map-location-tracking).
+
+</Step>
+
+<Step title="Enter the inspection code" icon="lock">
+
+The **Inspection code** screen opens: *"Ask {name} for the 4-digit inspection code"*. The customer gets it on email or WhatsApp. A selfie is needed to start. After **Verify code**, the inspection timer starts and the app moves on to **Inspect device**. See [Inspection](/inspection).
+
+If the vendor taps **Enter inspection code** on the order page before sliding **Arrived**, the pickup map opens first.
+
+</Step>
+
+<Step title="Finish or give a new price" icon="check-circle">
+
+After the code is verified, the order page shows **Fail**, **New price** and **Inspect device** (or **Finish order** once a new price was given). See [Requote Order](/requote-order) and [Fail After Requote](/fail-after-requote).
+
+</Step>
 
 </Steps>
+
+<Callout kind="alert">
+
+**Location "Allow all the time" is a hard gate for Out for pickup on Android.** There is no skip. If a vendor cannot go Out for pickup, check that GPS is on and the Cashkr Partners app's location permission is set to **Allow all the time** (not "Only while using the app").
+
+</Callout>
 
 ## Fail flow
 
-Use Fail when the order **cannot be continued** after speaking with the customer.
-
 <Steps>
 
-  <Step title="Choose Fail from the order" icon="x-circle">
+<Step title="Tap Fail" icon="x-circle">
 
-  - Open the In Progress order detail.
-  - Tap **Fail** when the lead will not proceed (for example, customer no longer wants to sell).
+On the order page tap **Fail**. A sheet opens: **Why are you failing this order?** — *"Pick the closest reason. Some need a photo or a signature."*
 
-  This opens the failure reason screen.
+</Step>
 
-  </Step>
+<Step title="Pick a reason" icon="list">
 
-  <Step title="Select a failure reason" icon="settings">
+The first five reasons are shown, with **+ {count} more reasons** to see the rest. Reasons that need extra proof are tagged **Photo needed** or **Signature needed**. The button reads **Continue with "{reason}"**.
 
-  - Pick the most accurate **failure reason** from the list, such as:
-    - **Not interested in selling**
-    - **Was just checking**
-  - Add any additional notes if your build supports it.
+</Step>
 
-  Make sure the selected reason clearly reflects why the lead is not continuing.
+<Step title="Take a selfie" icon="camera">
 
-  </Step>
+Every fail needs a selfie taken at that moment. If it is skipped: *"Self Photo Required — Capture your selfie to fail this order."*
 
-  <Step title="Submit and close the lead" icon="check">
+</Step>
 
-  - Tap **Submit** to confirm the failure.
-  - The system ends the lead flow and marks the order as **Failed**.
+<Step title="Add proof if the reason needs it" icon="file-check">
 
-  The order moves out of your active In Progress list and appears in Admin as a failed order.
+- **Photo needed** — the camera opens for a device photo. Without it: *"A photo of the device is needed for this reason."*
+- **Signature needed** — the customer signature page opens and the fail is finished there.
 
-  </Step>
+</Step>
+
+<Step title="Done" icon="check">
+
+If the inspection timer ran out, the delay reason is asked first (see below). The app then shows **Order marked as failed** and the order leaves Booked/Active.
+
+</Step>
 
 </Steps>
 
+### Fail reasons — before the device is checked
+
+Shown until the inspection code is verified (heading **BEFORE YOU CHECK THE DEVICE**):
+
+| Reason | Extra input |
+| --- | --- |
+| Not interested in selling | — |
+| Sold the device elsewhere | — |
+| Not reachable or not responding | — |
+| Was just checking the price | — |
+| Getting a better price elsewhere | — |
+| Rescheduled many times | — |
+| Customer out of town | — |
+| Duplicate order | — |
+| Roadside pickup | — |
+| Dealer order | — |
+| Customer cancelled in chat | Optional note from the chat |
+| Finance phone | Describe the finance problem + customer signature |
+| Clone device | Device photo |
+| Others | Written reason, 10–150 characters |
+
+### Fail reasons — after the device is checked
+
+Shown once the inspection code is verified or a new price was given (heading **AFTER YOU CHECK THE DEVICE**):
+
+| Reason | Extra input |
+| --- | --- |
+| New price not accepted *(only if a new price was given)* | Price you offered + price the customer wants + customer signature |
+| Finance phone | Describe the finance problem + customer signature |
+| Wrong model | Device photo |
+| Clone device | Device photo |
+| Not interested in selling | — |
+| Others | Written reason, 10–150 characters |
+
 <Callout kind="info">
 
-Failing an order is **final for this lead flow**. To re-open or re-create a lead after failure, follow your internal lead creation or reassignment process.
+For **Sell together** groups, failing from the Sell together page fails every device in the group with one reason. Only reasons that need no photo or signature are offered there.
 
 </Callout>
 
-## Inspection timer and delay reasons
+Failing is **final** for this order. Orders failed before the visit can come back as credits automatically; orders failed after the visit go to **Orders → Issues** as **Under review** while the team checks the proof. See [To Be Failed](/to-be-failed).
 
-<Callout kind="info">
+## Delay reason
 
-The inspection timer starts when the vendor taps **Inspection Started**. It shows a countdown based on the configured inspection duration for the device type. If the timer expires before the vendor completes or fails the order, the vendor must select a **delay reason** from a predefined list before proceeding to complete or fail. Total time taken and the selected delay reason are stored with the order.
+The inspection timer starts after the inspection code is verified. See [Inspection Timer](/inspection-timer).
 
-</Callout>
+- If the timer runs out, a sheet opens: **Order not complete?** — *"Your assigned time is over. Tell us why it is delayed. The reason is sent when you complete the order."*
+- The vendor must pick one reason and tap **Submit reason**. The sheet cannot be closed without a reason.
+- It is asked **only once per order**. If the vendor has already been asked for that order, it is not asked again — not later in the steps, and not when completing or failing.
+- If no reason was ever given (for example the app was closed), the order is closed with *"Delay reason not given by vendor"* and how late it was.
+- A reschedule keeps a reason that was already given.
 
-- The timer is visible to the vendor throughout the inspection as a countdown.
-- If the vendor finishes within the configured duration, no delay reason is needed.
-- If the timer expires, the app shows a delay reason selection screen and blocks Complete/Fail until a reason is chosen.
-- Common delay reasons include customer questions about pricing, device condition requiring deeper inspection, customer not ready at pickup location, or network/app issues.
-- After selecting a delay reason, the vendor proceeds with the normal Complete or Fail flow.
+Delay reasons:
 
-See the [Inspection Timer](/inspection-timer) page for the full feature overview and configuration details.
+- Customer was still backing up or resetting the device (iCloud / Google / SIM)
+- Customer negotiating on the final price after inspection
+- Device was locked — pattern, password, iCloud, MDM or EMI lock
+- Device did not match the booking — model, variant, storage or condition
+- Extra testing required — suspected repair, tampering, or display / touch / camera fault
+- More than one device inspected in this visit
+- App not working or no network at customer location — form stuck, upload failing, crash
+- Waiting for price approval or support response from Cashkr
+- Inspection was completed on time, only submission was delayed
 
 ## Inputs captured
 
-The system records specific inputs at this step for tracking and audit.
-
-- **Fail action**
-  - **Failure reason** selected from the predefined list (for example, Not interested in selling, Was just checking).
-  - **Failure timestamp** when you submit the fail action.
-- **Out for Pickup and inspection**
-  - **Out for Pickup timestamp** when you mark the order as Out for Pickup.
-  - **Inspection Started timestamp** when you start inspection.
-  - **Lead OTP value** entered by the vendor.
-  - **OTP verification outcome** (success or failure) including time of verification.
-  - **Inspection timer duration** (configured maximum duration for the device type).
-  - **Total time taken** (actual elapsed time from Inspection Started to completion or failure).
-  - **Delay reason** (selected by vendor if the inspection timer expired before completion or failure).
-
-These inputs feed into reporting, Admin views, and customer-visible status.
+- **Fail**
+  - Fail reason (and **before/after check** stage).
+  - Selfie taken at the moment of failing.
+  - Device photo, signature, offered/expected prices, or written note where the reason needs them.
+  - Time taken and delay reason (or *"No delay"*), stamped with IST time.
+- **Out for pickup and inspection**
+  - Out for pickup time.
+  - Live location while on the way, and the **Arrived** position.
+  - Inspection code verification result.
+  - Inspection time taken and delay reason.
 
 ## System logic and state updates
 
-The app drives different system behavior depending on the action you choose.
-
+- **Out for pickup**
+  - Order status becomes **Out for Pickup**; the order moves to **Orders → Active** with the pill **{name} on the way**.
+  - The full address, **Directions** and chat location sharing turn on.
+  - Live location is shared with the customer until **Arrived**.
+  - The customer is notified, and the Customer App and website show the new status.
+- **Arrived**
+  - Location sharing stops and the inspection code is sent to the customer.
 - **Fail**
-  - Ends the **lead flow** for that order.
-  - Saves the **failure reason** and **timestamp**.
-  - Moves the order into **Failed Orders** in the Admin Panel.
-  - Updates the order status on the **Customer App** and **website** so the customer sees that the order is no longer active.
-
-- **Out for Pickup**
-  - Updates the order status to **Out for Pickup**.
-  - Triggers the **Out for Pickup email** to the customer.
-  - Makes **Inspection Started** available in the vendor app.
-  - After OTP verification, unlocks **Complete Order** and **Requote** actions.
-  - Syncs status updates to the **Customer App** and **website** for tracking.
-
-- **Inspection timer**
-  - The timer runs during the inspection phase, starting when **Inspection Started** is tapped.
-  - If the timer expires, the system requires a **delay reason** before allowing completion or failure.
-  - The **total time taken** and **delay reason** are recorded in the order data and visible in Admin order details.
-
-## Connections
-
-Out for Pickup and Fail are connected to multiple systems and views.
-
-- **Admin Panel**
-  - Failed orders appear under **Failed Orders** with reason and timestamp.
-  - Out-for-pickup and inspection events are available for support and analytics.
-
-- **Customer App and Website**
-  - Order status updates in real time for:
-    - Out for Pickup
-    - Inspection in progress (if surfaced)
-    - Failed
-  - Customers can track their order from the **Order Confirmation & Tracking** and **Track Orders** views.
-
-- **Email notifications**
-  - Out for Pickup triggers a **vendor out-for-pickup email** to the customer.
-  - OTP and other messages follow your existing notification configuration.
+  - The order closes as failed with the reason, proof and timestamp.
+  - It shows in the Admin Panel under failed orders, and in the vendor's **Done** (or **Issues** if under review).
+  - The Customer App and website show the order is no longer active.
 
 ## Common states and errors
 
-Use this section to resolve typical issues around this step.
+### Cannot go Out for pickup
 
-### Wrong or expired OTP
+- The location sheet keeps showing **Needed** — location is not **Allow all the time**, or GPS is off.
+- The status update failed — the app shows the error; try the slide again.
 
-- **Symptom**: OTP entry fails or shows an invalid/expired message.
-- **What to check**
-  - Confirm the customer is reading the **latest OTP** they received.
-  - Verify that you are entering the OTP for the **correct lead**.
-  - Retry once, then escalate if OTP continues to fail.
-- **Impact**
-  - Inspection cannot proceed to **Complete Order** or **Requote** until OTP verification succeeds.
+### Wrong or expired inspection code
+
+- *"That code is not right. Check it with the customer and try again."*
+- If the customer did not get it, use **Customer did not get it? Send it again**.
+- The code is only sent after **Arrived**.
+
+### Fail button missing
+
+The call result has not been saved yet. See [Call Disposition](/call-disposition).
 
 ### Status not syncing to Customer App or website
 
-- **Symptom**: Vendor app shows Out for Pickup or Failed, but the customer still sees an older status.
-- **What to check**
-  - Confirm you submitted the **Fail** or **Out for Pickup** action (no pending confirmation modals).
-  - Wait a short period for sync and then refresh the Customer App or website view.
-- **Next step**
-  - If the status still does not update, capture:
-    - Order ID
-    - Current vendor app status
-    - Screenshot of the customer view
-  - Share with support or engineering for API sync investigation.
-
-### Out-for-pickup email not received
-
-- **Symptom**: Customer reports they did not receive the Out for Pickup email.
-- **What to check**
-  - Verify the order is marked **Out for Pickup** in the vendor app.
-  - Confirm the customer email in the order details is correct.
-  - Ask customer to check spam/junk folders.
-- **Next step**
-  - If still missing, raise a ticket with the order ID for email service and event-log review.
-
-### Missing failure reason
-
-- **Symptom**: System allows Fail without a clear reason, or Admin cannot see the reason.
-- **What to check**
-  - Ensure the **failure reason dropdown** is mandatory in the latest build.
-  - Confirm that the selected reason appears in **Admin → Failed Orders**.
-- **Next step**
-  - For any failed orders missing a reason, log examples for data-migration or validation fixes.
+Capture the order ID, the vendor app status, and a screenshot of the customer view, and share them with support.
 
 ## Developer and tester notes
 
 <Callout kind="tip">
 
-- **State transitions**
-  - Verify the transition from **In Progress → Out for Pickup → Inspection Started → Complete/Requote** and **In Progress → Failed**.
-  - Confirm that failing an order **removes it from active In Progress lists** and surfaces it in Admin **Failed Orders** with reason and timestamp.
-
-- **Audit fields**
-  - Ensure API payloads capture:
-    - Failure reason and failure timestamp.
-    - Out-for-pickup timestamp.
-    - Inspection started timestamp.
-    - Lead OTP value (if stored) and verification result.
-  - Validate that these fields are available for reporting.
-
-- **Cross-system sync**
-  - Test that status and timestamps match across:
-    - Vendor App
-    - Customer App
-    - Website
-    - Admin Panel
-  - Inspect event logs when OTP fails to confirm proper error codes and messages.
-
-- **Requote integration**
-  - After OTP verification, confirm that **Requote** routes into the [Fail After Requote](/fail-after-requote) logic when the requoted offer is rejected.
-  - Make sure requote-related failures do not overwrite the original **Fail** reasons for non-requote cases.
+- **State transitions:** In Progress → Out for Pickup → Arrived → code verified → Complete/Requote, and In Progress → Failed at each stage.
+- **Location gate:** deny "all the time" and verify Out for pickup cannot proceed; grant it in Settings and verify the sheet closes by itself.
+- **Fail lists:** verify the before-check list before code verification and the after-check list afterwards; "New price not accepted" only after a requote.
+- **Delay reason:** let the timer expire, verify the sheet appears once, and is not asked again on fail/complete.
+- **Requote:** after a rejected new price, verify the fail goes through the [Fail After Requote](/fail-after-requote) signature flow.
 
 </Callout>

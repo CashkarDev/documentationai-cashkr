@@ -1,126 +1,168 @@
 ---
 title: Logout - Vendor App
-description: Log out of the Vendor App from the hamburger menu, understand what happens to the session, and how logout affects access and testing.
+description: Log out of the Vendor App from the More tab, understand what happens to the session, and how logout affects access and testing.
 ---
 
 ## Overview
 
-Logout in the Vendor App allows vendors to securely end their session and return to the login screen. Use it when switching users, changing devices, or finishing work for the day.
+Logout ends the partner's session on this phone and returns to the start of the app. Use it when switching users, changing phones, or handing the phone to someone else.
+
+Logout only affects this phone. It does not close the partner account. To close the account permanently, see [Close account](#close-account) below.
 
 ## Step-by-step: log out
 
-<Steps>
+<Tabs>
+  <Tab title="Vendor" icon="store">
+    <Steps>
+      <Step title="Open More" icon="menu">
+        Tap **More** in the bottom bar.
+      </Step>
+      <Step title="Tap Log out" icon="log-out">
+        Scroll to the bottom and tap **Log out** (shown in red, next to the app version).
+      </Step>
+      <Step title="Confirm" icon="check">
+        The app asks **Log out of CashKr Partners?** – "You will not get new order alerts on this phone until you log in again." Tap **Log out** to confirm, or **Stay logged in** to cancel.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Cashboy" icon="bike">
+    <Steps>
+      <Step title="Open the menu or Profile" icon="menu">
+        On the cashboy home, open the menu (**More**) or the **Profile** tab.
+      </Step>
+      <Step title="Tap Log out" icon="log-out">
+        Tap **Log out**.
+      </Step>
+      <Step title="Confirm" icon="check">
+        Confirm in the same **Log out of CashKr Partners?** dialog.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
 
-  <Step title="Open the menu" icon="menu">
-
-  - On any main screen, tap the **hamburger menu** in the top corner.
-
-  </Step>
-
-  <Step title="Choose Logout" icon="log-out">
-
-  - In the menu, tap **Logout**.
-  - Confirm any prompt if it appears.
-
-  </Step>
-
-  <Step title="Return to login screen" icon="arrow-right">
-
-  - The app ends the current session.
-  - The screen navigates to the **Vendor login** screen.
-
-  </Step>
-
-</Steps>
-
-After these steps, the vendor must log in again with valid credentials to access any vendor features.
+After logout the partner must log in again with phone number, OTP and selfie.
 
 ## What happens after logout
 
 <Callout kind="info">
-
-Logout clears the active vendor session on the device and requires a fresh login before accessing any vendor data again.
-
+Logout clears the partner's data from this phone and stops order alerts. Nothing is deleted from the partner's CashKr account.
 </Callout>
 
-When a vendor logs out:
+When a partner logs out, the app:
 
-- The app clears the saved token or session data from the device storage.
-- The app navigates to the **login** screen.
-- The current vendor is no longer treated as authenticated on that device.
+- Removes the login and the one-phone session record from the phone.
+- Stops order notifications to this phone by deleting its notification token. If that fails (for example no internet), the app retries the next time the app comes to the foreground and before the next login.
+- Clears all saved app data on the phone, including cached orders, notifications, banners, stories, training lists, any account hold message, and saved In Progress filters.
+- Keeps only two things: that the welcome slides were already seen, and any OTP limit or block saved for a phone number (so logging out does not bypass an OTP block).
+- Returns to the start of the app. Because the saved language is also cleared, the partner is asked to **Choose your language** again, then sees the login screen.
 
-If the vendor closes and reopens the app after logout, they should still see the login screen until they sign in again.
+<Callout kind="alert">
+Manual logout also clears any unfinished order completion saved on the phone (for example steps already filled in for an order or a pending payout screen). Ask partners to finish or submit open completions before logging out. When the app signs a partner out because the session expired, it keeps these unfinished completions so they can resume after logging back in.
+</Callout>
+
+## Automatic logouts
+
+A partner can also be logged out without tapping **Log out**:
+
+| Reason | What the partner sees |
+| --- | --- |
+| Logged in on another phone (one phone per account) | **Session Expired** – "You have Logged-in in another device." or **Login expired** – "Please log in again." |
+| Server rejects the session (for example token expired or revoked) | **Login expired** – "Please log in again." |
+| Daily logout at about 4:00 AM IST (if they logged in before 4:00 AM that day) | Returns to the start of the app; if the app was in the background, this happens when it is next opened |
+
+See [Vendor Registration & Login](/vendor-registration-login) for the one-phone rule.
 
 ## Key rules and behaviors
 
-These rules define how the app should behave once logout is complete:
+- **Protected screens blocked** – After logout, no order, wallet or team screen opens without logging in again.
+- **Back button** – Back from the login screen does not return to old screens.
+- **Session is device-specific** – Logout affects only this phone. It does not log out the customer app, website or other systems.
+- **No server call** – Logout works offline. The notification token removal is retried later if the phone is offline.
 
-- **Protected screens blocked**  
-  After logout, vendors must not access any protected screens (for example, Available Orders, InProgress Orders, Buy Credits) without logging in again.
+<Callout kind="alert">
+The backend's record of the phone's notification token is not cleared by logout. The phone itself stops receiving alerts because its token is deleted on the phone.
+</Callout>
 
-- **Back button behavior**  
-  If the vendor taps the device back button from the login screen after logout, the app should not reopen previously protected screens with old data. At most, it should close the app or stay on login.
+## Close account
 
-- **Session is device-specific**  
-  Logout affects only the session on that specific device. It does not log out the vendor from the customer app, website, or other systems.
+Vendors can ask CashKr to close their partner account permanently from **More → Close account** ("Ask to close your partner account"). This option is not shown to cashboys.
 
-- **Actions stop immediately**  
-  Any in-progress actions that require an authenticated session (like viewing orders) must stop working until the vendor logs in again.
+<Steps>
+  <Step title="Read the warnings" icon="alert-triangle">
+    **This can't be undone**: the CashKr Partner profile and all linked data are removed permanently, and access to order history, earnings and credits is lost.
+
+    **Before you continue**:
+    - Close or hand over any order still in progress. Accounts with open orders are not deleted.
+    - Unused credits are refunded at **₹10 per credit** to the UPI ID, bank account or payment QR added on this screen, before the account is erased.
+    - Once deleted, the partner cannot log in again, so refund details must be double-checked.
+  </Step>
+  <Step title="Pick a reason" icon="list">
+    **Why are you leaving?** Pick one: I no longer work with CashKr Partner; I have another CashKr Partner account; I am not getting enough orders; The CashKr Partner app is difficult to use; Privacy concerns about my data; Other. Choosing **Other** opens an optional text box.
+  </Step>
+  <Step title="Add refund details (if credits remain)" icon="wallet">
+    If the vendor has credits, the screen shows "Send my refund of {credits} credits (₹{amount}) to" and one of:
+    - **UPI ID**
+    - **Bank** (account holder name, account number, IFSC code, bank name optional)
+    - **UPI QR** (a screenshot of the payment QR, max 10 MB)
+
+    The QR image is removed once the account is deleted. UPI and bank details are kept as a record of where the refund was sent.
+  </Step>
+  <Step title="Confirm" icon="check-square">
+    Tick "I understand that my account and the data listed above will be permanently deleted, and that this cannot be undone." Tap **Request account closing**, then confirm **Close account** in the dialog (or **Keep my account**).
+  </Step>
+  <Step title="Request submitted" icon="check-circle">
+    The vendor sees **Request submitted** – "Our team will verify your request and close your CashKr Partner account within 7 working days." with a **Reference ID** to keep for the verification call.
+  </Step>
+</Steps>
+
+A **Need help instead?** card suggests talking to CashKr first, since most order, payout or credit problems can be solved without closing the account.
+
+### Request status
+
+While a request is open, the screen shows **Closing request received** and a **Cancel this request** button. **Status** opens the full request status with a timeline: Request received → Under review → Final decision.
+
+| Status | Meaning |
+| --- | --- |
+| **Pending** – Request under review | The team calls the registered number within 7 working days to verify. The vendor can still cancel. |
+| **Completed** – Account closed | The account and its data are deleted, and the vendor is logged out. |
+| **Rejected** – Request rejected | The account stays active. The reason (if given) is shown. A new request can be raised. |
+| **Cancelled** – Request cancelled | The vendor cancelled. Nothing was deleted. |
+
+**Cancel this request** asks **Cancel the closing request?** – "Your account will stay active and nothing will be deleted." Confirm with **Cancel request** or **Go back**.
 
 ## Common states and errors
 
-Use this section to verify behavior or debug common issues.
+### Log out button missing
 
-### Logout button missing
+- Vendors: **Log out** is at the very bottom of the **More** tab; scroll down.
+- Cashboys: use the menu or the **Profile** tab on the cashboy home.
 
-If the vendor does not see the **Logout** option:
+### Asked to choose language after logout
 
-- Check that they are on a screen where the **hamburger menu** is visible.
-- Confirm they are using a supported app version.
-- For testers, verify that the logout menu item is not hidden behind feature flags or role-based access.
+This is expected. Logout clears the saved language; the partner picks it again and continues to login.
 
-### Stuck on loading during logout
+### Logged out unexpectedly
 
-If tapping **Logout** shows a loader and does not return to the login screen:
+- **Session Expired** or **Login expired** usually means the same account was used on another phone, or the session ended on the server. Log in again on the phone the partner wants to use.
+- A logout early in the morning is the daily 4:00 AM IST logout.
 
-- Try closing and reopening the app to see if the session cleared.
-- Check network connectivity if the app sends a server request on logout.
-- For developers, log any errors around the logout action to confirm both token clearing and navigation run successfully.
+### Still getting order alerts after logout
 
-### Immediately logged back in after logout
-
-If the vendor sees themselves logged in again right after logout:
-
-- Confirm the token or session data is actually removed from device storage.
-- Ensure the app does not auto-login using stale cached credentials.
-- Test by fully closing the app and reopening it; the first screen should be the login screen, not a protected screen.
+The phone's notification token is deleted at logout. If the phone was offline, deletion is retried later; alerts stop once it succeeds. Logging in again on that phone registers a new token.
 
 ## Connections
 
-Logout in the Vendor App affects **only the vendor session in this app**:
-
-- It is **not connected** to the customer app, website, or other systems.
-- Logging out here does **not** log out the same user on the customer app or website.
-- Similarly, logging out on other platforms does not automatically log out the Vendor App session on a device.
+- Logout here does **not** log out the customer app or website.
+- Logging out of other systems does not log out the Vendor App.
+- Account closing requests are reviewed by the operations team in the Admin Panel.
 
 ## Developer and tester notes
 
 <Callout kind="tip">
-
-Use logout tests to verify that session data is fully cleared and that no protected data is visible without a fresh login.
-
+After logout, fully close and reopen the app: it should open on the language picker or login screen, never on a protected screen.
 </Callout>
 
-For developers and QA:
-
-- **Validate storage clearing**  
-  Ensure the auth token or session object is removed from secure storage on logout. No sensitive data should remain that could re-authenticate the vendor automatically.
-
-- **Check protected routes**  
-  After logout, try to navigate to protected screens (e.g., using deep links or back navigation). The app should always redirect to the login screen.
-
-- **Test across app restarts**  
-  After logging out, fully kill and reopen the app. Confirm it opens on the login screen and does not silently restore the old session.
-
-- **Log and monitor**  
-  Add logs around logout events to track token clearing, navigation, and any errors. This helps debug issues where vendors report still seeing data after logout.
+- Check that an OTP block saved for a number is still shown after logout.
+- Check that order alerts stop after logout, including when logging out offline and then going online.
+- Check that the In Progress filter is reset for the next login.
+- Test close account with and without credits, each refund method, and cancelling a pending request.

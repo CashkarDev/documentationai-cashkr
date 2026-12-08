@@ -1,0 +1,47 @@
+---
+title: Support & Ria Chat
+description: How customers get help in the Customer App - Ria chat assistant, chat history, call-back requests and their open requests.
+---
+
+<Callout kind="info">
+
+New in the redesigned Customer App (December 2026).
+
+</Callout>
+
+## Where it is
+
+**Account → Help**, and the Help links on every order page.
+
+## Ria chat
+
+- **Ria** is the chat assistant, powered by **CX Genie**. The app shows its own chat screen and talks to CX Genie directly.
+- Each phone number uses **one CX Genie guest**, so the support team sees all of a customer's chats together.
+- **Your chats** lists past chats as Open or Closed. Old chats open **read-only** with a **Continue** button.
+- The ⋯ menu starts a new chat; the previous one is archived.
+
+## Call-back request
+
+The customer can ask for a call (`customer/callbacks`), including **"call someone else"** with another number.
+
+## Your requests
+
+Open and closed support requests (`customer/requests`).
+
+## Order help
+
+From an order: **Cashboy running late**, **Cashboy didn't come**, **Payment not received**.
+
+## Chat with the Cashboy
+
+Separate from Ria: once a Cashboy is assigned, the order page has a direct chat. See [Order Confirmation & Tracking](/order-confirmation-tracking).
+
+## Help articles
+
+Help-centre articles are currently written into the app (the `/help/articles` API does not exist yet).
+
+## Tester checklist
+
+- Start a Ria chat, close the app, reopen: history shows under Your chats.
+- Start a new chat from ⋯; the old one moves to Closed and opens read-only.
+- Request a call-back for another number; check it in Admin.

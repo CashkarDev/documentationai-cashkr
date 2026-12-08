@@ -5,79 +5,145 @@ description: How vendors call customers from the Vendor App using their dedicate
 
 ## Overview
 
-Vendors call customers from inside an in-progress order in the Vendor App. The call is placed through Cashkr's telephony provider using the vendor's **dedicated DID number**, so the customer sees that number rather than the vendor's personal phone.
+Vendors call customers from inside an order in the Vendor App. The call goes through Cashkr's telephony provider using a **CashKr number (DID)**, so the customer never sees the vendor's personal phone number and the vendor never sees the customer's.
+
+The order page says this directly: *"Calls go through your CashKr number, so both numbers stay private."*
 
 <Callout kind="info">
-The vendor does not need to know or dial the customer's number. The app initiates the call and the platform connects both parties.
+
+The vendor does not need to know or dial the customer's number. The app asks the platform for the number to dial, and the platform connects both sides.
+
 </Callout>
+
+Besides calling, the vendor can **Chat** with the customer from the same order. See [Chat with the customer](#chat-with-the-customer).
 
 ## What the customer sees
 
-The customer's phone rings showing the vendor's dedicated DID number as the caller ID. They do not see the vendor's personal mobile number at any point.
-
-Because the same DID is used for every call that vendor makes, a customer who is called more than once during an order sees a consistent number.
+The customer's phone rings showing the CashKr DID number. They never see the vendor's personal mobile number.
 
 ## Placing a call
 
 <Steps>
-  <Step title="Open the in-progress order" icon="play-circle">
-    Go to **In Progress** in the Vendor App and select the order you are working on.
-  </Step>
-  <Step title="Tap the call action" icon="phone">
-    Use the call option on the order. The app requests the call through the platform rather than opening your native dialler with the customer's number.
-  </Step>
-  <Step title="Speak to the customer" icon="message-square">
-    The call connects. The customer sees your dedicated DID number.
-  </Step>
-  <Step title="Submit the call disposition" icon="check-circle">
-    Record the outcome — Connected, Not Reachable, Reschedule Requested, or another configured option.
 
-    This is still mandatory. The app blocks further action on the lead until a disposition is submitted. See [Call Disposition](/call-disposition).
-  </Step>
+<Step title="Open the order" icon="play-circle">
+
+Go to **Orders → Booked** (or **Active**) and open the order.
+
+</Step>
+
+<Step title="Tap Call" icon="phone">
+
+Tap **Call** on the customer card, or **Call {name}** at the bottom of a new order. The app asks the platform for the number to dial (a loader shows while it does).
+
+</Step>
+
+<Step title="Confirm on the call sheet" icon="phone-call">
+
+A sheet opens titled **Call {name}** with the number in large text and the line *"Your call connects through this CashKr number, so both numbers stay private."*
+
+- **Call** opens the phone dialler with that number.
+- **Cancel** closes the sheet without dialling.
+
+</Step>
+
+<Step title="Save the call result" icon="check-circle">
+
+When you come back to the app, the bottom button changes to **Save call result** and the order card in Booked shows **Save what happened on the call**. Pick what happened and tap **Save**. See [Call Disposition](/call-disposition).
+
+</Step>
+
 </Steps>
+
+<Callout kind="alert">
+
+Before Out for pickup, the app asks for a call result **every time the call sheet is opened** for that order, even if the vendor tapped **Cancel** instead of **Call**. Chat stays greyed out and **Out for pickup** / **Fail** stay hidden until the result is saved.
+
+</Callout>
+
+## Calling after Out for pickup
+
+Once the order is **Out for pickup** (or later), **Call** works the same way but **no call result is asked for**. The vendor can call the customer as many times as needed on the way, at the door, or during inspection.
 
 ## Rules to be aware of
 
-- **You cannot choose or change your DID number.** It is assigned by an admin, in the same way your vendor type and tier access are.
-- **Do not share your personal number with customers.** The DID exists so customers reach you through the platform. Giving out a personal number bypasses call traceability and breaks the privacy protection.
-- **The call action lives on the order.** There is no general dialler in the app — calls are always placed in the context of a specific in-progress order.
-- **Disposition is unchanged.** Nothing about the DID feature removes or alters the requirement to record what happened on the call.
+- **Calling hours: 7 AM to 11:59 PM.** Outside these hours tapping Call shows *"Calling is available between 7 AM and 11:59 PM"* and nothing is dialled.
+- **You cannot choose or change the DID number.** It is assigned by the platform.
+- **Do not share your personal number with customers.** Chat also blocks phone numbers: *"Phone numbers can't be shared in chat. To talk, use Call on the order page."*
+- **Calls are always placed from an order.** There is no general dialler in the app.
 
 <Callout kind="alert">
-If a customer asks for a direct number to call you back, direct them to the number that called them. Do not give out your personal mobile.
+
+If a customer asks for a number to call back, tell them to call the number that called them. Do not give out a personal mobile.
+
+</Callout>
+
+## Customer calling back
+
+When a customer calls the DID back, the backend can send the vendor an **incoming call** notification. It shows as a high-priority call notification on the vendor's phone, one per order. The title and text come from the backend.
+
+## Chat with the customer
+
+The **Chat** button on the order page (and the chat icon at the top) opens a chat with the customer.
+
+- The header shows the customer and whether they are **Online** or **Offline**. Typing shows as dots.
+- Quick replies above the message box: *"On my way 🚗"*, *"I will reach in 10 minutes"*, *"Keep your device ready"*, *"Not picking up the call"*. Tapping one sends it straight away.
+- **Share location** (map pin icon) sends the vendor's current location as a map card. It only works **after Out for pickup**; before that the app shows *"Location not shared yet — You can share your live location after you mark the order Out for Pickup."*
+- Phone numbers cannot be shared in chat. If a message is blocked, a warning banner explains why.
+- If the customer cancels or asks to cancel, the chat shows *"Order cancelled by customer"* or *"Customer asked to cancel"* with the reason.
+- **Chat closed** — *"This chat is closed. The order is no longer active."* No new messages can be sent.
+- **Chat suspended** — *"This chat is suspended for a policy violation."* No new messages can be sent.
+
+<Callout kind="info">
+
+Chat is not available while a call result is waiting to be saved. Save the call result first.
+
 </Callout>
 
 ## Troubleshooting
 
-<Expandable title="The call action is not working" default-open="false">
-Check the basics first: network connectivity, and whether the order is genuinely in **In Progress** status. The call action lives on in-progress orders.
+<Expandable title="Tapping Call shows an error" default-open="false">
 
-If the action is present but calls do not connect, report it with your vendor ID, the order ID, and the time of the attempt. See [Reporting a Bug](/help-center/guides/reporting-a-bug).
+- *"Calling is available between 7 AM and 11:59 PM"* — outside calling hours.
+- *"Failed to initiate call"* or *"Call service unavailable"* — the platform could not give a number to dial. Check the internet and try again.
+- *"Could not launch dialer"* — the phone could not open its dialler app.
+
+If calls keep failing, report it with the vendor ID, order ID, and time of the attempt. See [Reporting a Bug](/help-center/guides/reporting-a-bug).
+
 </Expandable>
 
 <Expandable title="The customer says they saw an unknown number" default-open="false">
-That is expected. The number shown is your dedicated DID, not your personal mobile. Explain that it is a Cashkr number assigned to you.
 
-If the customer reports seeing a *personal* mobile number, that is worth escalating — it suggests the call did not route through the platform.
+That is expected. The number shown is the CashKr DID, not the vendor's personal mobile.
+
+If the customer reports seeing a *personal* number, escalate it — the call did not route through the platform.
+
 </Expandable>
 
-<Expandable title="The customer called the number back" default-open="false">
-Inbound behaviour on the DID is **not currently documented**. If a customer tells you they called back and reached someone unexpected, or reached nobody, report it so the behaviour can be confirmed and documented.
+<Expandable title="The Save call result button will not go away" default-open="false">
+
+The result has not been saved yet, or saving failed (the sheet shows the error). Open **Save call result**, choose a result and a reason, and tap **Save** again.
+
+</Expandable>
+
+<Expandable title="Share location does nothing" default-open="false">
+
+The order is not out for pickup yet, or location permission is off. The app shows *"Permission needed — Allow location to share where you are."* or *"Turn on location permission in Settings."*
+
 </Expandable>
 
 ## Related pages
 
 <Columns cols={2}>
   <Card title="Dedicated DID Number" href="/dedicated-did-number" icon="phone-call" cta="How it works">
-    The full explanation of DID assignment, routing, and the telephony integration behind this flow.
+    DID assignment, routing, and the telephony integration behind calling.
   </Card>
   <Card title="Call Disposition" href="/call-disposition" icon="check-circle" cta="Record the outcome">
-    What to submit after the call, and why the lead stays blocked until you do.
+    The call result options and when they are required.
   </Card>
   <Card title="InProgress Orders" href="/inprogress-orders" icon="loader" cta="Open workflow">
-    The wider in-progress order workflow that calling sits inside.
+    The order page and Orders tab that calling sits inside.
   </Card>
   <Card title="Add Agents" href="/add-agents" icon="user-plus" cta="Manage agents">
-    Agents who handle pickups on your behalf. DID behaviour for agents is not yet confirmed.
+    Cashboys (agents) who handle pickups on your behalf.
   </Card>
 </Columns>

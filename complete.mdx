@@ -1,251 +1,243 @@
 ---
 title: Complete
-description: Complete a vendor order after OTP verification, capture required closing details, and understand how completion updates payouts, credits, and status.
+description: Start the inspection with the customer's code and a selfie, inspect and photograph the device, confirm the price, collect ID, pay the customer, take the signature and finish the order.
 ---
 
 ## Overview
 
-Complete marks the successful end of the vendor In Progress workflow and moves the order into the payout queue.
+Complete is the successful end of the vendor In Progress workflow. It runs from the moment you meet the customer to the **Order done** screen:
 
-When you complete an order, the app captures final inspection details and updates the order status across the Vendor App, Customer App/Website, and Admin Panel.
+1. Enter the customer's **inspection code** and take a **selfie**.
+2. **Inspect the device** — 6 side photos plus the category checklist.
+3. Confirm the **Final price** (same price, or [Requote](/requote-order)).
+4. **Customer ID** — front and back photos of a government ID *(Step 1 of 3 to finish)*.
+5. **Pay customer** — amount, payment method, IMEI and bill photo *(Step 2 of 3)*.
+6. **Signature and finish** — the customer signs and you tap **Finish order** *(Step 3 of 3)*.
 
-<Callout kind="info">
-
-When a customer has selected **Amazon Gift Card** as their payment method, completing the order automatically triggers Amazon Gift Card delivery to the customer. You do not need to do anything extra — the system issues gift card details (gift card code and redemption instructions) to the customer upon order completion. The gift card is redeemable exclusively on Amazon.
-
-</Callout>
-
-## When you can complete an order
-
-Completion is only available after you move the order into the final inspection state.
+When you finish, the order moves to Completed across the Vendor App, Customer App/Website and Admin Panel, and payout processing starts.
 
 <Callout kind="info">
 
-To see the **Complete Order** action in the Vendor App, you must:
-
-- Mark the order as **Out for Pickup**.
-- Reach the customer and start inspection.
-- Enter and verify the **lead OTP** shared with the customer.
-
-If inspection does not match the initial offer or the customer disagrees, use **Requote** or the **Fail After Requote** path instead of completion. For details on these flows, see [Out for Pickup or Fail](/out-for-pickup-or-fail) and [Fail After Requote](/fail-after-requote).
+This page describes the **redesigned** order screens. They are on by default in stage builds. In the production app they appear when the vendor turns on **Settings → Try the new design**; otherwise the older Complete screens (Step 1 signature, Step 2 ID, Step 3 amount/IMEI/bill) are shown. The data collected is the same.
 
 </Callout>
 
 <Callout kind="info">
 
-The **inspection timer** must be considered during completion. If the timer has expired before you tap **Complete Order**, you must select a **delay reason** from a predefined list before the app allows you to proceed with completion. See the [Inspection Timer](/inspection-timer) page for full details.
+When a customer has chosen **Amazon Gift Card** as their payment method, completing the order triggers gift card delivery to the customer. The gift card code and redemption instructions are sent to the customer and are redeemable only on Amazon. See [Amazon Gift Card Payment Option](/amazon-gift-card-payment).
 
 </Callout>
 
-After OTP verification, the app unlocks both **Complete Order** and **Requote**. Use **Complete Order** only when you and the customer agree on the final price and you are closing the deal.
+## Order screen buttons
 
-## Step-by-step: complete an order
+The bottom bar of an In Progress order changes with its stage:
 
-Use this flow when you have finished inspection, agreed on the price, and are ready to close the order.
+| Stage | Buttons |
+| --- | --- |
+| Ready for pickup | **Fail**, **Out for pickup** |
+| Out for pickup | **Fail**, **Enter inspection code** |
+| Inspection started, not requoted | **Fail**, **New price**, **Inspect device** |
+| Requoted | **Fail**, **New price**, **Finish order** |
+
+The **Steps** card on the order shows the same journey: Call customer → Out for pickup → Reach and enter inspection code → Selfie, 6 photos, inspection → Final price → Pay and finish.
+
+## Start the inspection
 
 <Steps>
 
-<Step title="Open the order and tap Complete Order" icon="check-circle">
+<Step title="Enter the inspection code" icon="lock">
 
-- Go to **InProgress Orders** in the Vendor App.
-- Open the target order that is already marked as **Out for Pickup** with OTP verified.
-- Tap **Complete Order** to start the completion form.
-
-</Step>
-
-<Step title="Capture customer signature" icon="edit">
-
-- Ask the customer to sign on the app screen.
-- Capture and save the **signature** as required by the app.
+- Tap **Enter inspection code**. The code is sent to the customer automatically (by email or WhatsApp) when the screen opens.
+- Ask the customer for the **4-digit inspection code**. Enter it only after you see them and the device.
+- If sending fails, you see *"Could not send the code. Try sending it again."* — use the resend link (available again after 30 seconds).
+- Tap **Verify code**.
 
 </Step>
 
-<Step title="Upload ID card photos (front and back)" icon="upload">
+<Step title="Take a quick selfie" icon="camera">
 
-- Take a clear photo of the **front** side of the customer ID card.
-- Take a clear photo of the **back** side of the same ID card.
-- Upload both photos in the respective front and back fields.
-
-</Step>
-
-<Step title="Enter closing amount" icon="terminal">
-
-- Enter the **closing amount** agreed with the customer.
-- Confirm that this amount matches what you will pay out.
+- Before the code is checked, the **Quick selfie** screen opens: *"Show your face clearly. This confirms you are the partner on this order."*
+- Tap **Take selfie**. The in-app camera looks for one face and asks you to **Blink once** to prove it is a live face, then shows **Live face confirmed**. It also warns if the photo is too dark, too bright, blurry, too far, or if more than one face is in the frame.
+- If the face check cannot run on the phone, the selfie is still accepted. **Use phone camera** is available as a fallback.
+- Without a selfie the code is not checked: *"A selfie is needed to start the inspection."*
 
 </Step>
 
-<Step title="Confirm device IMEI" icon="info">
+<Step title="Inspection starts" icon="timer">
 
-- Review the **IMEI** displayed in the app.
-- Confirm that the IMEI matches the device you are buying.
-
-</Step>
-
-<Step title="Upload bill photo or blank document" icon="upload">
-
-- If the customer has a purchase bill, take and upload a **bill photo**.
-- If no bill is available, upload a **blank photo** or placeholder image as per the app guidance, so the field is not left empty.
-
-</Step>
-
-<Step title="Review and confirm completion" icon="check">
-
-- Review all captured details: signature, ID photos, closing amount, IMEI, and bill/blank photo.
-- Tap **Confirm** to submit and complete the order.
-- Wait for the confirmation message and ensure the order moves out of **InProgress Orders**.
+- If the code is wrong you see *"That code is not right. Check it with the customer and try again."*; on network problems, *"Could not verify right now. Check your internet and try again."*
+- When the code is accepted, the inspection starts and the **inspection timer** begins. *"Need more time? Ask for an extension with a reason."* See [Inspection Timer](/inspection-timer).
+- The app goes straight to **Inspect device**.
 
 </Step>
 
 </Steps>
 
-When completion succeeds, the order no longer appears in In Progress and moves into the Completed lifecycle state.
+<Callout kind="info">
+
+Once the inspection has started, the order's cashboy can no longer be changed — the cashboy assignment is locked.
+
+</Callout>
+
+## Inspect the device
+
+The **Inspect device** screen shows a progress bar (**X of Y checks**) and a list of items to finish:
+
+- **Device photos (6 sides)** — Front, back, top, bottom, left and right. Tapping it opens one camera session that captures the sides one after another; after each shot you save and move to the next side. If you leave part-way, it resumes from the next side that is still missing. *"Photos are saved with the order. They protect you if the customer later says the device was different."*
+- **Checklist sections** for the device category (for example damage, functional tests, accessories, age/warranty). Tap a section to tick each item, or tap **All checked**. **Full checklist** opens the complete checklist. In Hindi the checklist is shown in Hindi.
+
+**Continue to price** stays disabled until every check is done (*"Finish all N checks to continue"*).
+
+<Callout kind="info">
+
+In the redesigned screens the inspection checklist is part of **Inspect device**. The separate checklist popup after the code (Checklist / Skip / Never) belongs to the older screens only.
+
+</Callout>
+
+## Confirm the final price
+
+The **Final price** screen has two tabs:
+
+- **Same as customer said** — shows the customer price: *"The device matches what the customer told us. You pay this after the customer's ID and signature."* Tap **Continue with ₹X** to start finishing the order.
+- **Send new price** — tap **Answer what is different** to start a [Requote](/requote-order).
+
+If the order was requoted, the customer must accept the new price first. When you start finishing, the app checks the customer's answer and shows the waiting screen if it is still open (see [Requote Order](/requote-order#customer-approval-of-the-new-price)).
+
+## Finish the order
+
+<Steps>
+
+<Step title="Customer ID (Step 1 of 3)" icon="upload">
+
+- **Photo of a government ID** — Aadhaar, PAN, driving licence or voter ID, in the seller's name. Needed to finish every order.
+- Tap **Add front** and **Add back**. **See a good example** shows what a good ID photo looks like (whole card in frame, sharp, no glare).
+- If the 6 device photos are not done yet, the **Device photos (6 sides)** row is shown here too. Requoted orders do not need the 6 side photos.
+- Tap **Continue**.
+
+</Step>
+
+<Step title="Pay customer (Step 2 of 3)" icon="wallet">
+
+- **Amount to pay** — at least the customer price (including any BuyBack bonus shown as *"Includes ₹X BuyBack bonus"*).
+  - Below the minimum: *"Amount too low — Pay at least ₹X."*
+  - Much higher than the price: **Check the amount** asks you to confirm or **Fix amount**.
+  - If the amount looks like it adds the bonus twice, you are asked whether to keep it or use the correct amount.
+- **How do you pay?** — **Cash** (hand over cash at pickup), **UPI** (customer's UPI ID or number), **Bank transfer**, or **Amazon gift card** when it is offered for this order (*"Customer gets X% extra"*). If the customer already chose a gift card while booking, it is pre-selected and the amount is fixed.
+- For UPI or bank, add the customer's UPI or bank details.
+- **Before you pay** — enter the **IMEI or serial number** and take a **Bill photo** (*"No bill? Take a blank photo"*).
+- The button reads **I have paid ₹X in cash**, **Pay ₹X by UPI** or **Pay ₹X by bank**.
+
+</Step>
+
+<Step title="UPI or bank: pay and add proof" icon="smartphone">
+
+- The **Pay by UPI** / **Pay by bank transfer** screen shows the amount and the customer's details.
+- For a UPI ID, **Pay with UPI** opens your UPI app with the amount filled in. A UPI number cannot open the app directly — **Copy UPI number** and pay from your UPI app. For bank, **Copy bank details** and transfer from your banking app.
+- Come back and **Add the payment screenshot** (camera or gallery). It must show the amount, date and UTR number.
+- *"Paid but the UPI app showed pending? Wait for the success screen before you upload. Do not pay twice."*
+- Tap **Continue to signature**.
+
+</Step>
+
+<Step title="Signature and finish (Step 3 of 3)" icon="edit">
+
+- A summary shows the **Device**, **Paid** (amount and method) and **Payment proof**.
+- *"Hand the phone to the customer to sign."* By signing, the customer confirms they got the money and gives the device to CashKr.
+- Optional **Device issue** note — anything wrong with the device (scratches, dents, faults).
+- Tap **Finish order**. If the inspection timer has run out, you must pick a delay reason first.
+
+</Step>
+
+<Step title="Order done" icon="check-circle">
+
+- The **Order done** screen confirms the device, the customer and the amount (for example *"iPhone 13 bought from Rahul for ₹25,000"*) and shows **What this did for you** (done on time, price change, done this week) and your next pickup.
+- Tap **Next order** or **Back to home**. Cashboys see the order success screen instead.
+
+</Step>
+
+</Steps>
+
+<Callout kind="warning">
+
+**Customer completion code is built but turned off.** The app contains a step where the customer gives a second 4-digit code on the signature screen (**Signature and code**), but it is disabled in the current code. Today the signature alone finishes the order.
+
+</Callout>
+
+## Saved progress and resume
+
+- ID photos, amount, payment method, IMEI, bill photo, signature and device issue note are saved on the phone for each order as you go.
+- If the app is closed during completion, the next time you open that order after restarting the app you see **Continue where you left off?** with **Continue order**, **Start over** and **Not now**.
+  - **Start over** deletes the saved signature, ID photos, device photos not yet uploaded, amount and IMEI. Device photos already uploaded are kept.
+- If a UPI or bank payout was already started, finishing the order reopens the payment screen so you don't pay twice.
+- Saved data is cleared when the order is completed or failed.
+
+## Amazon gift card payouts
+
+If the order is paid by Amazon gift card, after **Finish order** the app waits for the gift card issuer to confirm the card (*"Waiting for the issuer to confirm the card."*). If it is still processing after several minutes, **Gift card still processing** lets you wait longer or pay the customer another way. If the card fails, the app asks you to pick another payout method to complete the order.
 
 ## Inputs captured
 
-Completion captures a fixed set of data used for compliance, verification, and payouts.
+- **Vendor selfie** (taken at the inspection code).
+- **6 device side photos** (not needed for requoted orders) and checklist ticks.
+- **ID card front and back photos**.
+- **Closing amount** and **payment method** (Cash, UPI, Bank, Amazon gift card), plus UPI/bank details where used.
+- **Payment screenshot** for UPI and bank payouts.
+- **IMEI or serial number**.
+- **Bill photo** or a blank photo.
+- **Customer signature**.
+- **Device issue note** (optional).
+- **Total inspection time taken** and **delay reason** if the timer ran out.
 
-- **Customer signature**: Digital proof that the customer agreed to sell the device.
-- **ID card front photo**: Front side of the government ID for KYC and verification.
-- **ID card back photo**: Back side of the same ID, completing the KYC record.
-- **Closing amount**: Final price you will pay the customer for the device.
-- **IMEI confirmation**: Final device identifier confirmation to prevent mismatches.
-- **Bill photo or blank photo**:
-  - If a purchase bill exists, the app stores a photo of the bill.
-  - If no bill exists, the app stores a blank or placeholder image to keep the record complete.
-- **Total inspection time taken**: Actual elapsed time from inspection start to order completion.
-- **Delay reason**: Selected by the vendor if the inspection timer expired before completion. Not captured if the vendor completed within the configured duration.
-
-These inputs are stored with the order and are visible in the Admin Panel for audit and support.
+These are stored with the order and visible in the Admin Panel for audit and support.
 
 ## System logic and state updates
-
-Completion does more than close the screen; it updates system-level states and triggers payouts.
 
 <Callout kind="info">
 
 Key business rules on completion:
 
 - Completion **triggers the payout queue** for the order.
-- The order status changes to **Completed** in:
-  - Vendor App
-  - Customer App and website
-  - Admin Panel
-- The In Progress workflow for this order ends at completion.
-- If the order's payment mode is **Amazon Gift Card**, completing the order triggers automatic gift card issuance to the customer instead of a standard payout (Bank/UPI) or cash settlement. No additional vendor action is required.
+- The order status changes to **Completed** in the Vendor App, Customer App/website and Admin Panel.
+- A requoted order cannot be completed while the customer's approval is pending, declined or expired; the server rejects it and the app shows the waiting screen.
+- For **Amazon Gift Card** orders, completion triggers gift card issuance instead of a cash/UPI/bank payout.
 
 </Callout>
-
-When the vendor submits the completion form:
-
-- The system validates that all required inputs are present.
-- The order leaves the **In Progress** list and enters the **Completed** state.
-- Internal payout processing services pick up the order from the payout queue.
-- Downstream systems reference the completed order for reconciliation and reporting.
-- Completion records the **total inspection time taken**. If the inspection timer expired, the selected **delay reason** is also recorded with the order.
 
 ## Connections
 
-Completion is connected to multiple surfaces so all parties see a consistent final state.
-
-- **Admin Activity Log**
-  - The system creates an **activity log entry** capturing that the vendor completed the order.
-  - Admin users can review who completed the order and when.
-
-- **Admin Orders section**
-  - The order is marked as **Completed** in the Admin Panel orders section.
-  - All completion inputs (signature, ID, IMEI, bill/blank photo, closing amount) are available to admins.
-
-- **Vendor credits deduction**
-  - On completion, the system records a **credit deduction event** in the vendor section.
-  - The vendor credit balance reflects any deductions linked to the completed order.
-
-- **Customer App and website**
-  - The customer sees the order as **Completed** in the Customer App and website.
-  - Any subsequent payout or tracking flows reference this completed state.
-  - For Amazon Gift Card orders, the customer receives gift card details (gift card code and redemption instructions) after the vendor completes the order. The gift card is redeemable exclusively on Amazon. See [Amazon Gift Card Payment Option](/amazon-gift-card-payment) for full details.
-
-- **Vendor App**
-  - The completed order is no longer listed under **InProgress Orders**.
-  - The order appears under the relevant **Completed** or history view, depending on app design.
+- **Admin Activity Log** — an entry records that the vendor completed the order.
+- **Admin Orders** — the order is marked **Completed** with all completion inputs.
+- **Vendor credits** — a credit deduction event is recorded for the order.
+- **Customer App and website** — the order shows as **Completed**; gift card customers receive their card details.
+- **Vendor App** — the order leaves **In Progress** and appears in the completed history.
 
 ## Common states and errors
 
-This section helps you understand what you will see or need to fix when something blocks completion.
+| Message | Meaning / fix |
+| --- | --- |
+| *A selfie is needed to start the inspection.* | Take the selfie; the code is not checked without it. |
+| *That code is not right.* | Re-check the 4-digit code with the customer. |
+| *Finish all N checks to continue* | Complete the 6 photos and every checklist section. |
+| *Add the front / back photo to continue* | Add both ID photos. |
+| *Add the 6 device photos to continue* | Finish the device photos (not required after requote). |
+| *Enter the amount* / *Choose how you pay* / *Enter the IMEI or serial number* / *Add the bill photo* | Fill the missing field on Pay customer. |
+| *ID photos are missing. Add them again.* | The saved ID photos could not be read; the app returns to Customer ID. |
+| *Add the screenshot to continue* | Add the UPI/bank payment screenshot. |
+| *Ask the customer to sign to finish.* | The signature is missing. |
+| *Delay Reason Required* | The timer ran out; pick a delay reason. |
 
-### Typical states
-
-- **Out for Pickup, OTP not verified**
-  - **Complete Order** is not available.
-  - You must verify the lead OTP before you can proceed.
-
-- **Out for Pickup, OTP verified**
-  - **Complete Order** and **Requote** actions are available.
-  - Use Complete to close at the agreed price; use Requote if the price changes.
-
-### Common issues
-
-- **Missing required input**
-  - The app blocks submission if:
-    - Signature is not captured.
-    - Either ID front or back photo is missing.
-    - Closing amount is empty or invalid.
-    - IMEI is not confirmed.
-    - Bill/blank photo is missing.
-  - Fix: Add the missing input and retry.
-
-- **Upload failures**
-  - Network issues can cause image uploads (ID, bill/blank photo) to fail.
-  - Fix: Check connectivity, retry the upload, and confirm that the image shows as attached before submitting.
-
-- **OTP-related blocking**
-  - If OTP verification fails or times out, the app does not allow completion.
-  - Fix: Reattempt OTP verification as per the [Out for Pickup or Fail](/out-for-pickup-or-fail) guidelines.
-
-If errors persist, do not attempt partial workarounds; keep the order In Progress and escalate with full context to support or admin.
+If errors persist, keep the order In Progress and escalate to support with full context.
 
 ## Developer and tester notes
 
-Use this section when you are integrating, testing, or debugging the completion behavior.
-
 <Callout kind="tip">
 
-Treat completion as the **single source of truth** for closing a vendor order. All downstream payout and status flows depend on this event and its captured inputs.
+- Inspection code → selfie (blink liveness; fails open if face detection is unavailable) → inspection timer starts → Inspect device.
+- Continue to price is blocked until 6 photos (non-requoted orders) and all checklist sections are done.
+- Same price → Customer ID → Pay customer → (UPI/Bank payout + screenshot) → Signature → Finish order → Order done.
+- Requoted orders: completion is gated by the customer's offer status; a 409 on submit opens the waiting screen and resubmits after acceptance.
+- App restart mid-completion shows the resume popup once per session; Start over keeps already-uploaded device photos.
+- Completed and failed orders clear the saved draft and payout state.
+- Fail paths must not trigger the payout queue or the completion credit deduction.
 
 </Callout>
-
-- **Prerequisite enforcement**
-  - Ensure APIs and app logic enforce the condition: completion available only when:
-    - Order is **Out for Pickup**, and
-    - Lead OTP is successfully **verified**.
-  - Automated tests should cover that Complete and Requote are hidden or disabled before OTP verification.
-
-- **Data integrity**
-  - Verify that all completion inputs are stored and linked to the correct order:
-    - Signature file or data.
-    - ID front and back images.
-    - Closing amount value.
-    - IMEI used for final confirmation.
-    - Bill or blank image.
-  - Check that Admin views and logs surface this data correctly.
-
-- **State propagation**
-  - Confirm that when an order is completed:
-    - Vendor App removes the order from In Progress.
-    - Customer App and website show the order as Completed.
-    - Admin Panel orders reflect Completed status.
-    - Admin Activity Log includes a completion entry.
-    - Vendor credit balance registers a **credit deduction event** related to the order.
-    - The order appears in the payout queue for further processing.
-    - If the order payment mode is Amazon Gift Card, verify that gift card details are issued to the customer upon completion (no manual payout needed).
-
-- **Negative coverage**
-  - Test failure paths:
-    - Attempt completion without one or more required fields.
-    - Try to complete an order that skipped the Out for Pickup + OTP steps.
-    - Validate that **Fail After Requote** and other fail flows do not trigger the payout queue or credit deduction meant for successful completion.
-
-- **Inspection timer integration**
-  - Test the timer expiry → delay reason selection → completion flow: start an inspection, let the timer expire, select a delay reason, then complete the order.
-  - Verify that total time taken and delay reason are stored and visible in admin order details.
-  - Verify that completing within the timer does not require a delay reason.

@@ -1,142 +1,219 @@
 ---
 title: Buy Credits
-description: Let vendors add prepaid credits by paying via QR, uploading payment proof, and waiting for admin approval before unlocking leads.
+description: How vendors add prepaid credits from the Wallet tab, by online payment (credited instantly) or direct bank transfer with a payment screenshot (credited after CashKr approval), and how to read purchases, transactions and fines.
 ---
 
 ## Overview
 
-Buy Credits lets vendors add prepaid credits to their account by paying via QR code and uploading a payment screenshot for admin review. Credits are only added after an admin approves the payment, and vendors must have enough credits to unlock leads.
+Vendors need credits to accept new orders. Credits are bought from the **Wallet** tab in the Vendor App in one of two ways:
+
+- **UPI, card or netbanking (online)**: paid through the payment gateway inside the app. Credits are added **instantly** once the payment is confirmed. A convenience fee is shown before paying.
+- **Direct UPI or bank transfer**: the vendor transfers money to CashKr's bank account and uploads a screenshot. Credits are added **after CashKr checks the payment** (up to 24 hours). Only allowed for packs of **₹20,000 and above**.
 
 <Callout kind="info">
 
-- Vendors must have sufficient credits to unlock leads or orders.
-- Every credit purchase stays in a pending state until an admin reviews it.
-- Admins add credits only after verifying the payment screenshot and details.
-- Vendors must upload a clear payment screenshot as evidence.
+- Every accept checks the balance. If the balance is lower than an order's credits, the vendor sees **Top up to accept**, which opens Buy credits.
+- Online payments are verified with the gateway; the app never adds credits on its own.
+- Direct transfers stay in **Checking** until an admin approves them.
 
 </Callout>
 
-## Where to find it
+## Wallet tab
 
-Open the Vendor App and go to the **Buy Credits** section from the main navigation or wallet/credits area. The screen lists available credit amounts and shows your current credit balance.
+The **Wallet** tab (bottom navigation) shows:
 
-## Step-by-step: buy credits
+- **Credits balance** card: the current balance, an estimate ("Enough for about {orders} orders at {perOrder} credits each", based on this month's average), and the buttons **Buy credits** and **Statement**.
+- **This month**: tiles for **Used** (credits spent on orders), **Came back** (credits refunded on failed or reassigned orders) and **Fines**. If numbers cannot load: "Could not load this month's numbers. Pull down to try again."
+- **Recent**: the latest credit transactions, with **See all** (opens Statement).
+- **More**: **Purchases and invoices** ("GST invoice for every purchase") and **Fines** ("{count} this month · tap to see why").
+- **Rupee wallet**: marked **Coming soon**; not usable yet.
 
-Use this flow whenever a vendor wants to add credits.
+Pull down to refresh the balance and the month figures.
+
+## Credit packs
+
+The **Buy credits** screen shows the balance at the top, **Pick a pack**, the packs, and **Recent payments**.
+
+| Pack (₹) | Credits | Bonus shown | Tag | Direct transfer allowed |
+| --- | --- | --- | --- | --- |
+| 1,00,000 | 8,570 | +100 | Best value | Yes |
+| 75,000 | 6,428 | +75 | Recommended | Yes |
+| 50,000 | 4,285 | +50 | Popular | Yes |
+| 25,000 | 2,118 | – | – | Yes |
+| 20,000 | 1,694 | – | – | Yes |
+| 15,000 | 1,271 | – | – | No |
+| 10,000 | 847 | – | – | No |
+
+<Callout kind="alert">
+
+The pack list (amounts, credits and bonus) is fixed in the app. For online payments, the **Confirm payment** sheet shows the credits the server will actually add, and that number is the one that counts. If the two differ, trust the confirm sheet.
+
+</Callout>
+
+## Step-by-step: buy credits online
 
 <Steps>
 
-<Step title="Open Buy Credits" icon="play-circle">
+<Step title="Open Buy credits" icon="play-circle">
 
-Open the Vendor App, log in as a vendor, and navigate to the **Buy Credits** section. Confirm your current credit balance before proceeding.
-
-</Step>
-
-<Step title="Select credit amount" icon="plus">
-
-Choose the preferred credit amount from the available options. The selected amount should match the amount you intend to pay.
+Wallet tab → **Buy credits** (or **Top up to accept** on any order).
 
 </Step>
 
-<Step title="Pay by scanning the QR code" icon="upload">
+<Step title="Pick a pack" icon="plus">
 
-Scan the displayed QR code with your payment app and complete the payment for the selected amount. Wait until the payment app confirms that the transaction is successful.
-
-</Step>
-
-<Step title="Upload payment screenshot and details" icon="upload">
-
-Upload a clear screenshot of the successful payment. If the screen supports it, also fill in any required payment details such as transaction ID or reference number.
+Tap a pack, then **Pay ₹{amount}**. Without a pack the app shows "Select an amount · Pick a credit pack before continuing."
 
 </Step>
 
-<Step title="Submit for admin review" icon="arrow-right">
+<Step title="Choose UPI, card or netbanking" icon="credit-card">
 
-Submit the payment proof for admin review. The request moves into a **Pending** state, and your visible credit balance does not change yet.
+The **How do you want to pay?** sheet ("Paying ₹{amount} for {credits} credits") offers:
+
+- **UPI, card or netbanking**: "Credits added instantly · Fee shown before you pay"
+- **Direct UPI or bank transfer**: "Credits are added after CashKr checks your payment" (locked with "Only for ₹20,000 and above" on smaller packs)
 
 </Step>
 
-<Step title="Admin approval and credit addition" icon="check-circle">
+<Step title="Confirm the amount and fee" icon="check">
 
-An admin reviews the payment in the Admin Panel credit approval queue. After the admin approves and confirms the amount, the system adds the corresponding credits to the vendor account, and the updated credit balance appears in the Vendor App.
+The app asks the server to start the payment ("Starting payment..."). The server picks the gateway (**PhonePe** or **Razorpay**) and the fee. The **Confirm payment** sheet shows:
+
+- **Credit amount** (₹)
+- **Convenience fee** with its percentage
+- **You get** (credits)
+- **Total you pay**
+
+Tap pay to continue, or cancel to stop.
+
+</Step>
+
+<Step title="Pay in the gateway" icon="upload">
+
+The app first checks that the phone's payment page (Android System WebView) can open. If not, it shows **"Payment page couldn't open"**: "Android System WebView is updating or turned off on this phone. Update it from the Play Store, then try again."
+
+Then the PhonePe or Razorpay checkout opens. Complete the payment there.
+
+</Step>
+
+<Step title="Credits added" icon="check-circle">
+
+After the gateway closes, the app confirms the payment with the server ("Confirming payment"). On success the **Credits added** page shows "{count} credits added", the new balance, amount paid, method and reference, and that the invoice is "Ready in Purchases". Buttons: **Wallet** and **See new orders**.
 
 </Step>
 
 </Steps>
 
-## Approval and crediting behavior
+### Online payment outcomes
 
-The Buy Credits flow uses a pending-approval model so that credits are only added after manual verification.
+| Outcome | What the vendor sees |
+| --- | --- |
+| Success | **Credits added** page |
+| Credited earlier by the gateway | Credits added page with "Credits already added to your account" |
+| Vendor closed the checkout | **Payment cancelled**: "Nothing was charged. You can try again anytime." |
+| Gateway did not settle | **Payment not confirmed yet**: "If money was deducted, credits are added automatically. Check your credit history in a few minutes." |
+| Server could not confirm yet | **Confirmation still pending**: "If the amount was deducted, your credits are added automatically. Please check your balance in a few minutes." |
+| Payment failed | **Payment failed** dialog: "Your money is safe. If money was taken from your account, it is refunded automatically…" with **Try again** |
+| Another payment already running | **Payment in progress** dialog (must read and tap OK; prevents double charging) |
+| Payment could not start | **Couldn't start payment** with the reason |
+| PhonePe did not open | **Couldn't open PhonePe** |
 
-- **Pending:** When a vendor submits payment proof, the request enters a pending queue. The vendor sees the status as pending, and credits are not yet usable.
-- **Approved:** After an admin verifies the payment and amount, they approve it in the Admin Panel. The system immediately increases the vendor credit balance by the approved amount.
-- **Rejected:** If the admin cannot verify the payment (for example, missing or invalid screenshot, amount mismatch), they reject the request. No credits are added, and the request status shows as rejected in the Vendor App.
+<Callout kind="tip">
 
-<Callout kind="info">
-
-Credits are never auto-added based only on the QR payment. Admin approval is always required before any balance change.
+An unconfirmed payment is never shown as failed. If money left the vendor's account, the gateway confirmation adds the credits automatically, usually within minutes. Ask the vendor to reopen Buy credits; it reloads the balance every time.
 
 </Callout>
 
+## Step-by-step: direct UPI or bank transfer
+
+Available only for packs of ₹20,000 and above. On smaller packs: **"Manual UPI not available"**: "For ₹{amount} please pay online. Manual UPI works on ₹20,000 and above."
+
+<Steps>
+
+<Step title="See the bank details" icon="file-text">
+
+Choose **Direct UPI or bank transfer**. The **Pay ₹{amount} · Direct transfer** sheet says "Pay exactly ₹{amount} to this account from your bank or UPI app, then add the screenshot." and shows CashKr's company account (bank, account type, account number, IFSC, branch). Account number and IFSC have **Copy**; there is also **Copy details** and **Share**.
+
+</Step>
+
+<Step title="Pay from your bank or UPI app" icon="send">
+
+Pay the exact pack amount outside the CashKr app.
+
+</Step>
+
+<Step title="Confirm you paid" icon="check">
+
+Tap **I have paid ₹{amount}**. The app asks **Are you sure?** "Have you paid ₹{amount} to the account above?" → **Yes, continue**.
+
+</Step>
+
+<Step title="Add the screenshot" icon="upload">
+
+On **Add payment screenshot**, add the **Screenshot of the payment** from **Camera** or **Gallery** ("Show the amount, date and UTR · JPG, PNG or GIF"). Optionally add a **Remark** (for example the UTR number). **Send for approval** stays disabled until a screenshot is added.
+
+</Step>
+
+<Step title="Wait for approval" icon="clock">
+
+The **Checking your payment** sheet shows the steps: Payment sent → Screenshot added → CashKr checks the payment (up to 24 hours) → Credits added. Tap **Done**. The payment appears in **Recent payments** and **Purchases** as **Checking** until an admin approves it.
+
+</Step>
+
+</Steps>
+
+If the vendor already has a direct transfer waiting, the backend refuses a new one and the app shows **Payment waiting for approval** with the number of pending payments, their total and each payment's ID, amount and date.
+
+If the screenshot cannot be read: "Could not read the screenshot. Please add it again."
+
+## Purchases, transactions and fines
+
+### Purchases and invoices
+
+Opened from Wallet → **Purchases and invoices**, or from the Buy credits screen. Lists every credit purchase with filters **This month**, **Last month**, **Last 3 months** (and a **Custom** date range from Buy credits). Each purchase is **Approved** or **Checking** and has **Download invoice** (GST invoice). Direct transfers show the note: "Direct transfers are checked by CashKr. Credits show up within 24 hours. Need it faster? Use Razorpay or PhonePe."
+
+### Statement (transactions)
+
+Wallet → **Statement**: "Every credit change, with the reason". Filters: **All**, **Completed**, **Came back**, **Not refunded**, **Fines**, **Added**, plus **Filter by date** (From / To). Rows include "Bought credits · {gateway}", "Order taken · {device}", "Came back · {device}", "Not refunded · {device}", "Under review · {device}", fines and credits added by CashKr. Tapping an order opens **Credits for this order** with **Taken**, **Came back**, **Net** and a **What happened** timeline.
+
+### Fines
+
+Wallet → **Fines**: "Credit changes made by CashKr". Each fine shows who added it and how the balance moved. Opening a fine shows **Why you got this** and **Raise a dispute**; the dispute goes to CashKr support ("Support reads this and replies in Help").
+
+## Approval behaviour (direct transfers)
+
+- **Checking**: submitted; credits not yet usable.
+- **Approved**: an admin verified the screenshot and amount; credits are added to the balance.
+- **Rejected**: no credits are added. The vendor can submit a new request with correct proof or contact support.
+
 ## How credits are used
 
-Credits are tightly integrated with lead unlock logic:
-
-- Vendors spend credits to **unlock leads** or related vendor-side actions.
-- The system checks the vendor credit balance **before** allowing an unlock.
-- If the vendor does not have enough credits for the unlock cost, the app blocks the action and prompts them to buy more credits.
-
-This ensures that every unlocked lead has a corresponding credit deduction from the vendor account.
+- Each new order shows its credit cost. Accepting it deducts those credits ([Unlock Lead](/unlock-lead)).
+- When the balance is below **150 credits**, Home and Orders → New show "Balance is low: {count} credits. Top up to accept new orders."
+- Credits come back when a fail is accepted by CashKr or the order is reassigned.
 
 ## Connections
 
-Buy Credits connects to the Admin and lead management flows:
-
-- **Admin Panel:** All new credit purchase requests appear in the **Credit Approval Queue**, where admins verify payment proofs and update statuses (approved/rejected).
-- **Lead unlock logic:** The vendor credit balance is referenced by the lead/unlock logic to decide whether a vendor can unlock a lead or order.
+- **Admin Panel**: direct-transfer requests appear in the credit approval queue, where admins approve or reject them. Online payments are credited automatically after gateway confirmation.
+- **Order accept**: the balance is checked before every accept.
 
 ## Common states and errors
 
-Use this section to understand typical issues vendors might see and how to handle them.
-
-- **Pending for too long:**  
-  The request stays in pending if an admin has not yet reviewed it. Vendors should wait or contact support/admin if the delay is unusual.
-
-- **Screenshot missing or unclear:**  
-  If the uploaded screenshot is missing, blurred, or does not show a successful payment, admins may reject the request. Vendors should re-upload a clear screenshot and resubmit.
-
-- **Amount mismatch:**  
-  When the paid amount does not match the selected credit amount, admins may reject or partially approve according to internal rules. Vendors should always ensure the on-screen amount and payment amount match.
-
-- **Rejected request:**  
-  A rejected request does not add any credits. Vendors may need to submit a new request with correct payment proof or contact support if they believe the rejection is incorrect.
-
-- **Network or upload failure:**  
-  If the network fails during submission or screenshot upload, the request may not be created. Vendors should retry uploading and submitting once the connection is stable.
+- **Direct transfer pending for long**: approval can take up to 24 hours. Escalate to the admin team after that.
+- **Screenshot unclear or amount different**: admins may reject. The vendor must pay the exact pack amount and upload a clear screenshot showing amount, date and UTR.
+- **Money deducted but no credits (online)**: wait a few minutes and reopen Buy credits. If still missing, check the payment reference shown in Recent payments.
+- **Payment page couldn't open**: update Android System WebView from the Play Store.
 
 ## Developer and tester notes
 
 <Callout kind="tip">
 
-Use these notes when validating the Buy Credits feature in staging or QA environments.
+Use these checks when validating Buy Credits on stage.
 
 </Callout>
 
-- Ensure the **Buy Credits** screen:
-  - Shows the correct current credit balance.
-  - Prevents submission without an attached payment screenshot (if mandatory).
-  - Stores all relevant payment metadata (amount, time, transaction reference) with the request.
-
-- Verify approval pipeline:
-  - New submissions appear in the Admin Panel **Credit Approval Queue** with `pending` status.
-  - Approving a request increases the vendor credit balance by the correct amount.
-  - Rejecting a request leaves the balance unchanged and updates status to `rejected` in the Vendor App.
-
-- Check lead unlock integration:
-  - Lead unlock calls always check the latest credit balance.
-  - Unlock actions fail with a clear message when credits are insufficient.
-  - After a successful unlock, the system deducts the correct number of credits.
-
-## Screenshot
-
-A representative screenshot of the **Buy Credits** screen is not yet added. Add it here once the final UI is available and stable.
+- Packs below ₹20,000 must block direct transfer; ₹20,000 and above must allow it.
+- Confirm the Confirm payment sheet shows the server's fee and credits, and that the gateway matches what the server chose.
+- Close the gateway without paying: expect **Payment cancelled** and no credits.
+- Submit a direct transfer while one is pending: expect **Payment waiting for approval**.
+- After approval or an online success, the Wallet balance, Statement and Purchases must all update.

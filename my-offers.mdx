@@ -1,0 +1,38 @@
+---
+title: My Offers
+description: Saved prices (Save for later) in the Customer App and how customers come back to them.
+---
+
+<Callout kind="info">
+
+New in the redesigned Customer App (December 2026).
+
+</Callout>
+
+## Overview
+
+When a customer sees a price but is not ready to sell, they can tap **Save for later**. The lead itself becomes a **saved offer**. Saved offers are listed in **Account → My offers**, and the newest one shows as a strip above the tab bar and a card on Home.
+
+## API
+
+| Action | API |
+| --- | --- |
+| List saved offers | `GET customer/cart` |
+| Remove an offer | `DELETE` on `customer/cart` (✕ on the row) |
+| Get today's price | `customer/cart/.../reprice` |
+
+## Row buttons
+
+| Button | When |
+| --- | --- |
+| **Sell now** | Price still held (within 7 days) |
+| **Get today's price** | Price expired; the app re-prices it |
+| **Get a fresh offer** | Re-pricing not possible (e.g. laptops answer 422), so the customer answers the questions again |
+
+Coupons stay attached to the saved lead, even after the app is closed.
+
+## Tester checklist
+
+- Save for later from the price page; it shows in My offers and on Home.
+- Remove with ✕; Home card updates when returning to Home.
+- Wait past 7 days (or use an old lead): Get today's price works; laptop asks questions again.

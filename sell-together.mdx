@@ -1,0 +1,55 @@
+---
+title: Sell Together
+description: Sell several devices in one pickup from the Customer App.
+---
+
+<Callout kind="info">
+
+New in the redesigned Customer App (December 2026). The backend (`customer/sell-together`) is on **stage**; confirm it is live on prod before announcing it to customers.
+
+</Callout>
+
+## Overview
+
+Sell together lets a customer add more than one device and book **one pickup** for all of them. Each device keeps its own lead and price; the pickup, address and time are shared.
+
+## How it works
+
+<Steps>
+
+<Step title="Add devices" icon="plus">
+
+From the price page tap **Add another device**, or open **Sell together** from Home (More from Cashkr). Each device goes through the normal pick + questions flow and lands on the **Your pickup** list.
+
+</Step>
+
+<Step title="Manage the list" icon="list">
+
+The list works like a cart: devices stay there until sold or removed. Each row can be **edited** (answers) or **removed**. Devices are **not ticked by default**; the customer ticks the ones to sell now.
+
+</Step>
+
+<Step title="Sell" icon="check-circle">
+
+Tap **Sell (n)** → "Check your order" → address → time slot → book. All ticked devices are booked into one pickup.
+
+</Step>
+
+</Steps>
+
+## After booking
+
+- Orders shows the pickup as one **group** with a group page.
+- **Reschedule** happens only from the group page and moves every device together. See [Reschedule Pickup](/reschedule-pickup).
+- Each device still has its own order page for status, offer and invoice.
+
+## Rules
+
+- One device = normal single order. Two or more = a Sell together group.
+- Coupons apply per lead (works on older app versions too).
+
+## Tester checklist
+
+- Add 3 devices, tick 2, sell; the third stays on the list.
+- Edit one device's answers; its price changes.
+- Group shows in Orders; reschedule from the group page moves all.

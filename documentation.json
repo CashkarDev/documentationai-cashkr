@@ -350,9 +350,24 @@
                 "icon": "user-plus"
               },
               {
+                "title": "Sell Together",
+                "path": "sell-together",
+                "icon": "layers"
+              },
+              {
+                "title": "My Offers",
+                "path": "my-offers",
+                "icon": "bookmark"
+              },
+              {
                 "title": "My Profile",
                 "path": "customer-app-my-profile",
                 "icon": "user"
+              },
+              {
+                "title": "My Devices",
+                "path": "my-devices",
+                "icon": "tablet-smartphone"
               },
               {
                 "title": "Pickup Address",
@@ -390,6 +405,21 @@
                 "icon": "wallet"
               },
               {
+                "title": "Support & Ria Chat",
+                "path": "support-ria-chat",
+                "icon": "message-circle"
+              },
+              {
+                "title": "Language, Appearance & App Settings",
+                "path": "app-settings-language-appearance",
+                "icon": "settings"
+              },
+              {
+                "title": "Deep Links & Push Notifications",
+                "path": "deep-links-push-notifications",
+                "icon": "link"
+              },
+              {
                 "title": "Logout",
                 "path": "logout",
                 "icon": "log-out"
@@ -419,12 +449,6 @@
                 "title": "Available Orders",
                 "path": "available-orders",
                 "icon": "inbox"
-              },
-              {
-                "title": "Petrol Bonus",
-                "path": "petrol-bonus---vendor-app",
-                "icon": "fuel",
-                "badge": "Proposed"
               },
               {
                 "title": "Unlock Lead",
@@ -457,9 +481,14 @@
                 "icon": "phone"
               },
               {
-                "title": "Add Agents",
+                "title": "Team & Cashboys",
                 "path": "add-agents",
                 "icon": "user-plus"
+              },
+              {
+                "title": "Cashboy App",
+                "path": "cashboy-app",
+                "icon": "bike"
               },
               {
                 "title": "Reschedule",
@@ -482,6 +511,11 @@
                 "icon": "navigation"
               },
               {
+                "title": "Pickup Map & Location Tracking",
+                "path": "pickup-map-location-tracking",
+                "icon": "map-pin"
+              },
+              {
                 "title": "Requote Order",
                 "path": "requote-order",
                 "icon": "refresh-cw"
@@ -497,14 +531,19 @@
                 "icon": "check-circle"
               },
               {
-                "title": "Review Refund",
-                "path": "vendor-review-refund",
-                "icon": "rotate-ccw"
-              },
-              {
                 "title": "Merchandise Store",
                 "path": "vendor-merchandise-store",
                 "icon": "shopping-bag"
+              },
+              {
+                "title": "More, Score & Settings",
+                "path": "more-and-score",
+                "icon": "settings"
+              },
+              {
+                "title": "Account Hold",
+                "path": "account-hold",
+                "icon": "pause-circle"
               },
               {
                 "title": "Logout",

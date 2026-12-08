@@ -5,64 +5,126 @@ description: How vendors and cashboys record attendance in the Vendor App throug
 
 ## Overview
 
-Attendance is recorded through the Vendor App. There is no separate punch-in screen — **logging in with a selfie is the punch-in**.
+Attendance in the Vendor App is recorded with a **punch in**: a selfie plus the phone's location, taken from the attendance screen. Cashboys also **punch out** with a selfie at the end of the day.
 
-How the day ends depends on whether you are a vendor or a cashboy.
+This is separate from the selfie taken at login. The login selfie is part of signing in; the punch-in is what marks the day on the attendance calendar.
 
-## If you are a vendor
+Where to find it:
+
+- **Vendor:** **More → Attendance** ("Your punch-in and team attendance").
+- **Cashboy:** the shift card at the top of the cashboy home screen, and the **Attendance** tab in the bottom bar.
+
+## Punching in
 
 <Steps>
-  <Step title="Log in with a selfie" icon="camera">
-    Open the Vendor App and log in. You are asked for a selfie as part of signing in. Once you are in, your punch-in for the day is recorded.
+  <Step title="Tap Punch in with selfie" icon="camera">
+    The shift card shows **Not punched in yet** ("Punch in when you reach the shop"). Tap **Punch in with selfie**.
   </Step>
-  <Step title="Work as normal" icon="truck">
-    Attendance does not affect unlocking leads, calling customers, or completing orders. Nothing else changes.
+  <Step title="Location is checked" icon="map-pin">
+    GPS must be on and the app must have location permission.
+
+    - GPS off: **Location is off** – "Turn on GPS to mark your attendance."
+    - Permission refused: **Permission denied** – "Location access is required to punch in."
+    - Permission permanently refused: the app opens phone settings so it can be allowed.
   </Step>
-  <Step title="You are logged out at midnight" icon="moon">
-    At 12:00 AM the app logs you out automatically, and that is recorded as your punch-out. There is no manual punch-out for vendors and nothing you need to do at the end of your day.
+  <Step title="Take the selfie" icon="user">
+    The front camera opens. If the camera is closed without a photo: **Selfie required** – "A selfie is needed to punch in."
+  </Step>
+  <Step title="Shift starts" icon="clock">
+    The selfie, location, address and device details are sent. The partner sees **Punched in** – "Your shift has started. Have a great day!" The card changes to **On shift** with "Punched in {time}" and "At {place}", and a timer shows hours worked.
   </Step>
 </Steps>
 
+If the backend says the person has already punched in today, the app reloads today's status and shows the backend's message.
+
+<Callout kind="alert">
+**Face check is currently switched off.** The app contains an automatic face check for selfies (live blink check, single face, face size, looking straight, not too dark, bright or blurry), but it is not turned on for punch-in, punch-out or login selfies at the moment. Any clear photo is accepted. The check only runs on a punch selfie the app recovers after Android closed the camera mid-capture. Even when it is turned on, the check lets the photo through if the phone cannot run it.
+</Callout>
+
+## If you are a vendor
+
+- Punch in when you reach the shop. Your card shows **On shift**, your punch-in time and place, and time worked.
+- There is no **Punch out** button for vendors. Only cashboys punch out from the app.
+- The app logs everyone out automatically at about 4:00 AM IST if they logged in before 4:00 AM that day, so a new login is needed each day. This logout does not send a punch-out.
+
 <Callout kind="info">
-Because the punch-out is automatic, your recorded end time is always midnight rather than the time you actually stopped. Your attendance shows the days you were active, not the hours you worked.
+How a vendor's day is closed on the attendance record (and the hours it shows) is decided by the backend, not by a button in the app. If a vendor's hours look wrong, report it so it can be checked.
 </Callout>
 
 ## If you are a cashboy
 
 <Steps>
-  <Step title="Log in with a selfie" icon="camera">
-    Same as the vendor — logging in with a selfie records your punch-in.
+  <Step title="Punch in to start your pickups" icon="camera">
+    The cashboy home shows **You are off shift** – **Punch in to start your pickups** ("Takes a quick selfie. Your shop sees your shift time."). Tap **Punch in with selfie**.
+
+    Until the cashboy punches in, pickups are greyed out with "Pickups open after you punch in." Tapping a pickup shows "Punch in first to open your pickups."
   </Step>
-  <Step title="Work as normal" icon="package">
-    Handle the pickups and orders your vendor assigns to you.
+  <Step title="Work your pickups" icon="package">
+    The card shows **You are on shift**, "On shift since {time}", and how long the shift has run.
   </Step>
   <Step title="Punch out with a selfie" icon="log-out">
-    At the end of your day, punch out. This also requires a selfie.
+    Tap **Punch out**. The app asks **End your shift?** – "You have been on shift for {duration}. A selfie and your location will be recorded." Confirm with **Punch out**, then take the selfie.
 
-    Unlike a vendor, this step is yours to do. Your recorded hours reflect when you actually punched out.
+    The cashboy sees **Punched out** – "Shift recorded — {duration}." The card changes to **Shift done for today** ("Your shift for today is over. See you tomorrow.").
   </Step>
 </Steps>
 
 <Callout kind="alert">
-Remember to punch out. A vendor's day is closed automatically at midnight, but a cashboy's is not — forgetting leaves your record open for the day.
+Remember to punch out. A cashboy's shift is only closed when they punch out. If no selfie is saved for a day, the cashboy's calendar marks the day absent: "No selfie was saved, so the day is marked absent. Talk to your owner if this is a mistake."
 </Callout>
+
+## My attendance screen
+
+Opening **Attendance** shows **My attendance**:
+
+- The shift card (punch in, and punch out for cashboys).
+- For vendors: a **This week** / **Month** switch, and totals for **Present**, **Late** and **Absent** days.
+- For cashboys: the days of **This week**.
+- A list of days. Each row shows the punch-in and punch-out times (or **Not yet** for today), and a label such as **On time**, **Late**, **Absent**, **Off** or **No punch in**. Late days also say "Punched in late".
+- A note for vendors: "Every punch in saves a selfie and your location. Only you and CashKr can see them."
+
+Tap a day to see its detail sheet: punch-in and punch-out selfies with times, flags such as **Late**, **Outside store** and **Mock location**, distance from the store, phone location, and any reason recorded.
+
+Pull down to refresh. If loading fails: "Could not load attendance. Pull down to try again."
+
+## Attendance calendar
+
+The calendar icon on **My attendance** opens **Attendance calendar**.
+
+- Move between months with the arrows. Future months cannot be opened.
+- Totals for **Present**, **Absent** and **Late** appear at the top.
+- Each day is coloured by status. **What the colours mean** lists the colours used that month:
+
+| Status | Colour |
+| --- | --- |
+| Present | Green |
+| Late | Amber |
+| Absent | Red |
+| Half day | Gold |
+| Leave | Blue |
+| Weekly off / Holiday | Grey |
+
+- Tap a day to see punch-in time and place, punch-out time, hours worked and any reason.
+- With no records for the month: "No attendance this month."
 
 ## Vendors: reviewing your cashboys
 
-A vendor can see the attendance of the cashboys registered under their own account, so you can check who was present on a given day before assigning work.
+Vendors see their cashboys' attendance from **More → Team**:
+
+- The **Team** row shows how many cashboys are on shift right now (for example "3 Cashboys · 1 on shift").
+- Open a cashboy to see today's **Punch in**, **Punch out** and hours, with the punch-in selfie.
+- Below that, a monthly calendar with **Present**, **Absent** and **Late** counts. Tap a day to open the detail sheet with both selfies, flags (**Late**, **Outside store**, **Mock location**), distance from the store, and a **Call {name}** button.
 
 You can only see your own cashboys. Attendance for other vendors and their cashboys is not visible to you.
 
 ## What admins see
 
-Vendor and cashboy attendance also appear in the Admin Panel, inside each vendor's detail panel alongside devices, pincodes, credits, and tier access.
-
-This means attendance is visible to the operations team as well as to you.
+Vendor and cashboy attendance also appear in the Admin Panel, inside each vendor's detail panel alongside devices, pincodes, credits, and tier access. The operations team sees the same punch records, selfies and locations.
 
 ## Questions this page does not answer yet
 
 <Callout kind="info">
-Some behaviour is not yet confirmed — including whether location is tracked during a shift, what happens to a cashboy who never punches out, which timezone midnight follows, and how long selfies are kept.
+Some behaviour is decided by the backend and is not yet confirmed here — including how a vendor's day is closed without a punch-out, what happens to a cashboy who never punches out, the rules for marking a day **Late** or **Outside store**, and how long selfies are kept.
 
 The full list is on [Vendor & Cashboy Attendance](/vendor-attendance). If you hit one of these situations, report it so the behaviour can be confirmed and written down.
 </Callout>

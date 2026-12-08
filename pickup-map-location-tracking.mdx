@@ -1,0 +1,148 @@
+---
+title: Pickup Map & Location Tracking
+description: How the Vendor App shares the vendor's or Cashboy's live location with the customer after Out for pickup, the pickup map screen, the Arrived slider, and what to check when tracking does not work.
+---
+
+## Overview
+
+When an order goes **Out for pickup**, the Vendor App starts sharing the rider's live location with the customer, for **every order**. The rider (vendor or Cashboy) sees a **pickup map** with the route, distance and time left, and slides **Arrived** when they reach the building. Arriving stops the sharing and sends the customer the inspection code.
+
+<Callout kind="info">
+
+This is the new-design flow (on by default on stage/test builds; on production builds via **Settings → Try the new design**). See [Out for Pickup or Fail](/out-for-pickup-or-fail) for the steps before and after the map.
+
+</Callout>
+
+## Before tracking can start: location "Allow all the time"
+
+Going **Out for pickup** on Android requires:
+
+1. **GPS is on**
+2. **Location allowed**
+3. **Allowed all the time**
+
+If any is missing, the **Allow location all the time** sheet blocks the vendor until it is fixed: *"The customer sees your live location while you are on the way. You can go Out for Pickup only after this is allowed."* There is no skip. Manual path: **Settings → Apps → Cashkr Partners → Permissions → Location → Allow all the time**.
+
+## The pickup map
+
+The map opens automatically right after sliding **Slide when you leave for pickup**. It can be opened again any time before arriving by tapping **Enter inspection code** on the order page.
+
+What the rider sees:
+
+- **The map** with the rider's bike, the customer pin and the road route. Buttons: **Show full route** and **Follow my ride**.
+- **A status pill** at the top:
+
+| Pill | When |
+| --- | --- |
+| **{name} can see you** / **Customer can see you** | Sharing is on and the rider is more than 500 m away. |
+| **Arriving · {distance}** | Within 500 m of the pin. |
+| **At the address · {distance}** | Within 100 m of the pin. |
+| **Location is off** | GPS or location permission is off. |
+| **Sharing for another order** | Location is being shared for a different order. |
+| **Not out for pickup** | The order is no longer out for pickup. |
+
+- **A bottom card** with the distance and ETA (or **Almost there** / **You are at the address**), the pickup address or customer name, and:
+  - **Start navigation** (far away) or **Directions** (close by) — opens Google Maps with directions to the pin, or a search for the address if there is no pin. If the address has no pin: *"Map pin not available for this address"*.
+  - The **Arrived** slider, with the hint *"Slide when you reach the building."* or, when at the address, *"Slide, then ask the customer for the inspection code."*
+
+### Alerts on the map
+
+| Alert | Message | Button |
+| --- | --- | --- |
+| No permission | *"So the customer sees you coming and you can mark that you arrived."* | **Allow location** |
+| Location off | *"Turn on location to share your ride. The customer can't see you right now."* | **Turn on** |
+| Other order | *"Your location is shared for a different order right now."* | **Share for this order** |
+| Order closed | **This order is no longer out for pickup** — *"Your location is not shared for this order."* | — |
+
+<Callout kind="info">
+
+Location is shared for **one order at a time**. If a Cashboy is out for pickup on two orders, the map for the second order shows **Sharing for another order** until they tap **Share for this order**.
+
+</Callout>
+
+## The Arrived slider
+
+<Steps>
+
+<Step title="Slide Arrived" icon="map-pin">
+
+The app reads the rider's current position. If it cannot: *"Location Needed — Turn on location to mark that you have arrived."*
+
+</Step>
+
+<Step title="Distance check" icon="ruler">
+
+If the rider is more than **500 m** from the customer pin, the app asks: **You're far from the address** — *"You are {distance} away from the customer's address. Slide anyway?"* with **Cancel** and **Slide anyway**.
+
+</Step>
+
+<Step title="Arrival is recorded" icon="check-circle">
+
+The arrival position is sent to the server, live sharing stops, and the customer is sent the **inspection code**. The **Inspection code** screen opens.
+
+</Step>
+
+</Steps>
+
+If the server refuses: **Could Not Mark Arrived** with the reason. If the vendor's account is on hold: **Account on hold** — *"Your account is on hold. Contact support to continue."*
+
+## How tracking runs in the background
+
+- Tracking runs as an Android foreground service, so it keeps going when the app is in the background or the screen is off. The phone shows a notification: **Out for pickup** — *"Sharing your location with the customer"*.
+- Location is read about every 3 seconds and sent about every 3.5 seconds while moving, and about every 20 seconds while standing still.
+- A sharing session stops by itself after **3 hours**.
+- If sharing has stopped (for example the phone was restarted) and the rider opens the order again while it is still out for pickup and not yet arrived, sharing resumes automatically.
+
+Sharing stops when:
+
+- The rider slides **Arrived**.
+- The inspection code is verified, or the order is completed or failed.
+- The pickup is **rescheduled** (by the vendor or the customer). Sharing for that order stays paused until the rider goes out for pickup again.
+
+## Common issues
+
+<Expandable title="Vendor cannot go Out for pickup" default-open="false">
+
+Location is not set to **Allow all the time**, or GPS is off. Walk the vendor through Settings → Apps → Cashkr Partners → Permissions → Location → Allow all the time.
+
+</Expandable>
+
+<Expandable title="Customer says they cannot see the rider" default-open="false">
+
+- Check the map pill on the rider's phone: **Location is off** or **Sharing for another order** explain it.
+- The rider may already have slid **Arrived** — sharing stops at that point.
+- Battery savers on some phones stop background services; ask the rider to keep the app open or remove battery restrictions for Cashkr Partners.
+
+</Expandable>
+
+<Expandable title="Arrived will not go through" default-open="false">
+
+- *"Location Needed"* — turn on GPS.
+- Far from the pin — use **Slide anyway** only if the rider really is at the customer.
+- **Could Not Mark Arrived** — the server refused (the message gives the reason). Retry once, then escalate with the order ID.
+
+</Expandable>
+
+<Expandable title="Customer did not get the inspection code" default-open="false">
+
+The code is only sent after **Arrived**. On the Inspection code screen, use **Customer did not get it? Send it again**.
+
+</Expandable>
+
+## Related pages
+
+<Columns cols={2}>
+
+<Card title="Out for Pickup or Fail" href="/out-for-pickup-or-fail" icon="bike" cta="Pickup flow">
+
+The full Out for pickup and Fail flow.
+
+</Card>
+
+<Card title="Reschedule" href="/reschedule" icon="calendar" cta="Move a pickup">
+
+How a reschedule pauses tracking.
+
+</Card>
+
+</Columns>

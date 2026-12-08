@@ -1,0 +1,112 @@
+---
+title: Account Hold
+description: What vendors and cashboys see in the Vendor App when CashKr puts an account on hold, marks it not live, keeps it under review, or deactivates it.
+icon: pause-circle
+---
+
+## Overview
+
+CashKr can restrict a partner account from the Admin Panel. The Vendor App recognises four account states and shows each one clearly, at login and inside the app.
+
+| State | Title the partner sees | Meaning |
+| --- | --- | --- |
+| On hold | **Your account is on hold** | "You cannot accept new orders until the hold is removed." |
+| Not live | **Your account is not live** | The partner cannot see or work on orders until CashKr makes the account live again. Also used for rejected applications. |
+| Under review | **Application under review** | CashKr is still checking the partner's details. Orders open once approved. |
+| Deactivated | **Your account is deactivated** | The partner cannot log in or work on orders with this account. |
+
+For a cashboy whose vendor is restricted, the titles read **Your vendor's account is on hold**, **…is not live** or **…is deactivated**.
+
+If CashKr gives a reason, it is shown under the title. Otherwise a default message is shown, for example "CashKr has put this account on hold. Please contact support to know more."
+
+## At login
+
+The check happens when the partner taps **Get OTP** and again after **Verify**.
+
+<Tabs>
+  <Tab title="On hold" icon="pause-circle">
+    A dialog opens with **Your account is on hold**:
+
+    - With an end date: "You cannot log in till {date}. Call CashKr support if you have a question."
+    - Without one: "You cannot log in right now. Call CashKr support if you have a question."
+    - The reason, if CashKr gave one.
+    - **Call support** and **Close**. After closing, the app returns to the number screen.
+
+    If the backend still issues a login for an account on hold, the vendor enters the app and sees the hold inside the app instead (see below).
+  </Tab>
+  <Tab title="Not live, under review, deactivated" icon="circle-x">
+    The **Account status** screen opens with:
+
+    - The title and reason.
+    - **What you can do now**: **Talk to CashKr** ("If you think this is a mistake").
+    - **Apply again**, only for a vendor whose account is not live when CashKr allows re-applying. It reopens the registration form with the phone number filled in.
+    - **Contact support** at the bottom, which calls CashKr support.
+  </Tab>
+</Tabs>
+
+## Inside the app (vendor)
+
+When an account becomes restricted while the vendor is using the app, the app updates without a restart.
+
+- **Home**: a warning note at the top: "Your account is on hold." with the reason and end date when available, for example "Your account is on hold till 12 Dec. Reason: {reason}".
+- **Orders → New**: the list of new orders is replaced by the hold panel:
+  - The title and reason.
+  - **What you can do now**:
+    - **Finish your current orders**, with the number in progress (for example "2 orders in progress"). Tapping it opens the **Active** orders list, so orders already taken can still be completed.
+    - **Talk to CashKr**, which opens the contact page.
+  - **On hold since** and **Hold ends** dates, when CashKr provides them.
+- The promotional banner pop-up is not shown while an account is restricted.
+
+## Inside the app (cashboy)
+
+On the cashboy home, the **Your pickups today** list is replaced by the hold card with the title (for example **Your vendor's account is on hold**), the reason, and a way to contact CashKr.
+
+## How the app finds out
+
+The app checks account status from several places, so a hold set in the Admin Panel reaches the partner quickly:
+
+- The OTP and login responses.
+- The partner's profile, loaded when the app opens and on refresh.
+- A quick check of the In Progress orders when the vendor home opens.
+- Any order request that the backend refuses because of the account status.
+
+The hold message clears by itself when the profile shows the account is active again, and it is always cleared on logout.
+
+<Callout kind="alert">
+The backend fields for hold details (reason, hold start date, hold end date, whether the hold covers the whole vendor team, and whether a not-live vendor may re-apply) are still being finalised with the backend team. Until they are, some holds may show only the default message without a reason or dates.
+</Callout>
+
+## Support checklist
+
+<Steps>
+  <Step title="Ask what the screen says" icon="message-square">
+    The title tells you the state: on hold, not live, under review or deactivated. Ask for the reason and dates shown, if any.
+  </Step>
+  <Step title="Check the Admin Panel" icon="search">
+    Confirm the vendor's account status and hold reason in the Admin Panel. See [Vendor Hold / Deactivation Process](/vendor-hold-deactivation-process).
+  </Step>
+  <Step title="Remind about open orders" icon="clipboard-list">
+    A vendor on hold can still finish orders already in progress from **Orders → Active**. Only new orders are blocked.
+  </Step>
+  <Step title="After the hold is lifted" icon="refresh-cw">
+    Ask the vendor to pull down to refresh the Home screen, or reopen the app. The hold note disappears once the profile shows the account is active.
+  </Step>
+</Steps>
+
+## Related pages
+
+<Columns cols={2}>
+
+<Card title="Vendor Registration & Login" href="/vendor-registration-login" icon="log-in" cta="Login flow">
+
+How hold and approval status stop login.
+
+</Card>
+
+<Card title="Vendor Deactivation & Hold Flow" href="/vendor-deactivation-hold-flow" icon="pause-circle" cta="Ops process">
+
+How the operations team puts vendors on hold or deactivates them.
+
+</Card>
+
+</Columns>

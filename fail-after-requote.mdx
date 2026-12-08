@@ -2,7 +2,7 @@
 title: Failed After Requote
 description: >-
   Review orders that failed after a requote in the Admin Panel, and understand
-  how vendors record a failure after sharing a revised quote.
+  how vendors record a failure after inspection or after sharing a revised quote.
 ---
 ## Admin Panel: Failed After Requote list
 
@@ -32,149 +32,132 @@ The list is paginated with Previous, page numbers and Next. Click a row to open 
 
 ## Vendor flow overview
 
-Fail After Requote lets the vendor close an order as failed after sharing a revised quote with the customer. Use it when the customer does not accept the updated offer or the device cannot be purchased in its current condition.
+Once the inspection has started (inspection code verified), tapping **Fail** on an order shows the **after-inspection** fail reasons. If the order has been requoted, the list also includes **New price not accepted**. These are recorded as *After Requote* failures.
 
 <Callout kind="info" collapsed="false">
-  Use Fail After Requote only when the revised quote is shared and either the customer rejects the new price or the device is found not sellable after inspection.
+  This page describes the **redesigned** order screens, which are on by default in stage builds and in production when **Settings → Try the new design** is on. The older screens follow the same rules.
 </Callout>
 
-## When to use Fail After Requote
+<Callout kind="warning" collapsed="false">
+  **If the customer declines the new price in their own app, you do not need to fail the order.** CashKr cancels it automatically and the app shows *"Customer said no. Order cancelled"* — tap **Close** and return the device. Use Fail with **New price not accepted** only when the customer refuses in person, for example after the price offer expired. See [Requote Order](/requote-order#customer-approval-of-the-new-price).
+</Callout>
 
-Use this action in these scenarios:
+## When to use it
 
-- The customer disagrees with the revised quote amount.
+- The customer refuses the revised price in person (or the offer expired and they said no).
+- The device is on finance / EMI and cannot be sold.
+- The device is the wrong model or a clone.
+- The customer is no longer interested in selling after the inspection.
+- Any other reason after the inspection (use **Others** with a written reason).
 
-- The customer changes their mind after hearing the revised price.
+If the inspection has not started yet, the **before-inspection** reasons are shown instead (not interested, sold elsewhere, not reachable, and so on).
 
-- The device is found to be in a non-sellable condition after physical inspection.
+## After-inspection fail reasons
 
-- Any other case where the requote is completed but the order cannot proceed to payment.
+| Reason (as shown in the app) | Shown when | What is needed |
+| --- | --- | --- |
+| **New price not accepted** | Only on requoted orders | *Price you offered* and *Price the customer wants*, then customer signature |
+| **Finance phone** | Always | A description of the finance problem, then customer signature |
+| **Wrong model** | Always | A photo of the device |
+| **Clone device** | Always | A photo of the device |
+| **Not interested in selling** | Always | Nothing extra |
+| **Others** | Always | A written reason, 10–150 characters |
 
-If the order has not yet reached the requote stage, use the standard fail or cancellation paths instead of Fail After Requote.
+Reasons that need a photo or signature carry a **Photo needed** / **Signature needed** tag in the list.
 
 ## Step-by-step vendor flow
 
 <Steps>
-  <Step title="Open the order after requote" icon="monitor" title-type="p">
-    - Complete the inspection and submit the revised quote as per the normal requote flow.
-
-    - Return to the order details screen where the requote is visible.
-
-    - Confirm with the customer that they are not proceeding with the revised amount or that the device is not sellable.
-  </Step>
-
   <Step title="Tap Fail" icon="x-circle" title-type="p">
-    - On the order details screen, tap **Fail** to start the Fail After Requote flow.
+    - On the order screen, tap **Fail** in the bottom bar.
 
-    - Verify you selected Fail only after the requote is finalized.
+    - The sheet **Why are you failing this order?** opens under the heading **After you check the device**.
   </Step>
 
-  <Step title="Select failure reason" icon="list-ordered" title-type="p">
-    - Choose the most accurate failure reason from the list.
+  <Step title="Pick the reason and fill in details" icon="list-ordered" title-type="p">
+    - Tap the closest reason. Extra fields appear depending on the reason (prices, problem description or note).
 
-    - Use reasons such as **Requote price not accepted** or **Device not in sellable condition** where available.
+    - For **New price not accepted**, enter **Price you offered** and **Price the customer wants** (whole rupees only). The button stays disabled with *"Enter both prices"* until both are filled.
+
+    - Tap **Continue with "reason"**.
   </Step>
 
-  <Step title="Enter amounts" icon="edit" title-type="p">
-    - Enter the **final amount** (the revised quote that was offered to the customer).
-
-    - Enter the **amount expected** (what the customer expected or initial indicative offer).
-
-    - Ensure both amounts are numeric and non-negative.
+  <Step title="Take your selfie" icon="camera" title-type="p">
+    - A selfie is required to fail any order. If you cancel it, the app shows *"Self Photo Required — Capture your selfie to fail this order."* and stops.
   </Step>
 
-  <Step title="Add remarks (optional)" icon="edit" title-type="p">
-    - Add short remarks describing why the order failed after requote.
+  <Step title="Signature reasons: Close the order screen" icon="edit" title-type="p">
+    For **New price not accepted** and **Finance phone**, the **Close the order** screen opens:
 
-    - Include context such as customer feedback, condition issues, or price gap.
+    - The inspection timer stays visible at the top.
+
+    - A summary card lists **Quoted online**, **New price from CashKr**, **Your best price**, **Customer expects**, the **Reason** and any **Note**.
+
+    - The customer signs under **"Customer signs"**. The text above the pad reads *"CashKr partner offered me ₹X. I did not accept it and I am keeping my device."* (for finance phones: *"This device is on finance or EMI and cannot be sold. I sign to confirm this."*).
+
+    - Tap **Mark order failed**. Without a signature the app shows *"Ask the customer to sign to finish."*
   </Step>
 
-  <Step title="Capture customer signature and submit" icon="check-circle" title-type="p">
-    - Ask the customer to provide a signature on the device screen to acknowledge the failed order.
+  <Step title="Photo reasons: capture device proof" icon="upload" title-type="p">
+    - For **Wrong model** and **Clone device**, the camera opens (*DEVICE PROOF*). Fit the device in the box and capture. Without the photo the app shows *"A photo of the device is needed for this reason"*.
+  </Step>
 
-    - Upload or capture the signature as required by the app.
+  <Step title="Delay reason and submit" icon="check-circle" title-type="p">
+    - If the inspection timer has run out, you are asked for a delay reason before the fail is sent (see [Inspection Timer](/inspection-timer)).
 
-    - Tap **Submit** to complete the Fail After Requote action.
-
-    - Confirm the order status now shows as failed with a requote context.
+    - On success you see *"Order marked as failed"*, followed by the order-closed sheet. The order leaves your active list.
   </Step>
 </Steps>
 
 ## Inputs captured
 
-The Fail After Requote action captures a fixed set of fields to maintain audit and pricing history.
+- **Fail reason** and whether it was before or after requote.
+- **Price you offered** (final amount) and **Price the customer wants** (expected amount) — New price not accepted only.
+- **Note / problem description** — Finance phone (problem) and Others (reason text).
+- **Customer signature** — New price not accepted and Finance phone.
+- **Device proof photo** — Wrong model and Clone device.
+- **Vendor selfie** — every fail.
+- **Inspection time taken** and **delay reason** (if the timer ran out).
 
-- **Failure reason**\
-  High-level reason why the order failed after requote, such as revised price not accepted or device not sellable.
+## What the vendor sees afterwards
 
-- **Final amount**\
-  The revised quote value that the vendor actually offered to the customer during the requote step.
+The failed order opens a read-only summary showing **Reason**, **Final quote**, **Customer expected**, **Credits taken** and **Status**:
 
-- **Amount expected**\
-  The amount the customer expected or the earlier indicative price before requote, used to understand the price gap.
-
-- **Remarks**\
-  Optional free-text comments from the vendor explaining additional details or specific issues.
-
-- **Customer signature**\
-  Digital signature from the customer confirming they did not proceed with the order at the revised price or due to device condition.
+- **Waiting for review** — *"What happens next"*: Fail sent for review → CashKr review → credits come back if the review agrees. *"You don't need to do anything. You'll get a notification when it's decided."*
+- **Credits returned** — the credits came back.
+- **Credits not returned** — **Fail not accepted**: *"The credits stay used. If you think this is wrong, you can raise it with support."*
 
 ## System logic and state updates
 
-Fail After Requote changes the order and lead state to reflect a failed outcome with requote context.
-
-- The system marks the lead as **Failed** with a **Requote** status.
-
-- The order no longer appears in active or in-progress queues for the vendor.
-
-- Pricing fields and remarks are stored for reporting and audit.
-
-- Customer-facing status updates show the order as failed or not completed after inspection.
-
-These updates ensure teams can distinguish standard failures from failures that occurred specifically after a requote.
+- The order is marked **Failed** with an *After Requote* context (separate from before-requote failures).
+- The order no longer appears in the vendor's active orders.
+- Prices, reason, note, signature and photos are stored for review and audit.
+- The fail goes to CashKr review, which decides whether the vendor's credits are returned.
 
 ## Connections
 
-Fail After Requote ties into other parts of the Cashkr system.
-
-- **Admin Panel**\
-  The order appears under failed orders with a clear **Requote** context, including the final amount, expected amount, and reason.
-
-- **Customer app and website**\
-  The customer sees the order as failed or not completed, with status aligned to the Fail After Requote outcome.
-
-- **InProgress Orders context**\
-  From the vendor app, the order typically moves from the **InProgress Orders** list to a failed state once Fail After Requote completes, and it should no longer be actionable.
+- **Admin Panel** — the order appears under **Failed After Requote** with the final amount, expected amount and reason; pending decisions are handled in **Orders → To Be Failed**.
+- **Customer app and website** — the order shows as failed / not completed.
+- **Vendor App** — the order moves out of In Progress to the failed state and cannot be acted on.
 
 ## Common states and errors
 
-Watch for these common issues when working with Fail After Requote.
-
-- **Missing signature**\
-  If the customer signature is required and not captured, the app may block submission or show a validation error. Capture the signature before tapping Submit.
-
-- **Invalid or mismatched amounts**\
-  Non-numeric values, negative amounts, or empty fields for final amount and amount expected can cause validation errors. Enter both values clearly and check for typos.
-
-- **Offline submit**\
-  If the device is offline when you submit Fail After Requote, the app may queue the update and sync later. Confirm that the order status eventually updates to failed with requote when connectivity returns.
-
-- **Customer disputes after failure**\
-  If a customer later disputes that they rejected the quote or claims the status is incorrect, refer to the stored failure reason, amounts, remarks, and signature in the Admin Panel for resolution.
+- **Missing signature** — the app blocks **Mark order failed** and shows *"Ask the customer to sign to finish."*
+- **Missing prices** — *"Enter both prices"*; only digits are accepted.
+- **Others note too short** — *"Write at least 10 characters"*.
+- **Selfie cancelled** — the fail is not started; take the selfie and try again.
+- **Customer disputes later** — refer to the stored reason, prices, note and signature in the Admin Panel.
 
 ## Developer and tester notes
 
 <Callout kind="tip" collapsed="false">
-  Use this section to align implementation and QA for the Fail After Requote flow.
+  - After a verified inspection code, Fail must show the after-inspection reasons; **New price not accepted** only appears when the order has a requote price.
 
-  - Verify that selecting Fail after requote always sets the lead to Failed with Requote status, and that it does not use the generic fail status.
+  - New price not accepted and Finance phone must go through the signature screen; Wrong model and Clone device must require a proof photo.
 
-  - Confirm all inputs (reason, final amount, amount expected, remarks, signature) are persisted and visible in the Admin Panel view for failed orders.
+  - Every fail requires the vendor selfie.
 
-  - Check that the order disappears from vendor active or in-progress lists and appears in the correct failed listing.
+  - When the customer declines the requote in their app, the order is cancelled by CashKr — check that the vendor is not asked to fail it.
 
-  - Ensure customer app and website status updates match the failed state and do not continue to show the order as pending or in progress.
-
-  - Test error handling for missing signature, invalid amounts, and offline submissions, including retry and sync behavior.
+  - Verify reason, prices, note, signature and photos are visible in the Admin Panel failed-order views.
 </Callout>
-

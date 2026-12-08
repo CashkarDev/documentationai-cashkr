@@ -1,111 +1,68 @@
 ---
 title: Customer App Overview
-description: Understand how the Cashkr Customer App fits into the ecosystem, who uses it, what it enables, and how it shares data and backend services.
+description: What the redesigned Cashkr Customer App does, how it is organised into four tabs, and how it shares data with the Website, Vendor App and Admin Panel.
 ---
+
+<Callout kind="info">
+
+Updated December 2026 for the **redesigned Customer App** (the new "CRED-style" UI). The old app screens were removed on 30 Nov 2026. Store versions released before the redesign may still look different.
+
+</Callout>
 
 ## What the Customer App is
 
-The Cashkr Customer App gives individuals a focused environment to manage the full lifecycle of their device trade-ins after they first engage on the Website or directly in the app. It supports everything from capturing device details to tracking payout, with flows designed for repeat use.
+The Cashkr Customer App lets a person sell a used device from their phone: pick the device, answer a few condition questions, see the price, book a free doorstep pickup and get paid. It also lets them track the pickup live, chat with the Cashboy (pickup partner), keep a list of their own devices, and manage wallet, referrals and support.
 
-<Callout kind="info">
+The app is available on **Android and iOS** in **10 languages** (English, Hinglish, Hindi, Marathi, Gujarati, Punjabi, Tamil, Telugu, Malayalam, Urdu).
 
-Customer App uses the same phone-number plus OTP authentication and shared backend services as the Website. Identity, pricing, orders, and payments stay consistent across all Cashkr surfaces.
+## How the app is organised
 
-</Callout>
+After the opening logo (and a short first-run intro the first time), the app opens on a shell with **four tabs**:
 
-## Who the app is for
+| Tab | What it holds |
+| --- | --- |
+| **Home** | Search, banners, "On this phone" price card, the 8 sell categories, today's best prices, offers |
+| **My devices** | The customer's own saved devices, with bill scan (login needed) |
+| **Orders** | All pickups, live tracking, reschedule, cancel, chat, invoices |
+| **Account** | Profile, wallet, My sales, My offers, payment methods, addresses, refer, language, appearance, help, privacy, log out |
 
-The app focuses on individual customers who want to sell personal devices and stay in control of their orders:
+Tabs keep their state when you switch between them. Pressing back goes to Home first, then leaves the app.
 
-- New customers who want to create a trade-in request for phones, tablets, laptops, or Macs.
-- Returning customers who want to track status, reschedule pickups, or add more devices.
-- Customers who need to confirm or update contact, address, or payout details during the trade-in lifecycle.
+## What a customer can do
 
-## What you can do in the Customer App
-
-Customer App capabilities are centered on managing trade-ins end to end, rather than browsing content or exploring offers.
-
-Key high-level actions include:
-
-- **Authenticate and return to your account** using phone-number plus OTP, without separate passwords.
-- **Create new trade-in orders** by selecting a device, providing condition details, and submitting a request.
-- **Capture device details and condition** through guided questions and photo capture flows.
-- **Track live status for each trade-in** from request through pickup, verification, and payout.
-- **Manage operational details** such as pickup slots, contact information, and bank or payout information.
-- **Update or cancel requests** when plans change, including rescheduling pickups or requesting changes.
+- **Sell a device** in 8 categories: Phone, Laptop, Tablet, Watch, Earbuds/Headphones, Mac, Console, Camera.
+- **Check the price of the phone in hand** with one tap ("On this phone").
+- **Sell several devices in one pickup** with [Sell together](/sell-together).
+- **Save a price for later** and come back to it from [My offers](/my-offers).
+- **Book a pickup** with address, time slot and payout method.
+- **Track the pickup live** on a map and on the lock screen, chat with the Cashboy, reschedule or cancel.
+- **Keep a list of owned devices** with bill scan in [My devices](/my-devices).
+- **Get help** from Ria (chat assistant), request a call-back, and see past requests. See [Support & Ria chat](/support-ria-chat).
+- **Manage the account**: profile, change mobile number, addresses, payment methods, wallet, referrals, language, dark mode, delete account.
 
 ## How it connects to other Cashkr surfaces
 
-Cashkr connects customers, vendors, and internal teams through three primary product surfaces:
+All surfaces share the same backend for login, device catalogue, pricing, leads, orders and payments.
 
-- **Customer App & Website** for individuals to evaluate devices, submit trade-in requests, and manage their orders.
-- **Vendor App** for field agents and vendors to manage pickups, inspections, and order fulfillment.
-- **Admin Panel** for internal teams to coordinate leads, vendors, orders, and payments.
+- A price check in the app creates a **lead**, which appears in Admin Panel → Leads.
+- A booked pickup becomes an **order**, which appears in Admin Panel → Orders and in the Vendor App once assigned.
+- Status changes made by the Cashboy (Vendor App) or by the team (Admin Panel) show in the app's Orders tab and live tracking.
+- Banners, offers, coupons and the catalogue all come from the Admin Panel, so they change without an app release.
 
-<Callout kind="info">
+## Feature switches
 
-All product surfaces share backend services for authentication, device catalog and pricing rules, and order plus payment plus vendor management. Updates made from the Customer App reflect in the Website, Admin Panel, and Vendor App in near real time.
-
-</Callout>
-
-In practice:
-
-- When a customer creates or edits a trade-in order in the app, the same order appears in Admin Panel queues and Vendor App worklists.
-- When pricing rules or device catalog entries change in shared services, the Customer App immediately uses updated prices for new trade-in requests.
-- When vendors or internal teams update order status, pickups, or payouts, the Customer App shows the latest state back to the customer.
-
-## Key data the Customer App reads, creates, and updates
-
-The Customer App participates in a shared data model that spans all Cashkr surfaces. It consumes pricing and order state, and it produces or updates customer- and device-specific records.
-
-**Data the Customer App reads**
-
-- **Device catalog and pricing rules** to calculate trade-in values based on model and condition.
-- **Live order status** for each trade-in request so customers can see where their order is in the process.
-- **Vendor assignment and routing details** that determine who will handle pickup and verification.
-- **Payout status** so customers know when a transfer is pending, completed, or requires action.
-
-**Data the Customer App creates**
-
-- **New trade-in orders** that capture selected devices, estimated price, and initial customer information.
-- **Device condition reports** including structured answers and photos that vendors and internal teams rely on.
-- **Customer preferences** such as communication preferences or saved choices for how they like to get paid.
-
-**Data the Customer App updates**
-
-- **Pickup slots and logistics preferences** such as rescheduling, changing preferred time windows, or confirming availability.
-- **Contact and payout information** including phone number, address, and bank or payment details tied to an order.
-- **Change or cancellation requests** that adjust an existing trade-in before or after pickup is scheduled.
-
-Because all of this data flows through shared backend services, there is a single source of truth for identity, pricing, and order state across Customer App, Website, Vendor App, and Admin Panel.
+Some newer growth features are built into the app but **switched off** by default through Firebase Remote Config (for example rewards, price alerts, festive band, gift-card payouts, voice quote, stores). A feature stays hidden until its switch is turned on in Firebase. Values are read once per app session, so a change shows after the app is reopened.
 
 ## Related docs
 
-Use these docs to go deeper into specific flows that also apply to the Customer App, or to understand shared components and concepts.
-
-<Columns cols={2}>
-  <Card title="Cashkr Website overview" href="/overview" icon="monitor">
-    Public entry point for discovering Cashkr, checking prices, and creating online trade-in requests that also appear in the Customer App.
-  </Card>
-  <Card title="Login and registration" href="/login-registration" icon="lock">
-    Shared phone-number plus OTP authentication patterns used across Website and Customer App.
-  </Card>
-</Columns>
-
 <Columns cols={3}>
-  <Card title="Track orders" href="/track-orders" icon="bar-chart">
-    How customers monitor trade-in status, which mirrors order state in Vendor App and Admin Panel.
+  <Card title="Core Features" href="/core-features---customer-app" icon="star">
+    Every feature with a link to its page.
   </Card>
-  <Card title="Address management" href="/address" icon="home">
-    Managing customer addresses used for pickups and payouts across Cashkr surfaces.
+  <Card title="Key Screens" href="/key-screens/sections" icon="layout">
+    Screen map by tab and journey stage.
   </Card>
-  <Card title="Payments and payouts" href="/payment" icon="database">
-    How payout methods and statuses are handled in the shared orders and payments backend.
-  </Card>
-</Columns>
-
-<Columns cols={2}>
-  <Card title="Components and shared services" href="/components" icon="code">
-    Conceptual overview of shared backend components, including identity, pricing, and orders used by the Customer App.
+  <Card title="Sell Device Flow" href="/sell-device-flow---customer-app" icon="smartphone">
+    From picking a device to the price page.
   </Card>
 </Columns>

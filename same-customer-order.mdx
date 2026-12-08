@@ -1,187 +1,153 @@
 ---
 title: Same Customer Order
-description: Understand how same customer orders auto-assign to a vendor once one lead is in progress, including limits, credits, and reserved behavior.
+description: How orders from the same customer and address stay with one vendor (auto-assignment, Max Lead bypass, reserved orders), and how Sell together pickup groups work in the Vendor App.
 ---
 
 ## Overview
 
-Same Customer Order groups multiple leads from the same customer and pickup address so a single vendor handles all of them when possible.
+When one customer has several orders, CashKr tries to give all of them to one vendor so the customer gets one visit. There are two separate mechanisms:
+
+1. **Same Customer Order (backend auto-assignment)**: once a vendor has one order for a customer, the backend auto-assigns that customer's other orders at the same address to the same vendor. Extra orders go to **Reserved** if the vendor's credits are short.
+2. **Sell together (pickup groups)**: when the customer sells several devices together in the customer app, the Vendor App shows them as one **Sell together** card and lets the vendor accept, start, inspect and pay for them as one pickup.
 
 <Callout kind="info">
 
-Once a vendor has one lead for a customer in **In Progress**, additional leads for the **same customer and pickup address** can auto-assign to the **same vendor**, bypassing the normal max lead limit. If the vendor does not have enough credits, extra leads move to **Reserved** instead of assigning.
+Once a vendor has one order for a customer, more orders for the **same customer and pickup address** can auto-assign to the **same vendor**, even past the vendor's [Max Lead](/max-lead). If the vendor does not have enough credits, the extra orders move to [Reserved](/reserved-order) instead.
 
 </Callout>
 
-## When it triggers
+## Part 1: Same Customer Order (auto-assignment)
 
-Same Customer Order logic runs whenever a lead is assigned or unlocked, through either the Vendor App or the Admin Panel.
+This logic runs on the backend. The Vendor App has no separate screen for it; the vendor simply receives the orders.
 
-It triggers only when **all** of these conditions are true:
+### When it triggers
 
-- **Same customer**: Multiple leads belong to the same customer account.
-- **Same pickup address**: Leads share the same pickup address.
-- **Eligible vendor**:
-  - Vendor covers that pickup address in their service area.
-  - Vendor has the relevant **device types** assigned for those leads.
+All of these must be true:
 
-If these conditions do not match, each lead follows the standard assignment rules instead of the Same Customer Order flow.
+- **Same customer**: the orders belong to the same customer account.
+- **Same pickup address**.
+- **Eligible vendor**: the vendor covers that pincode and has the device types of those orders assigned.
 
-## What the vendor sees
+It runs when a vendor accepts an order in the app and when an admin assigns an order from the Admin Panel.
 
-When Same Customer Order triggers, the vendor sees grouped behavior across these sections:
+### What the vendor sees
 
-- **In Progress**:  
-  - The first accepted or assigned lead appears in the vendor’s [InProgress Orders](/inprogress-orders).  
-  - Additional eligible leads for the same customer and address can also appear directly in **In Progress**, even if they exceed the vendor’s normal max lead limit.
+- **Push notification** for each auto-assigned order. Tapping it opens the order directly.
+- The order appears in **Orders → Booked**, without the vendor sliding to accept.
+- Credits are deducted for each auto-assigned order. The app suppresses the separate "credits deducted" alert that arrives right after an auto-assign alert, so the vendor gets one notification, not two.
+- If the vendor does not have enough credits, the extra orders appear in **Reserved Orders** (side menu) instead. See [Reserved Order](/reserved-order).
+- Vendors also receive **order assignment emails** for auto-assigned orders.
 
-- **Reserved**:  
-  - If the vendor does not have enough **credits** for all related leads, extra leads move to the **Reserved** section instead of assigning immediately.  
-  - Reserved same-customer leads stay linked to the same vendor and can move to **In Progress** once credits are available and the vendor unlocks them.
+### Key rules
 
-Vendors also receive **order assignment emails** when leads auto-assign to them under this logic.
+- **Max Lead bypass**: same-customer, same-address orders can be assigned even when this takes the vendor past their Max Lead.
+  - Example: Max Lead is 2, the vendor has 2 orders for a customer, and the customer books a third device at the same address. The third order still auto-assigns to the vendor.
+- **Credits still apply**: without enough credits, extra orders are reserved, not assigned.
+- **Device type or address mismatch**: the order follows normal rules and appears as a regular new order to eligible vendors.
+- **Status flow**: once assigned, each order moves through Out for Pickup, inspection, completion or failure on its own. The customer app and website show each order's status separately.
 
-## Step-by-step flow
+## Part 2: Sell together pickup groups
+
+<Callout kind="alert">
+
+Sell together groups only appear when the backend sends a **group ID** on each order. The group ID is created by the customer app when the customer sells several devices together; the backend only stores it. As of 2026-12-08 the vendor order APIs may not include it yet, and in that case every device shows as a separate order card and the flow below does not appear. Check with the backend team before telling vendors to expect group cards.
+
+</Callout>
+
+The app groups orders only when at least **two** orders with the same group ID are visible to the vendor. When the first page of new orders ends in the middle of a group, the app loads up to three more pages to complete the group.
+
+### Group card
+
+The group card replaces the separate cards in **Home**, **Orders → New**, **Booked**, **Active** and **Done**. It has a green border and shows:
+
+- **Sell together** pill and, for new groups, the device count ("3 devices"). Accepted groups show a phase pill: **Booked**, **In progress**, **Completed** or **Partly done**.
+- Customer name (after accept), area and slot. If the devices have different slots, each device row shows its own slot.
+- One row per device with its model, variant, price and (after accept) its status.
+- **Total for all {count}** with the combined price (cancelled devices are not counted).
+- For new groups: "Uses {count} credits for the whole group" (the sum of each device's credits).
+- Button: **View group** (new), **Open group** (accepted), or **Top up to accept** if the balance is lower than the group's credits.
+
+### Group page ("Sell together")
+
+Title **Sell together**, subtitle "{count} devices · one pickup". The page shows:
+
+- **Pickup card**: customer, phase pill, cashboy row, address, slot, **Total for all devices**, and for new groups **Credits for all devices** and **Your balance after**. Active groups also show "{done} of {total} devices inspected" and "{ready} of {total} saved for payment".
+- **Devices in this pickup**: numbered device cards with status. Tap a device to open its own order screen.
+- Notes: how to pay together, and "To cancel one device, open it and choose Fail order. Add the reason there. The other devices stay in this pickup."
+- **Fail all devices** (when more than one device can still be failed): one reason is saved for all devices.
+
+Device statuses: **New**, **Not started**, **Inspection pending**, **Inspection running**, **Inspection done**, **Customer checking price**, **Saved for payment**, **Payment pending**, **Completed**, **Cancelled**, **Under review**.
+
+### Group flow
 
 <Steps>
 
-  <Step title="Unlock the first lead" icon="play-circle">
+<Step title="Accept all" icon="play-circle">
 
-  - From **Available Orders**, the vendor selects and unlocks a lead for a customer.  
-  - This is the same initial action described in [Available Orders](/available-orders).  
-  - Once unlocked, the lead moves to the vendor’s **InProgress Orders** as usual.
+On a new group, slide **Slide to accept all · {credits}**. Each device is accepted one by one. Success: "All {count} devices accepted" and the app opens **Orders → Booked**. Partial: "Some devices were not updated" with the devices that need another try. If credits are short, the bar shows "You need {count} more credits to accept this order." and **Top up to accept**.
 
-  </Step>
+</Step>
 
-  <Step title="Auto-assignment and reserved handling" icon="settings">
+<Step title="Assign a cashboy and set the slot" icon="user-plus">
 
-  - When the system detects other leads for the **same customer and pickup address**, and the vendor is eligible (service area and device types match), it evaluates those related leads.  
-  - If the vendor has enough **credits**, additional same-customer leads auto-assign to the **same vendor**:
-    - Some or all may go directly to **In Progress**, even if this exceeds the vendor’s normal max lead limit.
-  - If the vendor does **not** have enough credits for all related leads:
-    - The system still assigns what it can based on credits.
-    - Extra same-customer leads move to the **Reserved** section linked to that vendor.
+On a booked group, the cashboy row assigns, changes or removes the same cashboy on every device ("Assigned to every device in this pickup"). If devices have different cashboys it shows "Different cashboys on these devices". The slot row has **Change** to move the pickup for all devices.
 
-  </Step>
+</Step>
 
-  <Step title="Review orders in In Progress and Reserved" icon="monitor">
+<Step title="Call, then leave together" icon="phone">
 
-  - The vendor reviews active same-customer leads in [InProgress Orders](/inprogress-orders).  
-  - Any related leads that could not be fully assigned due to credits appear in the **Reserved** section for that vendor.  
-  - The vendor continues normal workflow (call, pickup, complete, or fail) for each lead as per standard Vendor App behavior.
+Until a call result is saved: "Open device 1, call the customer and save the call result. Then all devices can leave together." with an **Open** button. After that, slide **Slide when leaving · all {count}**. The app needs location permission set to allow all the time, marks every waiting device Out for Pickup ("All {count} devices are out for pickup") and opens the pickup map.
 
-  </Step>
+</Step>
+
+<Step title="Inspect each device" icon="clipboard-list">
+
+Tap **Next device** to inspect devices one by one. On each device's payment step, tap **Save** instead of paying; the device shows **Saved for payment**. Saved payments are kept on the phone for up to 7 days.
+
+</Step>
+
+<Step title="Pay together" icon="indian-rupee">
+
+When every open device is saved or cancelled, the button becomes **Pay ₹{amount} together**. The **Pay for {count} devices** page shows each device and amount, "Customer gets in one payment", and asks for:
+
+- **How do you pay?**: Cash, UPI or Bank transfer (UPI and bank need the customer's details)
+- **One bill photo for all devices** (no bill? take a blank photo)
+- **Customer signs once for all devices**
+
+Tap **Paid ₹{amount} · finish all**. Success: "All {count} devices completed" and the app opens **Orders → Done**. Partial: "{ok} of {total} completed. Open the rest and finish them one by one."
+
+</Step>
 
 </Steps>
 
-## Key rules and edge cases
+<Callout kind="info">
 
-The following rules define how Same Customer Order behaves in edge cases.
+Gift card orders are finished on their own, not together.
 
-- **Max lead limit bypass for same customer**  
-  - When multiple leads are from the **same customer and address**, the system can assign them to the same vendor **even if this exceeds** the vendor’s configured max lead limit.  
-  - Example:  
-    - Vendor max lead limit is **2**.  
-    - Vendor already has **2 In Progress** orders for the same customer.  
-    - The same customer creates another order with the same pickup address and matching device type.  
-    - The new order can still **auto-assign** to the same vendor and show in **In Progress**, ignoring the max lead limit.
-
-- **Credits still apply**  
-  - Despite the limit bypass, the vendor still needs enough **credits** for the lead.  
-  - If credits are insufficient, extra same-customer leads move to **Reserved** instead of In Progress.
-
-- **Device type and address mismatch**  
-  - If a related lead uses a device type not assigned to the vendor, or the pickup address is outside the vendor’s coverage:
-    - Same Customer Order will **not** auto-assign that lead to the vendor.
-    - That lead follows the normal assignment logic outside this feature.
-
-- **Status flow**  
-  - Once assigned, same-customer leads behave like any other order:
-    - They can move through **Out for Pickup**, **Complete**, or **Fail** states using the standard Vendor App flows.
-
-## System logic
-
-This section describes how the backend groups and assigns same-customer leads.
-
-- When a vendor **picks or unlocks** a lead:
-  - The system checks for **other leads** belonging to the same customer **with the same pickup address**.
-  - It then checks whether the same vendor:
-    - Covers that pickup address in their service area.
-    - Has the required **device types** assigned for those leads.
-
-- If the vendor is eligible:
-  - The system **auto-assigns** those related leads to the same vendor, subject to credits.
-  - It temporarily **bypasses the max lead limit** for these same-customer, same-address leads.
-  - If credits are not enough to fully assign all related leads:
-    - Some leads assign to the vendor and move to **In Progress**.
-    - Remaining related leads move to **Reserved** for that vendor.
-
-- Notifications:
-  - The vendor receives **order assignment emails** for leads that auto-assign through this logic.
+</Callout>
 
 ## Connections
 
-Same Customer Order interacts with other systems and apps as follows.
-
-- **Admin Panel orders**  
-  - When an admin assigns **one lead** of a customer to a vendor from the Admin Panel:
-    - The system checks for other leads for the **same customer and pickup address**.
-    - If pickup address and assigned **device type** match the vendor’s configuration, those other leads also **auto-assign** to the same vendor under the same rules (credits, Reserved, limit bypass).
-
-- **Customer App and website status**  
-  - When the vendor updates order status in the Vendor App (for example, marking an order as **Out for Pickup**):
-    - The updated status immediately syncs to the **Customer App** and **website**.
-    - The customer sees all same-customer orders progress independently, even though they are grouped by the Same Customer Order logic on the vendor side.
+- **Admin Panel**: when an admin assigns one order of a customer, the backend also auto-assigns that customer's other same-address orders with matching device types to the same vendor (credits, Reserved and Max Lead bypass rules apply).
+- **Customer app and website**: each order's status (for example Out for Pickup) syncs to the customer separately, even when the vendor handles them as a group.
 
 ## Common states and errors
 
-This section helps vendors and support teams interpret common visible states related to Same Customer Order.
-
-- **Multiple new orders in In Progress**  
-  - Cause: Same customer created several orders with the same pickup address and device type, and the vendor is eligible with enough credits.  
-  - Behavior: Several newly created orders for the same customer appear directly in **InProgress Orders** for the same vendor.
-
-- **Some same-customer orders in Reserved**  
-  - Cause: Vendor does not have enough credits to fully assign all related same-customer leads.  
-  - Behavior:  
-    - One or more orders for the same customer are **In Progress**.  
-    - Remaining same-customer orders appear in **Reserved** for the same vendor.
-
-- **Expected same-customer auto-assignment did not happen**  
-  - Possible causes:
-    - Pickup address does not exactly match between leads.
-    - Device type for one of the leads is **not assigned** to the vendor.
-    - The lead was already taken or manually re-assigned before the logic ran.
-  - Behavior: Affected lead follows standard assignment rules instead of grouping with the vendor’s existing same-customer orders.
+- **Several new orders appeared directly in Booked**: same-customer auto-assignment. Expected.
+- **Some same-customer orders are in Reserved**: the vendor's credits were short. Top up and accept them from Reserved Orders.
+- **Expected auto-assignment did not happen**: address not exactly the same, device type not assigned to the vendor, or the order was already taken or reassigned.
+- **Devices from one customer show as separate cards, not a group**: the backend did not send a group ID for those orders (see the warning above), or only one of them is visible to this vendor.
+- **"This pickup has changed. Pull down to refresh."**: the group changed (device accepted elsewhere, cancelled, or reassigned). Refresh.
 
 ## Developer and tester notes
 
 <Callout kind="tip">
 
-Use Same Customer Order scenarios in test environments to validate grouping, limit bypass, and credit behavior. Keep device types, pickup addresses, and credits tightly controlled when testing.
+Keep device types, pickup addresses and credits tightly controlled when testing grouping, Max Lead bypass and reserved behaviour.
 
 </Callout>
 
-- **Test data setup**
-  - Create at least **3 leads** for the same customer with **identical pickup addresses** and the **same device type**.  
-  - Configure a vendor with:
-    - That pickup address in the service area.
-    - That device type assigned.
-    - A **max lead limit** lower than the number of test leads (for example, limit 2 with 3 or more leads).
-
-- **Test limit bypass**  
-  - Ensure that once the vendor unlocks or is assigned the first lead:
-    - Additional same-customer leads auto-assign to the same vendor.
-    - The vendor’s **In Progress** count can exceed the configured max lead limit for these grouped orders.
-
-- **Test credit behavior**  
-  - Reduce the vendor’s credits so they cannot cover all same-customer leads.  
-  - Verify:
-    - Leads up to the credit capacity auto-assign and move to **In Progress**.  
-    - Remaining same-customer leads move to **Reserved** for that vendor.
-
-- **Admin-triggered grouping**  
-  - From the Admin Panel, manually assign one lead of the customer to the vendor.  
-  - Confirm that other same-customer, same-address leads with matching device types:
-    - Auto-assign to the same vendor, respecting credits and Reserved behavior.  
-    - Generate order assignment emails for the vendor.
+- **Auto-assignment**: create three or more orders for one customer at the same address and device type, with the vendor's Max Lead lower than the order count. After the first accept, the rest should auto-assign past the limit.
+- **Credit shortage**: give the vendor credits for only some orders; the rest should go to Reserved.
+- **Admin-triggered**: assign one order from the Admin Panel and confirm the others follow, with assignment emails.
+- **Sell together**: needs orders that carry a group ID. Test accept all with enough and too few credits, partial failures, leave together, Save on each payment step, and pay together.

@@ -1,0 +1,52 @@
+---
+title: Language, Appearance & App Settings
+description: Languages, dark mode, notifications inbox and settings, update prompts, app-wide error screens, tablets and the dynamic app icon in the Customer App.
+---
+
+<Callout kind="info">
+
+New in the redesigned Customer App (December 2026).
+
+</Callout>
+
+## Languages
+
+**10 languages**: English, **Hinglish** (Hindi in English letters), Hindi, Marathi, Gujarati, Punjabi, Tamil, Telugu, Malayalam, Urdu (right-to-left).
+
+- Chosen on first run, and changeable any time from **Account → Language**.
+- Text that comes from the server (for example device names or messages) is translated on the phone where possible.
+
+## Appearance
+
+**Account → Appearance**: Dark, Light or **System** (default, follows the phone).
+
+## Notifications
+
+- **Inbox**: bell on Home, last 90 days (`customer/notifications`).
+- **Settings**: Account → Privacy & data → Notification settings, including **quiet hours**.
+- The app asks "Get updates?" after booking, before the phone's permission prompt.
+
+## Updates and maintenance
+
+| Type | Behaviour |
+| --- | --- |
+| Soft update | A card that never blocks, from `customer/app-config` or Remote Config `app_update_config` |
+| Forced update (Android) | Google Play in-app update sheet that blocks until updated |
+| Maintenance | Full-screen maintenance message |
+
+## App-wide screens
+
+Offline, "our servers are busy" (any 5xx), and a crash fallback cover the app. When the problem clears, the customer is on the same screen. On Android, if the phone kills the app in the background, it reopens on the same screen.
+
+## Tablets
+
+On screens wider than 600 dp the app shows every page in a centred 600 dp column. Tablets can rotate; phones are portrait only.
+
+## Dynamic app icon
+
+- **Android**: the launcher icon can change for festivals by date windows set in Remote Config `app_icon_schedule` (works even when the app is closed).
+- **iPhone**: the icon is changed per app release.
+
+## Feature switches
+
+Growth features are controlled by Firebase Remote Config and are all off by default. See the list in [Core Features](/core-features---customer-app#features-that-are-built-but-switched-off).

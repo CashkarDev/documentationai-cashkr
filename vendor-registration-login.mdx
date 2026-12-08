@@ -6,229 +6,268 @@ description: >-
 ---
 ## Overview
 
-Vendor Registration and Login in the Vendor App covers how new vendors onboard with documents and OTP, and how approved vendors access their accounts with OTP-based authentication.
+This page covers everything a partner sees before reaching the home screen: choosing a language, the welcome slides, applying to become a CashKr partner, and logging in with a phone number, OTP and selfie. It also covers what happens when OTP requests are limited or blocked, and the one-phone-per-account rule.
 
-The flow ensures only admin-approved vendors can log in, with all registration data and documents synced to the Admin Panel for review.
-
-## Prerequisites
-
-Vendors must have specific information and access ready before completing registration or login.
+Registration and login are separate. A new partner applies from inside the app (no OTP is needed to apply). The phone number is verified by OTP only at login, and only admin-approved partners get past login.
 
 <Callout kind="info" collapsed="false">
-  Registration and login both rely on OTP sent to the vendor's phone number. The phone number must be reachable during the flow.
+  Vendors and cashboys use the same login screen. The backend decides from the phone number whether the person is a vendor or a cashboy, and the app opens the matching home screen.
 </Callout>
 
-- **For registration**
+## First launch: language and welcome
 
-  - Valid mobile number that the vendor can access during OTP verification
+<Steps>
+  <Step title="Choose your language" icon="languages" title-type="p">
+    - The first screen is **Choose your language**. The app pre-selects the phone's language if it is supported, otherwise English.
+    - 11 languages are offered: English, Hindi, Bengali, Marathi, Telugu, Tamil, Gujarati, Urdu, Kannada, Odia and Malayalam.
+    - Tap a language, then **Continue**. The language can be changed any time from **More → Language**.
+  </Step>
 
-  - Required business or identity documents in supported formats (for upload)
+  <Step title="Welcome slides" icon="play-circle" title-type="p">
+    - Three slides explain the job: **See the order before you spend**, **Pick up at the customer's door**, and **Pay, close and keep your margin**.
+    - Use **Next**, **Skip** or **Get started** on the last slide.
+    - The slides show only once per phone. They are not shown again after logout.
+  </Step>
 
-  - Basic business details (name, address, vendor category, etc.)
+  <Step title="Login screen" icon="log-in" title-type="p">
+    - The login screen opens. From here an existing partner logs in, and a new partner taps **Partner with us** next to "New to CashKr?".
+  </Step>
+</Steps>
 
-- **For login**
+## Registration (new partner)
 
-  - Phone number that is already registered and admin-approved in the Vendor App
+The application form is titled **Join as a partner** and has four steps. A progress bar shows "Step X of 4".
 
-  - Access to that phone to receive and read the OTP
+<Callout kind="tip" collapsed="false">
+  Progress is saved on the phone as the partner types ("Your progress is saved. You can close the app and continue later."). Closing the app or going back does not lose entered details.
+</Callout>
 
-## Registration vs login flow
+There are two ways into the form:
 
-Use these tabs to see how new vendors register versus how existing vendors log in.
+- Tapping **Partner with us** on the login screen. The mobile number field is empty and editable.
+- Entering an unregistered number on the login screen and tapping **Get OTP**. The app opens the form straight away with that number filled in and locked (no OTP is sent).
 
 <Tabs>
-  <Tab title="Registration (New vendor)" icon="plus">
-    <Steps>
-      <Step title="Open app and choose Register" icon="play-circle" title-type="p">
-        - Vendor opens the Vendor App.
+  <Tab title="Step 1 · You and your shop" icon="store">
+    Fields (all required):
 
-        - Vendor selects the **Register** option from the entry screen.
-      </Step>
+    - **First name** and **Last name** (letters only)
+    - **Shop name**
+    - **Mobile number** (10 digits, must start with 6, 7, 8 or 9; locked when it came from the login screen)
+    - **Email** (must be a valid email)
+    - **City** (letters only)
+    - **Shop address**, with the hint "Use the address on your shop board". At least 10 characters ("Enter the full address with area and pincode").
 
-      <Step title="Enter details and upload documents" icon="upload" title-type="p">
-        - Vendor enters phone number and required business details.
-
-        - Vendor uploads all required documents for verification (for example, business proofs, IDs).
-
-        <Callout kind="info" collapsed="false">
-          Vendor type is not selected by the vendor. Admin sets the vendor type later from the Admin Panel based on submitted details and documents.
-        </Callout>
-      </Step>
-
-      <Step title="Verify phone number with OTP" icon="lock" title-type="p">
-        - System sends an OTP to the provided phone number.
-
-        - Vendor enters the OTP in the app to verify the phone number.
-
-        - Backend authentication service validates the OTP.
-
-        <Callout kind="info" collapsed="false">
-          OTP validation happens via the backend authentication service. If OTP validation fails, registration remains incomplete and the request does not move to admin approval.
-        </Callout>
-      </Step>
-
-      <Step title="Submit registration for admin approval" icon="arrow-right" title-type="p">
-        - After successful OTP verification, the app submits the registration request along with all documents.
-
-        - The system syncs the registration and documents to the **Vendor Approval** section in the Admin Panel.
-
-        - Vendor sees a state such as **Pending approval** and cannot log in yet.
-      </Step>
-
-      <Step title="Admin approval and activation" icon="check-circle" title-type="p">
-        - Admin reviews vendor details, documents, and sets the appropriate vendor type in the Admin Panel.
-
-        - Admin approves or rejects the vendor.
-
-        - Only after approval does the vendor account become **active** and eligible for login.
-
-        <Callout kind="info" collapsed="false">
-          Only admin-approved vendors can log in. OTP-verified but not-yet-approved vendors remain blocked from login.
-        </Callout>
-      </Step>
-    </Steps>
+    Tap **Next**. If a field is wrong, the app jumps to it and shows the error.
   </Tab>
 
-  <Tab title="Login (Existing vendor)" icon="log-in">
-    <Steps>
-      <Step title="Enter registered phone number" icon="terminal" title-type="p">
-        - Vendor opens the Vendor App and chooses **Login**.
+  <Tab title="Step 2 · What you buy" icon="smartphone">
+    - **Which devices do you buy?** Pick one or more: Mobile, Laptop, Tablet, Watch, Mac, Console, Camera, Headphone.
+    - **How big is your business?** Pick one: **Small shop** (a few devices a week), **Medium shop** (a few devices a day), or **Large dealer** (many devices a day, own team).
 
-        - Vendor enters the phone number that was used during registration.
-      </Step>
+    **Next** stays disabled until at least one device and a business size are picked ("Pick at least one device and your business size").
+  </Tab>
 
-      <Step title="Receive and enter OTP" icon="lock" title-type="p">
-        - System sends an OTP to the registered phone number.
+  <Tab title="Order size" icon="package">
+    **Which orders do you want?** Pick one:
 
-        - Vendor enters the received OTP in the login screen.
+    - **Large orders** (like iPhone 16 Pro Max, Galaxy S24 Ultra)
+    - **Medium orders** (like iPhone 11, iPhone XS Max), marked **Most picked**
+    - **Small orders** (like basic models)
 
-        - Backend authentication service validates the OTP against the stored record.
-      </Step>
+    The note explains that each order is paid for in credits and the exact credits show on every order before the partner takes it. The choice can be changed later through the partner team. Tap **Continue**.
+  </Tab>
 
-      <Step title="Create session on successful login" icon="check-circle" title-type="p">
-        - If OTP is valid and the vendor is admin-approved, the system creates a login session.
+  <Tab title="Step 3 · Documents" icon="file-up">
+    **Required** (all five):
 
-        - The app stores a session token to keep the vendor logged in until logout or token expiry.
+    - PAN card
+    - Aadhaar front
+    - Aadhaar back
+    - Shop photo ("Board and counter visible")
+    - Your photo ("Face clear, no sunglasses")
 
-        <Callout kind="info" collapsed="false">
-          Vendors who are not admin-approved cannot complete login even if the OTP is correct. The app should show a clear **pending approval** or **inactive** message.
-        </Callout>
-      </Step>
-    </Steps>
+    **Any one of these**:
+
+    - GSTIN
+    - Gumasta (shop licence)
+    - Udyam / Aadhaar Udyog
+
+    Tap **Add** on a row to choose **Camera** or **Gallery**. The "any one" documents can also be uploaded as a **PDF**. **Next** unlocks only when all required documents and at least one of the "any one" documents are added.
+  </Tab>
+
+  <Tab title="Step 4 · Check and send" icon="send">
+    **Check your application** shows a summary: name, shop, phone, email, city, address, the chosen devices and sizes, and the list of documents. **Edit** goes back to step 1.
+
+    Tap **Send application**. If sending fails, the partner sees "Something went wrong. Please try again." and the form stays filled in.
   </Tab>
 </Tabs>
 
-## What happens after registration
+### After sending
 
-After OTP verification, registration is not immediately active. The system creates a registration record and sends vendor details and documents to the Admin Panel.
+- The partner sees **Application sent**: "We check your KYC and service area. Approval usually takes 24 to 48 hours." Then **See status**.
+- **Your application** shows **Under review** with the date sent and a timeline: Application sent → Documents checked ("CashKr is checking now") → Approved ("You get a notification") → Buy credits and go live.
+- From this screen the partner can open **See what you sent**, **Watch training while you wait**, or **Talk to CashKr** (calls the partner team). **Back to login** returns to the login screen.
+- Until the partner logs in successfully, the app opens on this status screen every time it starts.
 
-Admin reviews the registration, sets the correct vendor type, and either approves or rejects the vendor. Until the admin approves, the vendor remains in a **pending** state and cannot log in.
+<Callout kind="info" collapsed="false">
+  Vendor type is not selected by the partner. Admin reviews the application in the Admin Panel, sets the vendor type, and approves or rejects it. As the partner moves through the form, the app also reports how far they got, so the operations team can follow up with applicants who stopped part-way.
+</Callout>
 
-When the admin approves the vendor, the account status changes to **active**, and the vendor can log in using the OTP-based login flow.
+## Login (existing partner)
 
-## System logic
+<Steps>
+  <Step title="Enter the mobile number" icon="smartphone" title-type="p">
+    - The screen shows "Get orders from people near you who want to sell their devices" and a **Mobile number** field with a fixed **+91**.
+    - The number must be 10 digits and start with 6–9. Otherwise the partner sees "Enter a valid 10-digit mobile number" and **Get OTP** stays disabled.
+    - **Tutorial** in the top corner opens the tutorial video.
+  </Step>
 
-This section summarizes the backend behavior that controls vendor access and security.
+  <Step title="Get OTP" icon="message-square" title-type="p">
+    - Tap **Get OTP** ("Sending OTP…").
+    - If the number is not registered, the app opens the **Join as a partner** form with that number locked.
+    - If the number is limited or blocked, the login screen changes to a blocked panel. See [OTP limits and blocks](#otp-limits-and-blocks).
+  </Step>
 
-- **OTP validation**
+  <Step title="Enter the 6-digit code" icon="lock" title-type="p">
+    - The screen **Enter the 6-digit code** shows "Sent to +91 XXXXX XXXXX by SMS".
+    - On most Android phones the code is read from the SMS and filled in automatically.
+    - **Resend code** unlocks after 60 seconds ("Resend in 0:59"). **Change number** goes back to the number screen.
+  </Step>
 
-  - Backend authentication service generates and validates OTPs for both registration and login.
+  <Step title="Take a selfie" icon="camera" title-type="p">
+    - A selfie is required before verifying. The main button reads **Take selfie** until a selfie is added, then changes to **Verify**.
+    - The selfie card shows **Take a selfie** ("Face the camera in good light"), then **Selfie added** ("Tap to retake").
+    - The selfie is sent to the backend together with the OTP.
+  </Step>
 
-  - The app must treat OTP verification as mandatory before sending any registration for approval or creating any login session.
+  <Step title="Verify" icon="check-circle" title-type="p">
+    - Tap **Verify** ("Verifying OTP…").
+    - A wrong code shows "Incorrect code. Please check and try again." and clears the boxes.
+    - On success the app loads the account ("Fetching vendor details…" or "Fetching agent details…"), registers the phone for order notifications, and opens the vendor home or the cashboy home.
+    - If new Terms & Conditions are waiting, the vendor is asked to accept them after login.
+  </Step>
+</Steps>
 
-- **Admin approval gating**
+<Callout kind="info" collapsed="false">
+  If the OTP is correct but the backend says the number has no account, the app opens the registration form and shows "No vendor/agent found".
+</Callout>
 
-  - System marks vendors as **pending**, **approved**, or **rejected/inactive** based on admin decisions.
+### Phone number hint
 
-  - Only vendors with an **approved** status can successfully log in, even if OTP verification passes.
+The first time the empty **Mobile number** field is tapped, Android shows Google's phone number picker with the numbers of the SIM cards in the phone. This is offered once each time the app is opened.
 
-- **Session token storage**
+- Picking a number fills it in and, if the number is valid, sends the OTP straight away.
+- The app does not need phone permission for this. The partner can dismiss the picker and type the number instead.
 
-  - After successful login, the backend issues a session token.
+### App security check on OTP
 
-  - The Vendor App stores this token and sends it with subsequent requests until the vendor logs out or the token expires.
+The **Get OTP** and **Verify** requests carry a Google Play security token (Firebase App Check) that proves the request came from the genuine CashKr Partners app from the Play Store.
+
+- If the token cannot be fetched, the request is still sent without it. The backend decides whether to accept it.
+- If the backend refuses the request for this reason, the partner sees an **Update required** dialog with **Update app** (opens the Play Store) and **Not now**. Other refusals without a hold show **Cannot send OTP** with **OK**.
+
+<Callout kind="tip" collapsed="false">
+  A partner who keeps getting **Update required** is usually on an old, side-loaded or modified copy of the app. Ask them to install the latest version from the Play Store.
+</Callout>
+
+## OTP limits and blocks
+
+When the backend limits OTP requests for a number, the app saves that limit on the phone for that number. While it is saved, tapping **Get OTP** for that number shows the limit again without contacting the server. The saved limit stays after closing the app and after logout.
+
+The app treats the limit in one of two ways, depending on what the backend sends:
+
+<Tabs>
+  <Tab title="Cooldown (backend sends a time)" icon="timer">
+    Shown when the backend says when the number can try again.
+
+    - Title: **Too many OTP requests**
+    - Body: "For your safety we paused login for this number."
+    - A live countdown: "Try again in mm:ss", and "Available again at {time}".
+    - The number is shown read-only and **Get OTP** is disabled.
+    - A note: "Need to log in now? Call CashKr support." (tap to call).
+    - When the countdown ends, the panel closes by itself and the number is filled in ready to try again.
+
+    On the code screen, a short cooldown (2 minutes or less) after **Resend code** simply extends the resend timer instead of leaving the screen.
+  </Tab>
+
+  <Tab title="Blocked (no time from backend)" icon="lock">
+    Shown when the backend blocks the number (for example an admin block) or gives no end time.
+
+    - Title: **Login is paused for this number**
+    - Body: "CashKr support can open it again. Please call or WhatsApp us."
+    - **Call support** and **WhatsApp support**
+    - **I have been unlocked, try again**: asks the server again. If still blocked: "This number is still blocked. Please contact support." If unlocked, the OTP is sent and the code screen opens.
+  </Tab>
+</Tabs>
+
+- Any message the backend sends with the block is shown under the panel.
+- **Change number** hides the panel so a different number can be entered. The block for the first number is still remembered.
+- The app never invents a timer. A countdown appears only when the backend sends a time; otherwise the support panel is shown.
+- These limits apply to both **Get OTP** and **Verify**. If a limit is hit on the code screen, the app returns to the login screen and shows the panel.
+
+## Account hold and approval status at login
+
+If the backend reports that the account is on hold, not live, under review or deactivated, login is stopped with a clear message. See [Account Hold](/account-hold) for the full behaviour.
+
+- **Under review** (application not yet approved): the partner sees **Application under review** and cannot log in.
+- **On hold**: the partner sees **Your account is on hold** with "You cannot log in till {date}…" (or "You cannot log in right now…") and **Call support**. If the backend still issues a login, the vendor can enter the app but cannot take new orders.
+- **Not live** or **Deactivated**: the **Account status** screen opens with the reason and **Contact support**. If the backend allows it, a not-live vendor also sees **Apply again**, which reopens the registration form.
+
+## One phone per account
+
+A partner account can be logged in on only one phone at a time.
+
+- When the partner logs in on a new phone, the old phone is signed out the next time it checks: when the home screen opens, when the app comes back to the foreground (at most once every 30 seconds), or when the In Progress screen loads.
+- On the home screen check the old phone shows **Session Expired**: "You have Logged-in in another device." Other checks show **Login expired**: "Please log in again."
+- Any request the server rejects as unauthorised also signs the partner out with **Login expired**.
+
+<Callout kind="alert" collapsed="false">
+  This check runs in the app. The server does not yet cut off the old phone's session by itself, so an old phone that never reopens the app is not signed out until it does.
+</Callout>
+
+## Sessions and automatic logout
+
+- After login the session stays active until the partner logs out, is signed out by the one-phone rule, or the server rejects the session.
+- The app also logs the partner out automatically at about 4:00 AM IST if they logged in before 4:00 AM that day, so a fresh login (with a new selfie) is needed each day. If the app is in the background at that time, the logout happens when it is next opened.
 
 ## Connections with Admin Panel
 
-Vendor registration and login tightly integrate with the Admin Panel workflow.
-
-- Registration requests and uploaded documents sync to the Admin Panel **Vendor Approval** section.
-
-- Admin uses that section to:
-
-  - Review vendor documents and details
-
-  - Set or update the **vendor type**
-
-  - Approve, reject, or deactivate vendors
-
-- Login behavior in the Vendor App checks the vendor status that is managed in the Admin Panel before completing authentication.
+- Applications and documents reach the Admin Panel for review. Admin sets the vendor type and approves or rejects the partner.
+- Admin can see how far an applicant got in the form even before they send it.
+- Account status set in the Admin Panel (approved, on hold, not live, deactivated) controls whether login succeeds and what the partner sees.
+- OTP blocks set by admin appear to the partner as **Login is paused for this number**.
 
 ## Common states and errors
 
-These are the most common user-visible states and error conditions in the vendor registration and login journey.
-
-- **Invalid phone number**
-
-  - Triggered when the phone number format is wrong or fails basic validation.
-
-  - Show a clear message to re-enter a valid phone number before sending OTP.
-
-- **Incorrect OTP**
-
-  - Happens when the entered OTP does not match the one generated by the backend.
-
-  - Keep the vendor on the same screen and allow limited retries with an appropriate error message.
-
-- **Expired OTP**
-
-  - Occurs when an OTP is entered after its validity window has passed.
-
-  - Prompt the vendor to request a new OTP and inform them that the previous OTP has expired.
-
-- **Pending approval**
-
-  - Vendor has completed registration and OTP verification, but admin has not yet approved the account.
-
-  - During login, show a **pending approval** message instead of allowing access.
-
-- **Rejected or inactive vendor**
-
-  - Admin may reject the registration or later mark the vendor as inactive.
-
-  - Login attempts should fail with a message indicating that the account is not active and contact support or admin.
-
-<Callout kind="info" collapsed="false">
-  Back-end logic must always apply the admin status check on every login, not only on first login, so deactivated vendors lose access immediately.
-</Callout>
+| What the partner sees | Meaning | What to do |
+| --- | --- | --- |
+| "Enter a valid 10-digit mobile number" | Number is not 10 digits or does not start with 6–9 | Re-enter the number |
+| Registration form opens after **Get OTP** | Number is not registered | Complete the application, or check the number |
+| "Incorrect code. Please check and try again." | Wrong or expired OTP | Re-enter, or use **Resend code** after the timer |
+| **Too many OTP requests** with a countdown | Temporary OTP cooldown from the backend | Wait for the timer, or call support |
+| **Login is paused for this number** | OTP blocked with no end time (for example by admin) | Support unblocks the number in the Admin Panel, then the partner taps **I have been unlocked, try again** |
+| **Update required** | App security check failed | Install the latest app from the Play Store |
+| **Application under review** | Application not yet approved | Wait for approval (usually 24–48 hours) |
+| **Your account is on hold** / **not live** / **deactivated** | Account status set by CashKr | See [Account Hold](/account-hold) |
+| **Session Expired** / **Login expired** | Logged in on another phone, or session ended | Log in again on the phone they want to use |
+| "Notifications are unavailable right now. Please check your internet." | The phone could not get a notification token | Check internet; login still works but order alerts may not arrive |
 
 ## Developer and tester notes
 
 <Callout kind="tip" collapsed="false">
-  Use fixed test phone numbers and OTP bypass hooks only in non-production environments. Verify that admin approval status always controls login, even when OTP is forced as valid in tests.
+  Use fixed test numbers only in testing. Verify that admin approval status always controls login, even when OTP is accepted.
 </Callout>
 
-- Verify that:
-
-  - Registration cannot proceed to admin approval without successful OTP verification.
-
-  - Login fails for vendors whose status is not **approved**, even when OTP is correct.
-
-  - Vendor type is only set from the Admin Panel and never editable from the Vendor App.
-
-- Test flows:
-
-  - New registration end-to-end, from OTP verification to admin approval and first login.
-
-  - Re-login with an approved vendor after token expiry or logout.
-
-  - Login attempts for **pending**, **rejected**, and **inactive** vendors.
-
-  - Session token invalidation on logout and on manual deactivation from the Admin Panel.
+- Registration cannot be sent without all required documents and one of GSTIN / Gumasta / Udyam.
+- Vendor type is only set from the Admin Panel and never from the app.
+- Test login for **pending**, **on hold**, **not live** and **deactivated** accounts, and an OTP cooldown with and without an end time from the backend.
+- Test logging in on a second phone and bringing the first phone back to the foreground.
 
 ## Screenshot
 
 ### Login Screen
 
-<Image src="https://blob-cdn.documentation.ai/org-39cfb2dd-42b8-41e4-a035-d7210b5839fe/doc-1aebdaec-9f45-458a-9429-3234288b0c70/1772534593288-m10u12o9qwc-Login-screen.Login-screen?q=85&fm=auto&auto=compress%2Cformat" width="307" height="567" alt="" />
+The screenshot below shows the earlier design of the login screen. The current screen has the same flow (mobile number → **Get OTP** → code and selfie → **Verify**) with the new layout described above.
 
+<Image src="https://blob-cdn.documentation.ai/org-39cfb2dd-42b8-41e4-a035-d7210b5839fe/doc-1aebdaec-9f45-458a-9429-3234288b0c70/1772534593288-m10u12o9qwc-Login-screen.Login-screen?q=85&fm=auto&auto=compress%2Cformat" width="307" height="567" alt="" />

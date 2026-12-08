@@ -1,0 +1,51 @@
+---
+title: Deep Links & Push Notifications
+description: Which cashkr.com links and notification taps open which screen in the Customer App.
+---
+
+<Callout kind="info">
+
+New in the redesigned Customer App (December 2026).
+
+</Callout>
+
+## Website links that open the app
+
+| Link | Opens |
+| --- | --- |
+| `cashkr.com/sell-old-<category>` | Brand list for that category |
+| `cashkr.com/sell-old-<category>/<brand>` | Model list |
+| `cashkr.com/sell-old-<category>/<brand>/<model>` | Storage step for that model |
+| `cashkr.com/profile/orders` | Orders tab |
+| Other `cashkr.com/profile/...` | Account tab |
+| `cashkr.com/r/<CODE>` or any link with `?ref=<CODE>` | Saves the referral/creator code; applied at sign-up and on the price page |
+| `.../checkout?lead=<id>` (abandoned cart) | Opens that model's sell flow. The old lead is **not** resumed |
+| Any other cashkr.com page | Opens in the browser |
+
+UTM parameters on links are saved for attribution on the lead.
+
+<Callout kind="tip">
+
+Play Store links for referrals should carry `&referrer=` so the code survives a fresh install.
+
+</Callout>
+
+## Notification taps
+
+| Notification | Opens |
+| --- | --- |
+| Chat message | Cashboy chat |
+| Tracking update | Order tracking page |
+| `REQUOTE_OFFER` | New offer screen |
+| Revisit / OTP | The order page with fresh data |
+| Route `/ordersdetail` | The order page |
+| Anything else with a route | Orders tab |
+| No route | Home |
+
+When the app is opened from a link or a notification, the first-run intro is skipped.
+
+## Tester checklist
+
+- Open each link type from WhatsApp on a phone with the app installed.
+- Send each notification type from Admin and tap it with the app closed and open.
+- Fresh install from a referral link: code attached at sign-up.

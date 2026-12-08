@@ -1,246 +1,174 @@
 ---
 title: Merchandise Store
-description: Browse the catalogue, add products to your cart, pay with PhonePe, and track your merchandise orders — all from the vendor app.
+description: Browse the CashKr store, add products to your cart, pay online, and track your merchandise orders — all from the vendor app.
 ---
 
 ## Overview
 
-Buy company-branded merchandise such as uniforms, banners, signage, promotional kits, and packaging directly from the Vendor App. The store lets you browse available products, place orders, pay through PhonePe, and track delivery status without leaving the app.
+The **CashKr store** sells branded items and supplies for vendors and their teams, such as packaging, branded items, tools and accessories. Vendors browse products, add them to a cart, choose a saved delivery address, pay online, and track the shipment without leaving the app.
 
-PhonePe is the only payment method for merchandise orders. The app shows product availability and order status in real time, so you can see what is available before you place an order.
+For the full feature overview and business rules, see [Merchandise Store](/merchandise-store).
 
-For the full feature overview, data model, and business rules, see [Merchandise Store](/merchandise-store).
+<Callout kind="alert">
+
+The store app talks to the **live (production) merchandise backend**, even on stage builds. Orders and payments placed while testing are real.
+
+</Callout>
+
+<Callout kind="info">
+
+This page describes the new design. It is on by default on stage builds. On production, vendors turn it on from **Settings → Try the new design**.
+
+</Callout>
 
 ## Accessing the store
 
-Open **Merchandise** from the bottom navigation or the side menu in the Vendor App. The store opens with a search bar, filters, sorting options, and a cart icon that shows your current item count.
+Open **More → Business → Merchandise** (*Branded items for your team*). The row only shows when the store feature is switched on for the app in the backend app config. If a vendor cannot see **Merchandise**, the feature is off for them. Cashboys never see the store.
 
-<Callout kind="info">
+## Store home
 
-Only approved, active vendors can access the Merchandise section. If you do not see **Merchandise** in the app, contact your admin to verify your vendor status.
+The store home (**CashKr store** — *Branded items for you and your team*) shows:
 
-</Callout>
+- A **search** box (*Search products*).
+- Category chips: **All**, **Packaging**, **Branded**, **Tools**, **Accessories**.
+- **Featured this week** and **Popular items** sections. Each has a **See all** link that opens the full **All products** list.
+- A cart button with an item-count badge at the top.
+- **My orders** and **Notifications** buttons at the bottom.
 
-## Browsing the catalogue
+Each product card shows the image, name, price, a **% off** tag when discounted, a **Low stock** tag when stock is low, and an **Add** button. Products that are out of stock show **Out of stock** and cannot be added. A product already in the cart shows how many are in the cart.
 
-Browse all active products from the catalogue screen. Products appear in a grid or list view and load as you scroll, with pull-to-refresh available when you want to check for stock or price updates.
+Empty and error states:
 
-Each product card shows:
-- Primary image
-- Product name
-- Price
-- Availability tag such as **In Stock**, **Only X left**, or **Out of Stock**
-- **Add to Cart** button
+- *No products available* — nothing in the store right now (with **Refresh**).
+- *No matches* — try a different category or search.
+- *Unable to load the store* — check the connection and **Try again**.
 
-If a product is out of stock, the **Add to Cart** button is disabled. If no products match your search or filters, the app shows an empty state instead of a blank list.
+Back from a category goes back to **All**. Back on **All** asks the vendor to press back again to leave.
 
-Use the controls at the top of the page to narrow the catalogue:
-- Search by product name or SKU
-- Filter by category
-- Filter by price range
-- Filter by availability
-- Sort by newest
-- Sort by price
+## Quick add
 
-## Product detail page
+Tapping **Add** on a card opens a quick-add sheet without leaving the store. The vendor can pick a size (when the product has sizes), set the quantity, see the **Total payable**, then **Add to cart** or go straight to **Checkout**. If the product is already in the cart, the button reads **Update cart**.
 
-Open any product to see the full product detail page before adding it to your cart. This view gives you the information you need to confirm the right item, quantity, and current stock.
+## Product page
 
-The product detail page includes:
-- Image carousel
-- Product name
-- SKU
-- Price with tax note
-- Full description
-- Category
-- Available stock
-- Quantity selector
-- **Add to Cart** button
+Opening a product shows:
 
-The quantity selector starts at a minimum of 1. The maximum quantity is limited by current available stock or the product's maximum order quantity, whichever is lower.
+- An image gallery with thumbnails. Tap an image to view it full screen.
+- Category tag, price, crossed-out MRP and a **Save ₹X** tag when discounted.
+- Stock status: *In stock · ships from CashKr warehouse*, *Only N left, order soon*, or *This variation is currently out of stock*.
+- **Color** and **Size** choices when the product has variations.
+- A **Quantity** stepper. Some products are sold in packs or have a minimum quantity. The stepper moves in pack steps and shows `Packs N · Q pcs`. The quantity cannot go above stock or the per-product maximum (*Max N per product*).
+- **Check delivery**: enter a pincode to see if CashKr delivers there and the expected delivery time.
+- Trust notes: secure online payment, free delivery to your shop, CashKr quality assured.
+- **Description** with **Read more** / **Show less**.
 
-<Callout kind="tip">
+The bottom button reads **Add to cart · ₹amount**. Once the item is in the cart, it changes to **View cart · ₹amount**.
 
-If a product becomes inactive or goes out of stock while you are viewing it, **Add to Cart** fails and the page refreshes with the latest product state.
+## Cart
 
-</Callout>
+The cart is saved on the server, so it is still there after the vendor closes the app or uses another phone.
 
-## Cart management
+- Each line shows the image, name, variation, `count × price`, the line total and a quantity stepper. The stepper respects the minimum and pack size.
+- **Slide left to remove an item.** **Clear** empties the whole cart after a confirmation.
+- The summary shows the items, any discount (*You're saving ₹X on this order*), delivery (*Calculated at checkout*), and the **Total**.
+- **Proceed to checkout** opens the payment screen.
 
-Your cart is stored per vendor and persists across sessions. If you leave the app and come back later, your cart remains available until you place a successful order or remove the items.
+An empty cart shows *Your cart is empty* with a **Browse store** button.
 
-The cart shows each line item with:
-- Product image
-- Product name
-- Unit price
-- Quantity stepper
-- Line total
-- Remove option
+## Delivery addresses
 
-Below the line items, the cart shows:
-- Subtotal
-- Tax
-- Shipping
-- Grand total
-- **Proceed to Checkout** button
+Store orders ship to a **saved address**. In checkout, tap **Change** to open **Saved addresses**:
 
-When you open the cart, the app re-validates stock and pricing against the server. If a product price changed after you added it, the cart updates the price and shows a notice so you can review the new total before checkout.
+- Pick an address with **Deliver here**, or **Set as default**, **Edit** or **Remove** one.
+- **Add new address**: mobile number, pincode, house or shop number, area and street, nearby landmark, city, state. Save it as **Home**, **Shop**, **Warehouse** or **Other**, and optionally make it the default. **Use my current location** fills the form from GPS.
+- The pincode is checked for delivery: *Delivery available* with an estimate, or *We don't deliver to {pincode} yet.*
 
-A few rules affect cart behavior:
-- Quantity cannot exceed available stock or the allowed maximum order quantity
-- Removing the last item returns the cart to its empty state
-- The cart is cleared only after a successful order
-- Stock and pricing always come from the server, not the app cache
-
-## Checkout and PhonePe payment
-
-Review your delivery details, confirm the order summary, and complete payment in PhonePe.
+## Checkout and payment
 
 <Steps>
-<Step title="Confirm delivery address" icon="map-pin">
 
-The checkout screen pre-fills your registered delivery address. Edit the address if you need the order delivered to a different valid location.
+<Step title="Review the order" icon="clipboard-list">
 
-</Step>
-
-<Step title="Confirm contact person and phone number" icon="phone">
-
-The app also pre-fills your contact person and phone number. Update these details if someone else will receive the shipment.
+**Pay for your order** shows the **Deliver to** address (with delivery availability), the **Items** (quantity can still be changed), and the **Order summary**: Subtotal, Discount, Delivery (currently **Free**) and **You pay**. **Invoice and contact info** shows the billing address and lets the vendor set the contact email used for the invoice and payment.
 
 </Step>
 
-<Step title="Review order summary" icon="clipboard-list">
+<Step title="Pay" icon="credit-card">
 
-Check the item list, subtotal, tax, shipping, and grand total before you continue. This is the final review step before payment.
+Tap **Pay ₹amount**. The button is disabled when the cart is empty, no address is chosen, or the address is not deliverable. All amounts are calculated on the server.
 
-</Step>
-
-<Step title="Add remarks (optional)" icon="message-square">
-
-Optionally add remarks or notes for the admin before placing the order. These notes appear in the order detail view on the admin side and can help communicate special instructions such as delivery preferences or sizing requirements. This field is optional — you can skip it and proceed directly to payment.
+PhonePe is the default payment method. The backend can switch an order to **Razorpay**, for example when PhonePe fails. The app then shows a **Pay with another method** dialog with the order total, any convenience fee and the amount payable. The vendor can accept it or cancel and keep the cart.
 
 </Step>
 
-<Step title="Pay via PhonePe" icon="credit-card">
+<Step title="Confirmation" icon="loader">
 
-PhonePe is the only available payment method and is pre-selected at checkout. Tap **Pay Now** to start the payment flow.
-
-</Step>
-
-<Step title="Payment success" icon="check-circle">
-
-If payment succeeds, the order is confirmed and your cart is cleared. You then see the order confirmation screen with order and payment details.
+After the payment app returns, a full-screen *Confirming your payment* message asks the vendor not to press back or close the app while the server confirms the payment.
 
 </Step>
 
-<Step title="Payment failure" icon="x-circle">
-
-If payment fails, is cancelled, or times out, the order is not placed and your cart remains intact. The app offers **Retry Payment** so you can attempt the payment again without rebuilding the cart.
-
-</Step>
 </Steps>
 
-<Callout kind="info">
+### Order placed
 
-All pricing and totals are computed server-side at checkout. The amount sent to PhonePe is always calculated from the cart on the backend, never from the client. If the app closes during payment, the order still resolves correctly. Check **My Orders** for the final status.
+On success, the **Order placed** screen says *We have your payment. Your items are being packed.* It shows the **Order number** (tap to copy), amount **Paid** and payment mode, and the delivery address. Buttons: **Invoice**, **Share**, **Export**, **Track order** and **Back to store**. The cart is cleared.
 
-</Callout>
+### Payment failed
 
-## Order confirmation
-
-After a successful payment, the app shows a confirmation screen so you can verify that the order was created correctly. This screen is the first place to check if you want the order ID or payment reference immediately.
-
-The success screen shows:
-- Order ID, such as `MRC-2026-000184`
-- Amount paid
-- PhonePe transaction ID
-- Estimated delivery note
-
-From here, you can choose **View Order** to open the order details or **Continue Shopping** to return to the catalogue.
-
-If payment fails, the app shows the failure reason and offers **Retry Payment**. In that case, the cart remains available.
-
-## My Orders and tracking
-
-Open **My Orders** to see all merchandise orders in one place. Orders appear newest first so your latest activity is always at the top.
-
-Each row in the order list shows:
-- Order ID
-- Order date
-- Item count
-- Total amount
-- Status badge
-
-Open an order to view the full order detail. The detail screen includes the status timeline, item list with quantities and prices, delivery address, payment details, and shipping information when available.
-
-Once the admin adds shipment details, the order also shows the courier name and tracking or AWB number. If an invoice is available, you can download it from the same screen.
-
-Use the following table to understand each order state:
-
-| Status | Meaning | What happens next |
-| --- | --- | --- |
-| PENDING_PAYMENT | Order created, awaiting payment result | System resolves and moves to **PLACED** or **FAILED** |
-| FAILED | Payment failed, cancelled, or timed out | Retry payment or place a new order |
-| PLACED | Payment successful, order received | Admin will confirm |
-| CONFIRMED | Admin verified and accepted | Admin will pack and ship |
-| PACKED | Items packed, ready to dispatch | Admin will ship with tracking |
-| SHIPPED | Dispatched with tracking number | Track using the courier info |
-| DELIVERED | Received by you | Order complete |
-| CANCELLED | Cancelled by you or admin | Refund initiated if already paid |
-| REFUNDED | Refund completed via PhonePe | Refund settles in 3-7 business days |
-
-## Cancelling an order
-
-Cancel an order directly from the order detail page only while the status is **PLACED** or **CONFIRMED**. After the order moves past that window, the cancel option no longer appears in the app.
-
-If you need to stop an order after dispatch preparation has started, contact support. Vendors cannot cancel dispatched orders from the app.
+If payment fails or is cancelled, the order is **not placed** and the cart stays as it was. The **Payment failed** screen says **Your money is safe** — *If any amount was debited, it will be refunded automatically within 3–5 working days.* Buttons: **Try again** and **Contact support**.
 
 <Callout kind="info">
 
-Cancelling a paid order triggers a refund through PhonePe. Refund settlement typically takes 3-7 business days.
+If the app closes during payment, check **My orders**. The server settles the final status.
 
 </Callout>
 
-## Notifications
+## My orders, order detail and tracking
 
-You receive push notifications for important merchandise order updates so you do not need to keep checking the order page manually. Some events also trigger email notifications.
+**My store orders** lists orders newest first. Each shows the order number, the first item (+ N more), the order date and amount, and a progress line (Ordered → Packed → Shipped → Delivered). Filter chips: **All**, **Processing**, **Shipped**, **Delivered**, **Cancelled**.
 
-You are notified when:
-- Your order is placed successfully
-- Payment fails
-- The order is confirmed
-- The order is packed
-- The order is shipped
-- The order is delivered
-- The order is cancelled
-- A refund is processed
+| Status in the app | Meaning |
+| --- | --- |
+| **Processing** | Order received and not yet confirmed. Any status the app does not recognise also shows as Processing. |
+| **Confirmed** | Accepted by the CashKr team. |
+| **Shipped** | Handed to the courier. |
+| **Delivered** | Delivered. |
+| **Cancelled** | Cancelled. |
+
+**Order detail** shows the order number (copy), placed date and expected arrival, the items with quantities, the price summary, the payment mode and the delivery address. It also has an **Invoice** download (not for cancelled orders) and **Track shipment**.
+
+**Track shipment** shows the tracking ID (tap to copy), the courier, the expected or actual delivery date, a timeline (Order placed → Packed → Shipped → Out for delivery → Delivered), **Courier updates**, and **Open courier tracking**. Before pickup it says *We're packing your order. Tracking starts once the courier picks it up.* It also shows when a parcel is being returned to the sender or the shipment was cancelled.
+
+<Callout kind="alert">
+
+Vendors **cannot cancel** a store order from the app. The cancel button is hidden. To cancel, the vendor must contact support.
+
+</Callout>
+
+## Store notifications
+
+**Notifications** in the store lists updates about orders and payments, with an unread count. Filter by **All**, **Orders** or **Other**. Swipe a notification to remove it (with **Undo**), or use **Mark all read**.
 
 ## Common issues
 
-Use this table to quickly identify the cause of common Merchandise Store problems and what to do next.
-
 | Issue | Cause | What to do |
 | --- | --- | --- |
-| Merchandise section not visible | Not an approved or active vendor | Contact admin to verify your vendor status |
-| Add to Cart disabled | Product is out of stock | Wait for restock or choose another product |
-| Quantity won't increase | Exceeds available stock or maximum order quantity | Reduce quantity to within the allowed limit |
-| Price changed at checkout | Product price was updated while the item was in your cart | Review the updated price and confirm to continue |
-| Payment failed | PhonePe transaction failed or was cancelled | Use **Retry Payment**. If money was debited, it will be refunded automatically |
-| App closed during payment | Payment was interrupted | Check **My Orders**. The system resolves the final status automatically |
-| Cancel button missing | Order has moved past the cancellable window | Contact support to request cancellation |
+| Merchandise not in More | Store feature is off in app config | Ask the admin team whether the store is enabled |
+| Add button missing / Out of stock | Product or variation has no stock | Pick another variation or wait for restock |
+| Quantity won't increase | Stock, pack size or per-product maximum reached | Stay within the limit shown |
+| Pay button disabled | No address chosen, or the pincode is not deliverable | Add or choose a deliverable address |
+| "Pay with another method" dialog | Backend switched the order to Razorpay | Review the total and fee, then continue or cancel |
+| Payment failed | Payment cancelled or declined | **Try again**. Any debited amount is refunded automatically |
+| Need to cancel | Not possible in the app | Contact support |
 
 ## Related pages
 
-<Columns cols={3}>
+<Columns cols={2}>
 <Card title="Feature overview" href="/merchandise-store" icon="book-open">
 Review the full merchandise store feature overview and business rules.
 </Card>
 
 <Card title="Admin Panel" href="/admin-merchandise-store" icon="settings">
 See how merchandise products, stock, shipping, and orders are managed.
-</Card>
-
-<Card title="Review Refund" href="/vendor-review-refund" icon="rotate-ccw">
-Check how refund review works after cancellation or payment issues.
 </Card>
 </Columns>

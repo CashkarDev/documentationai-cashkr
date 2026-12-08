@@ -1,116 +1,180 @@
 ---
 title: Core Features - Customer App
-description: Browse the core Customer App features, how they behave, and how they connect to the Website, Admin Panel, Vendor App, and Cashkr Wallet.
+description: Every feature of the redesigned Customer App, with a short description and a link to its detailed page.
 ---
 
-## Overview
+<Callout kind="info">
 
-Explore the key user-facing features of the Customer App and how they work together across Website, Admin Panel, Vendor App, and Cashkr Wallet.
+Updated December 2026 for the redesigned Customer App.
 
-Each card below links to a detailed page that covers flows, edge cases, and how the feature shares data with other Cashkr surfaces.
+</Callout>
 
 ## Feature map
 
+### Getting started
+
 <Columns cols={3}>
 
-<Card title="Login & Registration" href="/customer-app-login-registration" icon="lock" cta="View login flows">
+<Card title="Login & Registration" href="/customer-app-login-registration" icon="lock">
 
-OTP-based login and registration for customers, shared with the Customer Website so users can move between web and app with the same account.
-
-</Card>
-
-<Card title="HomeScreen & Device Selection" href="/homescreen-device-selection" icon="home" cta="Explore home screen">
-
-Home screen with device categories, banners, and search to quickly find a device. Content and catalog come from the Admin Panel and Vendor App.
+Mobile number + OTP on one screen, protected by Firebase App Check. New users add name and email.
 
 </Card>
 
-<Card title="Sell Device Flow" href="/sell-device-flow---customer-app" icon="package" cta="See sell flow">
+<Card title="Language, Appearance & App Settings" href="/app-settings-language-appearance" icon="settings">
 
-End-to-end flow for evaluating a device, generating a quote, and placing a sell order. Device conditions and quotes sync with the Admin Panel and Vendor App.
-
-</Card>
-
-<Card title="Model Detection" href="/sell-device-flow---customer-app#model-detection-auto-fill" icon="scan" cta="See model detection">
-
-On Android and iOS, the app detects the phone it is running on and fills in the model and the evaluation answers automatically. The customer can change any answer before getting the price.
+10 languages including Hinglish, dark/light/system mode, notifications inbox, update prompts, tablet layout.
 
 </Card>
 
-<Card title="Order Confirmation & Tracking" href="/order-confirmation-tracking" icon="check-circle" cta="Track orders">
+<Card title="Deep Links & Push Notifications" href="/deep-links-push-notifications" icon="link">
 
-Order confirmation screen and ongoing order status tracking, including rescheduling from the order details. Statuses are powered by the Admin Panel and Vendor App.
-
-</Card>
-
-<Card title="Reschedule Pickup" href="/reschedule-pickup" icon="calendar" cta="Manage pickups">
-
-Ability to reschedule a pickup appointment before a vendor is assigned. Updated pickup slots sync back to the Admin Panel and Vendor App.
-
-</Card>
-
-<Card title="Pickup Address" href="/pickup-address" icon="map" cta="Manage addresses">
-
-Manage and select saved pickup addresses used during order placement. Address changes are visible across the Admin Panel and Vendor App workflows.
-
-</Card>
-
-<Card title="My Profile" href="/customer-app-my-profile" icon="user" cta="Edit profile">
-
-Profile screen where users can edit basic details like name and email, with a non-editable phone number. Profile data is shared with the Admin Panel and Customer Website.
-
-</Card>
-
-<Card title="Payment Method" href="/payment-method" icon="credit-card" cta="Configure payouts">
-
-Add and update payment details used for payouts. Stored payout information is consumed by the Admin Panel and Vendor App settlement flows.
-
-</Card>
-
-<Card title="Apply Coupon" href="/apply-coupon" icon="tag" cta="Use coupons">
-
-Apply discount coupons during order confirmation. Coupon configuration and validation come from the Admin Panel.
-
-</Card>
-
-<Card title="Lead Creation" href="/lead-creation---customer-app" icon="file-text" cta="Review lead logic">
-
-Save incomplete or abandoned order data as a lead for future follow-up, feeding directly into Admin Panel lead management.
-
-</Card>
-
-<Card title="Refer & Earn" href="/refer-earn---customer-app" icon="users" cta="View referral flow">
-
-Generate and share referral codes, and track rewards that trigger after a referred friend completes an order. Referrals connect to the Customer Website, Admin Panel, and Cashkr Wallet.
-
-</Card>
-
-<Card title="💰 Cashkr Wallet" href="/cashkr-wallet" icon="wallet" cta="Open wallet">
-
-Wallet view where users see approved referral rewards and other credited amounts. Wallet balances are maintained in the backend and referenced by Refer & Earn and Admin Panel payouts.
-
-</Card>
-
-<Card title="Logout" href="/logout" icon="x-circle" cta="Logout behavior">
-
-Log out from the Customer App using shared authentication logic with the Customer Website, ensuring the session is cleared across surfaces.
-
-</Card>
-
-<Card title="Delete Account" href="/delete-account" icon="trash" cta="Account deletion">
-
-Permanent account deletion flow that removes user access and related personal data according to policy, impacting Website, Admin Panel, and Vendor App access for that user.
+Which website links and notification taps open which screen in the app.
 
 </Card>
 
 </Columns>
 
-## Notes on connections
+### Selling
 
-<Callout kind="info">
+<Columns cols={3}>
 
-Connections describe which other Cashkr surfaces share data or behavior with a given Customer App feature. For example, order status and pickup slots flow from the Admin Panel and Vendor App, while profile and auth details are shared with the Customer Website.
+<Card title="HomeScreen & Device Selection" href="/homescreen-device-selection" icon="home">
+
+Banners, search, "On this phone" price card, 8 categories, today's best prices, offers.
+
+</Card>
+
+<Card title="Sell Device Flow" href="/sell-device-flow---customer-app" icon="smartphone">
+
+Category → brand → model → storage → one question per page → price.
+
+</Card>
+
+<Card title="Lead Creation" href="/lead-creation---customer-app" icon="user-plus">
+
+When and how a price check becomes a lead in the Admin Panel.
+
+</Card>
+
+<Card title="Sell Together" href="/sell-together" icon="layers">
+
+Add several devices and sell them in one pickup.
+
+</Card>
+
+<Card title="My Offers" href="/my-offers" icon="bookmark">
+
+Saved prices the customer can come back to.
+
+</Card>
+
+<Card title="Apply Coupon" href="/apply-coupon" icon="ticket">
+
+Coupons, creator codes and link codes on the price page.
+
+</Card>
+
+</Columns>
+
+### Pickup and orders
+
+<Columns cols={3}>
+
+<Card title="Pickup Address" href="/pickup-address" icon="map-pin">
+
+Saved addresses, pincode check, use my location.
+
+</Card>
+
+<Card title="Payment Method" href="/payment-method" icon="credit-card">
+
+"How should we pay you?" after booking: UPI, bank, cash, Amazon Pay gift card.
+
+</Card>
+
+<Card title="Order Confirmation & Tracking" href="/order-confirmation-tracking" icon="package">
+
+Orders list, statuses, live map tracking, lock-screen updates, chat, new offer at the door, invoices.
+
+</Card>
+
+<Card title="Reschedule Pickup" href="/reschedule-pickup" icon="calendar">
+
+Move a pickup (single order or a whole Sell together group).
+
+</Card>
+
+</Columns>
+
+### Account
+
+<Columns cols={3}>
+
+<Card title="My Profile" href="/customer-app-my-profile" icon="user">
+
+Edit name and email, change mobile number with OTP.
+
+</Card>
+
+<Card title="My Devices" href="/my-devices" icon="smartphone">
+
+Devices the customer owns, with on-phone bill scan.
+
+</Card>
+
+<Card title="Cashkr Wallet" href="/cashkr-wallet" icon="wallet">
+
+Balance, history and withdraw to UPI.
+
+</Card>
+
+<Card title="Refer & Earn" href="/refer-earn---customer-app" icon="gift">
+
+Share your code and earn when friends sell.
+
+</Card>
+
+<Card title="Support & Ria Chat" href="/support-ria-chat" icon="message-circle">
+
+Ria chat assistant, chat history, call-back request, your requests.
+
+</Card>
+
+<Card title="Logout" href="/logout" icon="log-out">
+
+End the session from Account.
+
+</Card>
+
+<Card title="Delete Account" href="/delete-account" icon="trash">
+
+Delete the account inside the app with an OTP code.
+
+</Card>
+
+</Columns>
+
+## Features that are built but switched off
+
+These are in the app but hidden until their Firebase Remote Config switch is turned on (all are **off** by default):
+
+| Switch | Feature |
+| --- | --- |
+| `g1_drawer_cleanout` | Drawer clean-out campaign page |
+| `g2_refer_earn_v2` | New Refer & Earn design |
+| `g3_trust_pack` | Trust pack page |
+| `g4_rewards` | Rewards on the price page |
+| `g5_price_watch` | Price alerts and device value chart |
+| `g6_society_day` | Society pickup day |
+| `g7_gift_card_payout` | More gift card brands for payout |
+| `g8_festive` | Festive band on Home and price page |
+| `g9_upgrade_hub` | Upgrade hub |
+| `g11_stores` | Cashkr stores |
+| `g13_voice_quote` | Voice search / voice quote |
+
+<Callout kind="warning">
+
+Turning a switch on is not enough on its own for most of these: several need backend endpoints that do not exist yet. Check with the tech team before enabling any of them.
 
 </Callout>
-
-Most Customer App features rely on a common backend, so changes in Admin Panel configuration or Vendor App operations reflect directly in the app experience. When you design or modify flows, always consider how Website, Admin Panel, Vendor App, and Cashkr Wallet consume or update the same data.

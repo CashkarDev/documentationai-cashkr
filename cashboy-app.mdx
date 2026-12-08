@@ -1,0 +1,143 @@
+---
+title: Cashboy App
+description: What a Cashboy sees after logging in to the partner app, how vendors assign and remove Cashboys on orders, when the assignment locks, and the screen a Cashboy sees when taken off a pickup.
+---
+
+## Overview
+
+A **Cashboy** is a member of a vendor's team who does pickups for that vendor. The vendor adds them from [Team & Cashboys](/add-agents). The Cashboy logs in to the same partner app with the mobile number the vendor verified. The app detects the Cashboy role and shows a much smaller app, built around their pickups and their shift.
+
+<Callout kind="info">
+
+Cashboys never see **Available** orders, credits, the wallet or the store. They only see orders their vendor has assigned to them.
+
+</Callout>
+
+<Callout kind="alert">
+
+The Cashboy home described below is part of the new design. It is on by default on stage builds. On production, a Cashboy turns it on from **Settings → Try the new design**. With the old design, a Cashboy lands on the older **In Progress** list instead.
+
+</Callout>
+
+## What a Cashboy sees after login
+
+The Cashboy home has four tabs at the bottom: **Active**, **Completed**, **Attendance** and **Profile**.
+
+### Active tab
+
+- A greeting (`Hi, {name}`), a notifications bell with an unread badge, and a menu button.
+- **Shift card**:
+  - Off shift: *You are off shift · Punch in to start your pickups*, with a **Punch in with selfie** button. *Takes a quick selfie. Your shop sees your shift time.*
+  - On shift: *You are on shift · {duration} on shift. Punch out when you finish for the day.*, with a **Punch out** button. Punching out asks *End your shift?* and records a selfie and location.
+  - Shift done: *Shift done for today. See you tomorrow.*
+- **Your pickups today**: today's assigned orders, showing device, area, slot and customer name. The first one is tagged **Next**.
+- **Coming up**: assigned orders for later dates.
+
+<Callout kind="alert">
+
+**Pickups are locked until the Cashboy punches in.** The list is greyed out with *Pickups open after you punch in.* Tapping an order shows *Punch in first to open your pickups.*
+
+</Callout>
+
+If the vendor's account is on hold, a hold card replaces the pickup list, with a contact-support option.
+
+The list refreshes on pull-down, when the app comes back to the foreground, and when an assignment changes.
+
+The **menu** button opens: Done pickups, Attendance, Training hub, Help and reports, Contact CashKr, Settings, Log out.
+
+### Completed tab
+
+**Completed pickups** lists the Cashboy's done orders. Filter by **Today**, **Week** or **Month**. Each filter shows a count. Each card shows the device, order reference, price, area, slot and a **Done** pill.
+
+### Attendance tab
+
+The Cashboy's own attendance calendar, built from their punch-in and punch-out selfies.
+
+### Profile tab
+
+Name and role (**Cashboy**), **This month** completed and **Failed** order counts, and links to **Contact CashKr** (call or WhatsApp), **Language**, **Training hub** and **Log out**.
+
+## Assign or remove a Cashboy on an order
+
+Only the **vendor** sees the Cashboy row on an order. The Cashboy never sees it. The row appears on the order screen and on the Out for Pickup screen.
+
+| State | What the vendor sees |
+| --- | --- |
+| No Cashboy assigned | **No Cashboy yet** — *You will do this pickup yourself*, with an **Assign** button. |
+| Cashboy assigned | The Cashboy's name, role **Cashboy**, and **Remove** and **Change** buttons. |
+| Vendor has no Cashboys and none is assigned | The row is hidden. |
+
+<Steps>
+
+<Step title="Assign or change" icon="user-plus">
+
+Tap **Assign** (or **Change**). The app first re-checks the order with the server (*Checking order...*), then opens the **Select Cashboy** list. Pick a Cashboy to assign them. If it fails: *Could not assign cashboy. Please try again.*
+
+</Step>
+
+<Step title="Remove" icon="user-x">
+
+Tap **Remove**. After the same server check, confirm **Remove cashboy?** — *{name} will no longer be assigned to this order.* On success: **Cashboy removed** — *You can assign another one.* The order goes back to the vendor.
+
+</Step>
+
+</Steps>
+
+The server check before assigning or removing can stop the action:
+
+- *This order is no longer available.* The order is gone.
+- *Inspection has started. The cashboy cannot be changed now.* The order is locked (see below).
+- *Cashboy was updated. Please check and try again.* Someone else changed the assignment. The row now shows the latest Cashboy.
+
+While a Cashboy is assigned and the order is not yet locked, the vendor's order screen checks the server about every 15 seconds. It picks up changes made elsewhere, such as the lock.
+
+### Lock rules
+
+The assignment **locks** once the order reaches any of these states:
+
+- Inspection started or inspection completed
+- Requoted, or a new price has been set on the order
+- Completed, failed, to be failed, or cancelled
+
+When locked, the assigned Cashboy's name still shows but **Assign/Change/Remove disappear**. If nobody was assigned, the row is hidden.
+
+<Callout kind="info">
+
+When an order is part of a group pickup that is managed as a group, the Cashboy row on that single order is read-only.
+
+</Callout>
+
+## When a Cashboy is taken off a pickup
+
+If the vendor removes the Cashboy, or moves the order to another Cashboy, while that order is open on the Cashboy's phone, the app notices within about 15 seconds. It also notices if the order fails to load because it is no longer theirs. The app then:
+
+1. Stops location tracking for that order.
+2. Sends the Cashboy back to their home and opens the **You are off this pickup** screen.
+3. Shows *Your shop moved the {device} pickup (#{order id}) to another Cashboy.* (or *Your shop moved this pickup to another Cashboy.* when the device is unknown).
+4. Offers a **See my pickups** button that returns to the Active tab.
+
+With the old design, the Cashboy goes back to the In Progress list and sees a short **Order removed** dialog — *Your vendor has removed you from this order.*
+
+<Callout kind="tip">
+
+Because the assignment locks once inspection starts, a Cashboy is never pulled off an order in the middle of an inspection.
+
+</Callout>
+
+## Related pages
+
+<Columns cols={2}>
+
+<Card title="Team & Cashboys" href="/add-agents" icon="users" cta="Manage the team">
+
+Add a Cashboy, see shifts and attendance, remove from team.
+
+</Card>
+
+<Card title="More, Score & Settings" href="/more-and-score" icon="settings" cta="Open overview">
+
+Training hub, help and reports, settings and language.
+
+</Card>
+
+</Columns>
