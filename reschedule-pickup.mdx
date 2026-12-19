@@ -1,11 +1,11 @@
 ---
 title: Reschedule Pickup
-description: How customers move a pickup to another slot in the redesigned Customer App, for a single order or a Sell together group.
+description: How customers move a pickup to another slot in the redesigned Customer App.
 ---
 
 <Callout kind="info">
 
-Updated December 2026 for the redesigned Customer App.
+Updated 19 December 2026 for the redesigned Customer App.
 
 </Callout>
 
@@ -15,9 +15,9 @@ Updated December 2026 for the redesigned Customer App.
 
 ## Slots
 
-Same fixed slots as booking: **10 AM–1 PM, 1–4 PM, 4–8 PM**, for the next 7 days. Slots that have already started today are hidden. The sheet also shows until when the price is held.
+Same fixed slots as booking: **10 AM–1 PM, 1–4 PM, 4–8 PM**, for the next 7 days. Slots that have already started today are hidden. The sheet also shows until when the price is held (3 days). If the new pickup is after that date, it says the price can change.
 
-## Single order
+## Steps
 
 <Steps>
 
@@ -35,17 +35,9 @@ The app calls `order/reschedule`. The order page shows **"Pickup moved"** with t
 
 </Steps>
 
-## Sell together group
+## Several orders
 
-- A device inside a Sell together pickup **cannot be moved alone**. Its order page says the time changes from the group page.
-- On the **group order page**, Reschedule moves every device in the group together.
-- The app first tries `order/reschedule-group`. If that endpoint is not available, it moves each device one by one.
-
-<Callout kind="warning">
-
-`order/reschedule-group` is not built on the backend yet, so the one-by-one fallback is what runs today.
-
-</Callout>
+Each order is moved on its own. Group reschedule was removed together with [Sell together](/sell-together) on 10 Dec 2026. A customer with two pickups at the same time has to move both.
 
 ## Partner revisit
 
@@ -54,8 +46,6 @@ If the Cashboy already came and rescheduled from the Vendor App (revisit), the o
 ## Tester checklist
 
 - Reschedule a single booked order; Admin → Orders shows the new slot.
-- Reschedule a Sell together group from the group page; all devices move.
-- Open one device from the group: no Reschedule button, only the note.
 - Cancel → "The time doesn't work" opens Reschedule.
 
 ## Snapshot

@@ -5,7 +5,7 @@ description: Which cashkr.com links and notification taps open which screen in t
 
 <Callout kind="info">
 
-New in the redesigned Customer App (December 2026).
+New in the redesigned Customer App. Updated 19 December 2026.
 
 </Callout>
 
@@ -15,12 +15,12 @@ New in the redesigned Customer App (December 2026).
 | --- | --- |
 | `cashkr.com/sell-old-<category>` | Brand list for that category |
 | `cashkr.com/sell-old-<category>/<brand>` | Model list |
-| `cashkr.com/sell-old-<category>/<brand>/<model>` | Storage step for that model |
+| `cashkr.com/sell-old-<category>/<brand>/<model>` | Storage step for that model (laptops: the specs step) |
 | `cashkr.com/profile/orders` | Orders tab |
 | Other `cashkr.com/profile/...` | Account tab |
 | `cashkr.com/r/<CODE>` or any link with `?ref=<CODE>` | Saves the referral/creator code; applied at sign-up and on the price page |
-| `.../checkout?lead=<id>` (abandoned cart) | Opens that model's sell flow. The old lead is **not** resumed |
-| Any other cashkr.com page | Opens in the browser |
+| `.../checkout?lead=<id>` (abandoned cart, optional `cp_t` bonus) | [My offers](/my-offers) with that saved offer first, and the bonus added. Logged out: login first. If the offer is gone, that model's sell flow |
+| Any other cashkr.com page | Opens in the browser. Links to other websites are not opened |
 
 UTM parameters on links are saved for attribution on the lead.
 
@@ -35,14 +35,13 @@ Play Store links for referrals should carry `&referrer=` so the code survives a 
 | Notification | Opens |
 | --- | --- |
 | Chat message | Cashboy chat |
-| Tracking update | Order tracking page |
+| Tracking update (`PICKUP_TRACKING`) | Not shown to the customer: lock-screen tracking is off since 11 Dec 2026 |
 | `REQUOTE_OFFER` | New offer screen |
 | Revisit / OTP | The order page with fresh data |
 | Route `/ordersdetail` | The order page |
+| Route `/offerdetail` (quote expiry reminder) | My offers, with that offer first |
 | Anything else with a route | Orders tab |
 | No route | Home |
-
-When the app is opened from a link or a notification, the first-run intro is skipped.
 
 ## Tester checklist
 

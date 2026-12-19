@@ -5,7 +5,7 @@ description: How customers delete their Cashkr account inside the Customer App w
 
 <Callout kind="info">
 
-Updated December 2026. Account deletion now happens **inside the app**. The old "send an email / open the website" hand-off is gone.
+Updated 19 December 2026. Account deletion now happens **inside the app**. The old "send an email / open the website" hand-off is gone.
 
 </Callout>
 
@@ -21,13 +21,17 @@ The same page also has **Download my data** (data export), **Download all invoic
 
 <Step title="Open Delete account" icon="trash">
 
-The page explains what will be removed and that this cannot be undone.
+The app first checks the customer's orders. With an open order it shows "You have an order in progress" with **See my orders**, and no code is sent. Otherwise the page explains what will be removed and that this cannot be undone.
 
 </Step>
 
 <Step title="Pick a reason" icon="list">
 
-The customer chooses why they are leaving (optional free text).
+The customer chooses why they are leaving, or skips it. Some reasons ask for more:
+
+- **Better price elsewhere / bad experience**: a text box.
+- **Too many messages or calls**: which ones (WhatsApp, app, SMS, calls), with a link to turn them off instead of deleting.
+- **The app is not working**: what is wrong, then "Want our team to call you and fix it?". Yes books a call-back and the account stays.
 
 </Step>
 
@@ -52,7 +56,8 @@ After the code is accepted, the account is deleted, the app logs out and returns
 | Wrong code | "Wrong code" message, try again |
 | Code expired | Ask to resend |
 | Too many tries | Wait time shown from the server |
-| Open orders | The server may refuse; its message is shown |
+| Open order | Deletion is blocked in the app until the pickup is completed or cancelled |
+| Orders could not be checked | "Couldn't check your orders. Please try again." Nothing is deleted |
 
 Wrong or expired codes do **not** log the customer out.
 
@@ -64,6 +69,8 @@ Wrong or expired codes do **not** log the customer out.
 
 ## Tester checklist
 
+- Try to delete with an open order: blocked, no code sent.
+- Pick "The app is not working" and accept the call: the account is not deleted.
 - Delete with a wrong code, then the right code.
 - Confirm the app is logged out and Orders/Account show the logged-out state.
 - Try the data export and all-invoices download from the same page.

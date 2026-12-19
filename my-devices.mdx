@@ -5,7 +5,7 @@ description: The My devices tab in the Customer App, adding owned devices, on-ph
 
 <Callout kind="info">
 
-New in the redesigned Customer App (December 2026). Backend `customer/devices` (PR #574) is on **stage**; confirm prod before announcing.
+New in the redesigned Customer App. Updated 19 December 2026. Backend `customer/devices` is on **stage only**: production answered 404 on 19 Dec 2026, so adding a device fails there. Do not announce this feature until the route is live.
 
 </Callout>
 
@@ -15,13 +15,13 @@ New in the redesigned Customer App (December 2026). Backend `customer/devices` (
 
 ## Add a device
 
-1. Tap **Add** and pick category → brand → model → storage.
+1. Tap **Add**, then either **scan the bill** or pick category → brand → model → storage.
 2. **No condition questions** are asked when adding (only when selling).
 3. Optionally add the **bill**.
 
 ## Bill scan
 
-- The customer takes a photo or picks a PDF/image of the bill.
+- Scanning opens the phone's own document scanner, which finds the edges, crops and straightens the page (up to 3 pages). The customer can also pick an image or PDF.
 - Text is read **on the phone** with Google ML Kit; nothing is uploaded while reading.
 - A **Check & save** form shows what was found (such as purchase date and price). The customer corrects and saves.
 - The bill file is then uploaded (`customer/uploads`) and linked to the device (`PATCH customer/devices`).
@@ -30,7 +30,7 @@ The bill is kept on the device record only; it is **not** sent to the order or t
 
 ## Book for sell
 
-**Book for sell** on a saved device asks the condition questions first, then continues the normal [Sell Device Flow](/sell-device-flow---customer-app).
+**Book for sell** on a saved device asks the condition questions first, then continues the normal [Sell Device Flow](/sell-device-flow---customer-app). It works for one device at a time; "Sell several" was removed on 10 Dec 2026.
 
 ## Switched off
 
