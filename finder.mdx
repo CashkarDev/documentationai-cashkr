@@ -1,52 +1,71 @@
 ---
-title: Device Finder
-description: Browse, search, compare, and manage Finder devices in Cashkr, including page routes, Strapi content types, CMS workflows, API queries, and SEO patterns.
+title: Device Hub
+description: Browse, search, compare, and manage Device Hub devices in Cashkr, including page routes, Strapi content types, CMS workflows, API queries, and SEO patterns.
 ---
 
 ## Overview
 
 <Callout kind="info">
 
-Finder is Cashkr’s device discovery and research section. It is separate from the Sell flow and is powered by two Strapi collection types: `Device` and `DeviceType`.
+Device Hub is Cashkr’s device discovery and research section. It is separate from the Sell flow and is powered by two Strapi collection types: `Device` and `DeviceType`.
 
 </Callout>
 
-Finder lets users browse, filter, search, and compare electronic devices across Laptops, Smartphones, and Tablets. The section includes category browsing, brand and model listings, detailed specification pages, device search, and side-by-side comparison.
+Device Hub lets users browse, filter, search, and compare electronic devices across Laptops, Smartphones, and Tablets. The section includes category browsing, brand and model listings, detailed specification pages, device search, and side-by-side comparison.
 
 At a high level, `DeviceType` defines the top-level category structure, while `Device` supplies the actual brand, model, specification, score, and comparison data shown across the section.
 
-## Finder page types
+<Callout kind="info">
+
+This section used to be called **Finder**. It is now the **Device Hub** at `/device-hub`, and every old `/finder` address redirects to the new one. The Strapi details below still apply. The page layouts described further down are from the older design; stage has the new v5 look.
+
+</Callout>
+
+## What was added after the rename
+
+| Feature | How it works | Status on 19 Dec 2026 |
+| --- | --- | --- |
+| Sell price on a model | Shows Cashkr's "Up to" price and opens that model's own sell page. Hidden if Cashkr does not buy the model | Live |
+| Buy from | Links to stores such as Amazon, Flipkart and Croma, with a commission note. Managed in Strapi under `keySpecs.affiliateLinks` | Live |
+| Buyback Score | Cashkr's "Up to" price divided by the launch price, times 10, kept between 1 and 10 | Stage |
+| Compare tray | Holds up to 3 devices while the customer browses | Live |
+
+**Buyback Score bands:** 9 and above Excellent, 7 Very good, 5 Good, 3 Fair, 1 Low. It appears on model pages and in compare. The ranked list at `/device-hub/buyback-score` shows Coming soon until the backend can send every phone's price in one call.
+
+Device details come from Strapi and refresh about every 5 minutes. Sell prices come from the Cashkr backend and refresh about every 10 minutes. The code is in `app/device-hub/` and `components/v4/device-hub/`.
+
+## Device Hub page types
 
 <Columns cols={3}>
-  <Card title="Finder Home" href="/finder" icon="home" />
-  <Card title="Category Page" href="/finder/{deviceType}" icon="folder" />
-  <Card title="Brand Page" href="/finder/{deviceType}/{brand_slug}" icon="folder" />
-  <Card title="Device Detail Page" href="/finder/{deviceType}/{brand_slug}/{slug}" icon="smartphone" />
-  <Card title="Search Page" href="/finder/search" icon="search" />
-  <Card title="Compare Page" href="/finder/compare" icon="columns-2" />
+  <Card title="Device Hub Home" href="/device-hub" icon="home" />
+  <Card title="Category Page" href="/device-hub/{deviceType}" icon="folder" />
+  <Card title="Brand Page" href="/device-hub/{deviceType}/{brand_slug}" icon="folder" />
+  <Card title="Device Detail Page" href="/device-hub/{deviceType}/{brand_slug}/{slug}" icon="smartphone" />
+  <Card title="Search Page" href="/device-hub/search" icon="search" />
+  <Card title="Compare Page" href="/device-hub/compare" icon="columns-2" />
 </Columns>
 
-These six page types make up the full Finder experience:
+These six page types make up the full Device Hub experience:
 
 | Page | Route |
 | --- | --- |
-| Finder Home | `/finder` |
-| Category Page | `/finder/{deviceType}` |
-| Brand Page | `/finder/{deviceType}/{brand_slug}` |
-| Device Detail Page | `/finder/{deviceType}/{brand_slug}/{slug}` |
-| Search Page | `/finder/search` |
-| Compare Page | `/finder/compare` |
+| Device Hub Home | `/device-hub` |
+| Category Page | `/device-hub/{deviceType}` |
+| Brand Page | `/device-hub/{deviceType}/{brand_slug}` |
+| Device Detail Page | `/device-hub/{deviceType}/{brand_slug}/{slug}` |
+| Search Page | `/device-hub/search` |
+| Compare Page | `/device-hub/compare` |
 
 ## Strapi data model
 
 <Tabs>
   <Tab title="DeviceType" icon="folder">
 
-  `DeviceType` defines the top-level categories shown throughout Finder. Each entry maps to a category tab such as Laptop, Smartphone, or Tablet and drives category navigation, brand grouping, and search or compare selectors.
+  `DeviceType` defines the top-level categories shown throughout Device Hub. Each entry maps to a category tab such as Laptop, Smartphone, or Tablet and drives category navigation, brand grouping, and search or compare selectors.
 
-  ### How DeviceType powers Finder
+  ### How DeviceType powers Device Hub
 
-  - Category buttons on Finder Home are pulled from `DeviceType` entries.
+  - Category buttons on Device Hub Home are pulled from `DeviceType` entries.
   - The URL segment `deviceType` maps to the `DeviceType.slug` value.
   - Each `DeviceType` groups the brands and devices shown in that category.
   - The Search page category toggle uses `DeviceType` entries.
@@ -78,21 +97,21 @@ These six page types make up the full Finder experience:
 
   | Name | Slug | Route |
   | --- | --- | --- |
-  | Laptop | `laptop` | `/finder/laptop` |
-  | Smartphone | `smartphone` | `/finder/smartphone` |
-  | Tablet | `tablet` | `/finder/tablet` |
+  | Laptop | `laptop` | `/device-hub/laptop` |
+  | Smartphone | `smartphone` | `/device-hub/smartphone` |
+  | Tablet | `tablet` | `/device-hub/tablet` |
 
   </Tab>
 
   <Tab title="Device" icon="database">
 
-  `Device` is the primary content type behind Finder. Every device card, brand listing, specification page, search result, and comparison slot comes from a `Device` entry.
+  `Device` is the primary content type behind Device Hub. Every device card, brand listing, specification page, search result, and comparison slot comes from a `Device` entry.
 
-  ### How Device powers Finder
+  ### How Device powers Device Hub
 
-  - Each `Device` entry appears as a card on `/finder/{deviceType}/{brand}`.
-  - Each `Device` entry has a detail page at `/finder/{deviceType}/{brand}/{slug}`.
-  - Devices with `is_trending: true` appear in the Trending Devices carousel on Finder Home.
+  - Each `Device` entry appears as a card on `/device-hub/{deviceType}/{brand}`.
+  - Each `Device` entry has a detail page at `/device-hub/{deviceType}/{brand}/{slug}`.
+  - Devices with `is_trending: true` appear in the Trending Devices carousel on Device Hub Home.
   - Devices also populate the Popular Right Now sidebar widget.
   - Search filters query `Device` fields such as brand, price, RAM, storage, and OS.
   - Compare loads multiple `Device` entries side by side.
@@ -116,11 +135,11 @@ These six page types make up the full Finder experience:
   </ParamField>
 
   <ParamField body="brand_slug" param-type="text or uid" required="true" show-location="false">
-  URL-safe brand value such as `apple` or `asus`. Used in `/finder/{deviceType}/{brand_slug}/{slug}`.
+  URL-safe brand value such as `apple` or `asus`. Used in `/device-hub/{deviceType}/{brand_slug}/{slug}`.
   </ParamField>
 
   <ParamField body="brand_logo" param-type="media" show-location="false">
-  Brand logo shown on brand cards on Finder Home and category pages.
+  Brand logo shown on brand cards on Device Hub Home and category pages.
   </ParamField>
 
   <ParamField body="image" param-type="media" required="true" show-location="false">
@@ -402,9 +421,9 @@ These six page types make up the full Finder experience:
   </Tab>
 </Tabs>
 
-## How data maps to Finder pages
+## How data maps to Device Hub pages
 
-### Finder Home — `/finder`
+### Device Hub Home — `/device-hub`
 
 | UI section | Data source |
 | --- | --- |
@@ -415,16 +434,16 @@ These six page types make up the full Finder experience:
 | Trending Devices carousel | `Device` entries where `is_trending = true` |
 | Popular Right Now sidebar | `Device` entries, top 5 trending or most viewed |
 
-### Category page — `/finder/{deviceType}`
+### Category page — `/device-hub/{deviceType}`
 
 | UI element | Data source |
 | --- | --- |
 | Page heading | `DeviceType.name` |
 | Sub-heading | `DeviceType.description` |
 | Brand cards | Distinct `Device.brand`, `Device.brand_slug`, and `Device.brand_logo` filtered by `device_type.slug = {deviceType}` |
-| Brand card link | `/finder/{DeviceType.slug}/{Device.brand_slug}` |
+| Brand card link | `/device-hub/{DeviceType.slug}/{Device.brand_slug}` |
 
-### Brand listing — `/finder/{deviceType}/{brand}`
+### Brand listing — `/device-hub/{deviceType}/{brand}`
 
 | UI element | Data source |
 | --- | --- |
@@ -432,9 +451,9 @@ These six page types make up the full Finder experience:
 | Model count | Count of `Device` entries where `device_type.slug = {deviceType}` and `brand_slug = {brand}` |
 | Device cards | `Device` entries filtered by `device_type` and `brand_slug`, paginated with infinite scroll |
 | Release year badge | `Device.release_year` |
-| Card link | `/finder/{DeviceType.slug}/{Device.brand_slug}/{Device.slug}` |
+| Card link | `/device-hub/{DeviceType.slug}/{Device.brand_slug}/{Device.slug}` |
 
-### Device detail — `/finder/{deviceType}/{brand}/{model-slug}`
+### Device detail — `/device-hub/{deviceType}/{brand}/{model-slug}`
 
 | UI element | Data source |
 | --- | --- |
@@ -451,7 +470,7 @@ These six page types make up the full Finder experience:
 | Full specifications | All relevant `Device` spec fields per category |
 | Sell on Cashkr CTA | Links to the sell flow for the relevant device |
 
-### Device search — `/finder/search`
+### Device search — `/device-hub/search`
 
 | UI element | Data source |
 | --- | --- |
@@ -463,7 +482,7 @@ These six page types make up the full Finder experience:
 | Operating system filter | Distinct `Device.os_name` values |
 | Search results grid | `Device` entries matching all applied filters |
 
-### Device compare — `/finder/compare`
+### Device compare — `/device-hub/compare`
 
 | UI element | Data source |
 | --- | --- |
@@ -473,11 +492,11 @@ These six page types make up the full Finder experience:
 
 ## User-facing page behavior
 
-### Finder Home — `/finder`
+### Device Hub Home — `/device-hub`
 
 **Page Title:** `Device Finder | Find Your Phone, Laptop or Tablet | Cashkr`
 
-Finder Home is the main discovery surface. It combines category browsing, brand shortcuts, device browsing, editorial content, and trending devices in a single landing page.
+Device Hub Home is the main discovery surface. It combines category browsing, brand shortcuts, device browsing, editorial content, and trending devices in a single landing page.
 
 #### Region 1 — Hero banner and featured articles carousel
 
@@ -492,8 +511,8 @@ Finder Home is the main discovery surface. It combines category browsing, brand 
 - Subheading: `Select a category to explore the latest models`
 - Category toggle buttons: **Laptop**, **Smartphone**, **Tablet**
 - Freetext search input: `Search any device…`
-- **Compare** button links to `/finder/compare`
-- **Filter** button opens the filter drawer and links into `/finder/search`
+- **Compare** button links to `/device-hub/compare`
+- **Filter** button opens the filter drawer and links into `/device-hub/search`
 - Popular Brands sub-section shows a brand logo grid and a `View all →` link
 - Device cards grid shows image, brand label, and device name, with links to detail pages
 
@@ -521,7 +540,7 @@ Finder Home is the main discovery surface. It combines category browsing, brand 
 - Up to 6 article cards with image, title, excerpt, and date
 - `Browse All Articles` CTA links to `/articles`
 
-### Category page — `/finder/{deviceType}`
+### Category page — `/device-hub/{deviceType}`
 
 **Title Pattern:** `{Category} Brands | Cashkr`  
 **Example:** `Laptop Brands | Cashkr`
@@ -529,11 +548,11 @@ Finder Home is the main discovery surface. It combines category browsing, brand 
 This page helps users move from a top-level category into a specific brand.
 
 - Breadcrumb: `Home / Devices / {Category}`
-- `Compare` button at the top right links to `/finder/compare`
+- `Compare` button at the top right links to `/device-hub/compare`
 - Heading: `{DeviceType.name} Brands`
 - Subheading: `Select a brand to browse {deviceType} models.`
 - Brand card grid shows brand logo and brand name
-- Each brand card links to `/finder/{deviceType}/{brand_slug}`
+- Each brand card links to `/device-hub/{deviceType}/{brand_slug}`
 
 #### Available brands by DeviceType
 
@@ -543,7 +562,7 @@ This page helps users move from a top-level category into a specific brand.
 | Smartphone | Apple, Asus, Google, Honor, Huawei, Infinix, IQOO, Motorola, Nokia, Nothing, OnePlus, Oppo, Poco, Realme, Samsung, Tecno, Vivo, Xiaomi |
 | Tablet | Apple, Honor, Huawei, Lenovo, Motorola, Nokia, OnePlus, Oppo, Poco, Realme, Samsung, Xiaomi |
 
-### Brand listing — `/finder/{deviceType}/{brand}`
+### Brand listing — `/device-hub/{deviceType}/{brand}`
 
 **Title Pattern:** `{Brand} {Category}s | Cashkr`  
 **Example:** `Asus Laptops | Cashkr`, `Apple Smartphones | Cashkr`
@@ -555,13 +574,13 @@ This page lists all models for a brand within a selected category.
 - Heading: `{Brand} {Category}s`
 - Model count: `{N} models found`
 - Infinite-scroll device card grid with device image, device name, and release year badge
-- Each card links to `/finder/{deviceType}/{brand}/{model-slug}`
+- Each card links to `/device-hub/{deviceType}/{brand}/{model-slug}`
 
-### Device detail — `/finder/{deviceType}/{brand}/{model-slug}`
+### Device detail — `/device-hub/{deviceType}/{brand}/{model-slug}`
 
 **Title Pattern:** `{Device Name} Price & Specs | Cashkr`
 
-This page is the most detailed device reference view in Finder. It combines summary information, review data, and full specification groups.
+This page is the most detailed device reference view in Device Hub. It combines summary information, review data, and full specification groups.
 
 #### Header
 
@@ -633,17 +652,17 @@ For Smartphones, the page shows green checkmarks for pros and red crosses for co
 
 At the bottom, the page includes a back link in the format `← Back to {Brand} {Category}s`.
 
-### Device Search — `/finder/search`
+### Device Search — `/device-hub/search`
 
 **Page Title:** `Search Devices | Get Instant Buyback Price | Cashkr`  
-**URL:** `/finder/search?deviceType={laptop|smartphone|tablet}`
+**URL:** `/device-hub/search?deviceType={laptop|smartphone|tablet}`
 
-Search is the filtering interface for Finder. It lets users narrow the device catalog by category, brand, price, RAM, storage, and OS.
+Search is the filtering interface for Device Hub. It lets users narrow the device catalog by category, brand, price, RAM, storage, and OS.
 
-- Breadcrumb: `Home / Finder / Search`
+- Breadcrumb: `Home / Device Hub / Search`
 - Heading: `Device Search`
 - Category toggle buttons: Laptop, Smartphone, Tablet
-- `Compare` button at the top right links to `/finder/compare`
+- `Compare` button at the top right links to `/device-hub/compare`
 - Empty state text: `Apply filters and click Search to find devices`
 - `Filters` button opens a drawer on mobile
 
@@ -666,7 +685,7 @@ Search is the filtering interface for Finder. It lets users narrow the device ca
 
 - `Search Devices` is the primary CTA button and triggers the filtered API call
 
-### Device Compare — `/finder/compare`
+### Device Compare — `/device-hub/compare`
 
 **Page Title:** `Compare Devices Side by Side | Cashkr`
 
@@ -681,18 +700,18 @@ Compare lets users review multiple devices in a side-by-side layout using the sa
 
 ## CMS operations
 
-### Add or update Finder content in Strapi
+### Add or update Device Hub content in Strapi
 
 <Steps>
   <Step title="Add a new DeviceType" icon="plus">
 
-  DeviceTypes define the top-level categories such as Laptop, Smartphone, and Tablet. This is usually a one-time action unless Finder adds a new device category.
+  DeviceTypes define the top-level categories such as Laptop, Smartphone, and Tablet. This is usually a one-time action unless Device Hub adds a new device category.
 
   1. Go to **Strapi Admin → Content Manager → DeviceType → Create new entry**
   2. Enter `name`, for example `Smartwatch`, and `slug`, for example `smartwatch`
   3. Optionally upload an `icon` and add a `description`
   4. Click **Save → Publish**
-  5. The new category appears on Finder Home and in Search and Compare selectors
+  5. The new category appears on Device Hub Home and in Search and Compare selectors
 
   </Step>
 
@@ -715,8 +734,8 @@ Compare lets users review multiple devices in a side-by-side layout using the sa
   7. Click **Save → Publish**
 
   After publishing, the device appears on:
-  - `/finder/{deviceType}/{brand_slug}`
-  - `/finder/{deviceType}/{brand_slug}/{slug}`
+  - `/device-hub/{deviceType}/{brand_slug}`
+  - `/device-hub/{deviceType}/{brand_slug}/{slug}`
   - Search results when filters match
   - The Trending carousel if `is_trending = true`
 
@@ -730,7 +749,7 @@ Compare lets users review multiple devices in a side-by-side layout using the sa
   4. Update any fields, including specs, scores, market status, or images
   5. Click **Save → Publish**
 
-  Changes are reflected immediately on the live Finder pages.
+  Changes show on the Device Hub pages within about 5 minutes.
 
   </Step>
 
@@ -761,16 +780,16 @@ To update it, open the `Device` entry, change `market_status`, then save and pub
 
 #### Add a new brand
 
-Brands are not a separate collection. Finder derives them from the `brand` and `brand_slug` fields on `Device`.
+Brands are not a separate collection. Device Hub derives them from the `brand` and `brand_slug` fields on `Device`.
 
 - Create one or more `Device` entries with the new `brand` name and `brand_slug`
 - Upload a `brand_logo` image on each device entry, or at minimum on the first entry
 - Publish the entries
-- The brand appears automatically on `/finder/{deviceType}` and in Search filters
+- The brand appears automatically on `/device-hub/{deviceType}` and in Search filters
 
 #### Manage the hero carousel
 
-The Finder Home hero carousel shows featured articles. This content is managed separately through the Articles CMS or a `FinderPageConfig` single type.
+The Device Hub Home hero carousel shows featured articles. This content is managed separately through the Articles CMS or a `FinderPageConfig` single type.
 
 - Go to **Strapi Admin → Single Types → FinderPageConfig**
 - Add, remove, or reorder featured articles linked to the carousel
@@ -793,20 +812,20 @@ The Finder Home hero carousel shows featured articles. This content is managed s
 ## URL structure
 
 ```typescript
-/finder
+/device-hub
   └── /{deviceType}                          → Brand listing  (DeviceType.slug)
        └── /{brand_slug}                     → Model listing  (Device.brand_slug)
             └── /{slug}                      → Device detail  (Device.slug)
 
-/finder/search?deviceType={deviceType}       → Filtered search
-/finder/compare                              → Side-by-side compare
+/device-hub/search?deviceType={deviceType}       → Filtered search
+/device-hub/compare                              → Side-by-side compare
 ```
 
 ## SEO notes
 
 | Page | Title pattern | Meta description pattern |
 | --- | --- | --- |
-| Finder Home | `Device Finder \| Find Your Phone, Laptop or Tablet \| Cashkr` | Static |
+| Device Hub Home | `Device Finder \| Find Your Phone, Laptop or Tablet \| Cashkr` | Static |
 | Category | `{DeviceType.name} Brands \| Cashkr` | `Browse all {DeviceType.name} brands and models on Cashkr` |
 | Brand Listing | `{Brand} {DeviceType.name}s \| Cashkr` | `Find {Brand} {DeviceType.name} specs and prices on Cashkr` |
 | Device Detail | `{Device.name} Price & Specs \| Cashkr` | Auto-generated from `Device.summary` |

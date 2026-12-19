@@ -1,168 +1,135 @@
 ---
 title: Sell Device Flow
-description: >-
-  Understand the step-by-step Sell Device flow on the Cashkr website, including
-  user journey, system logic, connected modules, and QA focus areas.
+description: The full sell journey on the Cashkr website, from picking a device to a booked pickup, with the rules at each step and how they are implemented.
 ---
-## What the Sell Device page shows
 
-A guided, step-by-step journey where customers select their device, confirm serviceability, describe its condition, see a calculated offer price, and schedule pickup and payment to sell their old device.
-
-<Callout kind="info" collapsed="false">
-  - The journey is step-based: device type, brand, model, and variant selection.
-
-  - Serviceability check by area or pincode blocks progress if the location is not supported.
-
-  - Condition questions (screen, battery, accessories, damage) directly influence pricing.
-
-  - Users can apply a valid coupon at checkout to adjust the final price.
-
-  - Users must provide address and pickup date/time before the order is placed.
-
-  - For payment, users may select an existing method or add bank/UPI details; if none is selected, cash is used by default.
+<Callout kind="info">
+This page describes the version on **stage** (19 December 2026). The live site follows the same journey with the older design and older question screens.
 </Callout>
 
-## Step-by-step user flow
+## The flow
+
+```mermaid
+flowchart TD
+  A[Pick category, brand, model, variant] --> B{Sell now: pickup available at this pincode?}
+  B -->|No| C[Message shown, customer stays on the page]
+  B -->|Yes| D[Answer condition questions]
+  D --> E{Signed in?}
+  E -->|No| F[Masked price, login with OTP]
+  E -->|Yes| G[Backend calculates the price]
+  F --> G
+  G --> H[Lead created]
+  H --> I[Coupon, address, date]
+  I --> J[Customer taps a slot: order booked]
+  J --> K[Choose cash, UPI or bank on the next page]
+```
+
+## Step by step
 
 <Steps>
-  <Step title="Entry and device selection" icon="folder" title-type="p">
-    - User reaches the Sell Device flow from the homepage or via search.
+  <Step title="Pick the device" icon="smartphone" title-type="p">
 
-    - User selects the device type (for example, phone, tablet, etc.).
+  Customers arrive from search, the home page, a category, a brand or a city page. The variant page shows an "Up to" price, which is the best price for a flawless device.
 
-    - User then selects **brand → model → variant**.
   </Step>
+  <Step title="Pickup check" icon="map-pin" title-type="p">
 
-  <Step title="Serviceability check" icon="shield" title-type="p">
-    - User enters area or pincode to check if the service is available.
+  **Sell now** needs a pincode. If none is saved, the city picker opens. If pickup is not available there, the customer sees a message and stays on the page.
 
-    - If the area or pincode is **serviceable**, the user can continue to the next step.
-
-    - If the area or pincode is **not serviceable**, the flow stops and the user cannot proceed.
   </Step>
+  <Step title="Condition questions" icon="list-ordered" title-type="p">
 
-  <Step title="Condition questions" icon="settings" title-type="p">
-    - User answers condition-based questions about the device:
+  On desktop, one question is open at a time and picking an answer opens the next. On mobile, each question is its own screen. Changing an earlier answer clears the later ones.
 
-      - Screen condition
-
-      - Battery performance
-
-      - Availability of original accessories
-
-      - Physical or other damage
-
-    - The system uses these answers together with the selected variant to determine the device class and pricing.
   </Step>
+  <Step title="Login and price" icon="lock" title-type="p">
 
-  <Step title="Price calculation and coupon" icon="bar-chart" title-type="p">
-    - System calculates the final price based on the selected device, variant, and condition responses.
+  Signed-out customers see a masked price and log in with an OTP. The backend then calculates the final price, and a lead is created straight away.
 
-    - On the checkout screen, the user can **apply a coupon**.
-
-    - The coupon must be valid according to the coupon rules; only valid coupons affect the final price.
   </Step>
+  <Step title="Checkout" icon="home" title-type="p">
 
-  <Step title="Pickup details and order placement" icon="home" title-type="p">
-    - User selects or adds a pickup address.
+  The customer applies a coupon if they have one, adds an address, and picks a date and slot. **Tapping a slot books the order immediately** when the address and date are already set. Desktop also has a "Book free pickup" button.
 
-    - User selects a pickup date and time slot.
-
-    - After confirming these details, the order is placed successfully.
   </Step>
+  <Step title="Order booked" icon="check-circle" title-type="p">
 
-  <Step title="Payment selection" icon="credit-card" title-type="p">
-    - After placing the order, the user selects how they want to receive payment.
+  The confirmation page asks how the customer wants to be paid: cash, UPI or bank. Nothing is selected in advance.
 
-    - User can:
-
-      - Use an existing saved payment method, or
-
-      - Add new bank account details or UPI details.
-
-      - Choose **Amazon Gift Card** (available only for orders with total value under ₹10,000).
-
-    - If the user does not select any payment method, **cash** is selected as the default payment mode.
   </Step>
 </Steps>
 
-<Callout kind="info">
-Amazon Gift Card is available only for orders with a total value less than ₹10,000. Gift card details are shared with the customer after the vendor completes the order — not at payment selection. See [Amazon Gift Card Payment Option](/amazon-gift-card-payment) for full details.
-</Callout>
+## Questions for each category
 
-## System logic
+| Category | Order |
+| --- | --- |
+| Phone | Turns on, age, screen, body, SIM tray (some models), working, accessories |
+| Tablet, watch | Turns on, age, screen, body, working, accessories |
+| Mac | Turns on, age, body, working, accessories |
+| Laptop | Specs, turns on, age, body, working, accessories |
+| Console | Turns on, age, body, extras (controllers, CDs), working, accessories |
+| Camera | Turns on, age, body, extra lens (if the brand has any), working, accessories |
+| Headphone | Turns on, age, working, accessories |
 
-- **Product**\
-  Device list, variants, and specifications are pulled dynamically from the Admin Panel Product section.
+- The questions match the Customer App in wording and order.
+- "Does it turn on?" is always asked before age. Answering **No** skips the condition questions.
+- **Age bands:** laptops and Macs use 0–3, 3–11 and above 11 months. Everything else uses 0–3, 3–6, 6–11 and above 11 months.
+- **Laptop specs:** processor, generation, RAM, storage, screen size and touchscreen are required. Graphics is optional. A guide shows how to find the specs on each operating system.
 
-- **Class & Pricing**\
-  Pricing logic maps the selected device variant and condition answers to a final offer price.
+### Photos and "Help me check"
 
-- **Area**\
-  The Area module verifies serviceability based on the entered area or pincode and blocks progression when unsupported.
+Option names and photos for Screen and Body come from **Issue Images** in the Admin Panel. Photos can be tapped to zoom. "Help me check" plays the video uploaded there for that question. If the backend cannot be reached, the website uses built-in lists.
 
-- **Coupons**\
-  The Coupon module validates coupon codes at checkout and applies eligible discounts to the calculated price.
+## Coupons and bonuses
 
-- **Orders**\
-  The Orders system creates the final order record and passes it to the Admin Panel after confirmation.
+- The best available coupons are suggested. One code can be used per order.
+- A typed code is tried as a coupon first, then as an influencer code.
+- A coupon link in an email or message (`cp_t` or `coupon_token`) applies by itself.
+- The total on screen includes coupon, influencer, referral and BuyBack bonuses.
 
-- **Amazon Gift Card**\
-  When a customer selects Amazon Gift Card as the payment method (orders under ₹10,000 only), no payout is processed at order placement. Upon vendor completion, the system automatically issues Amazon Gift Card details to the customer.
+## Address and slots
 
-## Connections
+- Address types are Home, Office and Other. Building, street and landmark are required, up to 100 characters each.
+- Slots are 10 AM–1 PM, 1–4 PM and 4–8 PM, for 7 days, in Indian time.
+- A slot for today disappears once it starts. From 4 PM, dates start from tomorrow.
 
-- **Admin Panel**
+## Special cases
 
-  - **Product**: Manages brand, model, and variant data used in the Sell Device flow.
+| Case | What happens |
+| --- | --- |
+| Active order for the same device | "Active order already exists" dialog. Yes continues, No goes back |
+| Too many leads in a day | Sent to the order limit page |
+| Customer reloads during booking | The same order is returned, not a second one |
+| Customer leaves after seeing the price | The price is kept in [My Offers](/website-offers-and-devices) |
+| Amazon gift card | Offered only to eligible customers. See [Amazon Gift Card](/amazon-gift-card-payment) |
 
-  - **Class & Pricing**: Stores and maintains pricing rules for different device classes and conditions.
+## How it is implemented
 
-  - **Area**: Manages serviceable areas and pincodes used for availability checks.
+| Step | Website route | Backend |
+| --- | --- | --- |
+| Variant data | `lib/data/variants.ts`, `/api/variants` | `GET /variants` |
+| Pincode check | `/api/pincode` | `GET /search/pincode` |
+| Photos and options | `lib/data/issues.ts` | `GET /issuesImages` |
+| Price | `/api/evaluate`, `/api/evaluate/laptop` | `POST /evaluateDevice` |
+| Create lead | `/api/registerlead` | `POST /lead` |
+| Coupons | `/api/coupon/*` | `/coupon` |
+| Book the order | `/api/completelead` | `POST /lead/{leadId}` |
+| Payout method | `/api/lead/paymentId` | `PATCH /lead/{id}/Payment` |
 
-  - **Coupons**: Stores coupon definitions and eligibility rules used at checkout.
+- Questions: `components/v4/funnel/EvaluateV4.tsx`, with one config per category in `components/v4/funnel/configs/`.
+- Checkout: `components/v4/funnel/CheckoutV4.tsx`.
+- Booking waits up to 20 seconds and retries up to 2 times if there is no reply.
+- Product data is cached for 10 minutes, so an Admin Panel price change can take that long to show on product pages. The final price is always fresh.
 
-  - **Orders**: Receives new order entries once the user confirms pickup and payment details.
+## Known gaps
 
-- **Customer App**
+- The order limit page shows fixed numbers and a fixed date, not the customer's real limit.
+- Laptop auto-detect has backend routes on the website but no screen uses them yet.
 
-  - Reflects all changes and activity, including device selection, order details, and status updates from the Sell Device flow.
+## For testers
 
-## Developer and tester notes
-
-**For developers**
-
-- Ensure the **device list, variants, and specs** load dynamically from the Admin Panel Product section.
-
-- Validate that the **price calculation logic** uses both the selected variant and all condition answers.
-
-- Enforce **pincode/area verification** so users cannot proceed when the Area module marks a location as not serviceable.
-
-- Integrate **coupon validation** with the Coupon module and apply eligible discounts only.
-
-- Confirm that **order creation** writes to the Admin Panel Orders system with all required fields (device, address, pickup slot, payment mode).
-
-**For testers**
-
-- Verify that **price calculation** matches the expected output for each combination of variant and condition responses.
-
-- Test that entering an **unsupported pincode or area** shows the correct error state and prevents further steps.
-
-- Check that **valid coupons** apply correctly and **invalid/expired coupons** show proper error messages without changing the price.
-
-- Confirm that **order creation** occurs only after address and pickup date/time are provided and that the order appears in the Admin Panel Orders list.
-
-- Validate that **payment selection** behaves as expected:
-
-  - Existing bank/UPI methods are selectable.
-
-  - New bank/UPI details save and can be used for payout.
-
-  - If no payment method is selected, **cash** appears as the default mode.
-
-  - Verify that **Amazon Gift Card** option appears only for orders under ₹10,000. Create an order above ₹10,000 and confirm the gift card option is not shown.
-
-## Snapshot
-
-<Video uid="c0e96bb4-53fc-470c-9029-d84af43113d4" src="https://vento.so/view/c72ae8c7-cfed-4ca8-b903-a6362392d4ed/embed" render-type="iframe" width="560" height="315" controls="true" allow-full-screen="true" />
-
+- Answer the same device on web and app: the price should match.
+- Tap a slot and reload the page: only one order should exist.
+- Use an unserved pincode and confirm the flow stops on the device page.
+- Answer "No" to "Does it turn on?" in every category.
+- Open an email coupon link and confirm the coupon is applied at checkout.

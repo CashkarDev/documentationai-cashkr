@@ -1,0 +1,61 @@
+---
+title: Home Page
+description: Every section of the new Cashkr home page, in order, with where its content comes from and who can change it.
+---
+
+<Callout kind="info">
+**Stage only** as of 19 December 2026. The live home page uses the older design.
+</Callout>
+
+## Sections in order
+
+| # | Section | Content comes from |
+| --- | --- | --- |
+| 1 | Top strip and header | Code |
+| 2 | Hero: search, popular models, categories, story box, pickup cities | Code, with live search |
+| 3 | Stats | Code. "Devices bought" comes from the backend |
+| 4 | Best prices | Backend prices for 4 chosen models. Hidden if fewer than 3 load |
+| 5 | Offers for you | **Admin banners** of type Offer, then Upgrade and Refer cards |
+| 6 | How Cashkr buyback works | Code |
+| 7 | Why Cashkr comparison table | Code |
+| 8 | Enterprise band (20+ devices) | Code |
+| 9 | Recently sold | Backend recent sales. Falls back to top models |
+| 10 | Reviews: store ratings, 4 customer videos, review cards | Backend reviews. Ratings and videos are in code |
+| 11 | Calculators (8) | Code |
+| 12 | FAQ (first 5) | Code |
+| 13 | Articles (6 newest) | Strapi |
+| 14 | Why it is safe (5 steps) | Code |
+| 15 | Download the app | Code |
+| 16 | Sell links and guide | Code |
+
+The page is rebuilt at most once an hour, so backend content can take up to an hour to change. Offer banners are the exception (see below).
+
+## Story box
+
+The hero shows a short, muted clip of a pickup handover. It replaced four still images on 15 December.
+
+- It loads and plays only when about a third of it is on screen.
+- It has a pause button.
+- Customers who turn off motion on their device see a still image.
+- A link opens a real customer payout video.
+
+## Offers carousel
+
+- Banners are managed in the Admin Panel and follow the order set there.
+- The browser fetches them again after the page loads, so a new banner shows quickly.
+- The carousel moves every 4 seconds and stops when the customer hovers, taps or focuses on it.
+- Banners are pictures only. They are not links.
+
+<Callout kind="alert">
+If the **last** offer banner is switched off in the Admin Panel, the old banner can stay on the home page for up to an hour.
+</Callout>
+
+## Where the code is
+
+`app/page.tsx` sets the order. Sections are in `components/v4/home/sections.tsx` and `client.tsx`, and data loading is in `components/v4/home/data.ts`.
+
+## For testers
+
+- Turn an offer banner on and off in the Admin Panel and check the carousel.
+- Check that the clip pauses, and that it stays still with reduced motion on.
+- Check the page with the backend unavailable: sections without data should hide, not break.

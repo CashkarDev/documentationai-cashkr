@@ -1,0 +1,42 @@
+---
+title: Support and Chat
+description: Help options on the Cashkr website - FAQs, call-back requests and chat.
+---
+
+<Callout kind="info">
+Describes the version on **stage** as of 19 December 2026. Call-back requests and the separate chat page are not live yet.
+</Callout>
+
+## Support page
+
+`/support` has contact options and FAQs for everyone. Signed-in customers can also **request a call back**:
+
+- 5 topics to choose from, and a note of up to 500 characters
+- As soon as possible, or a time in the next 7 days
+- One open request at a time
+
+Requests appear in the Admin Panel on the CX Desk. See [CX Desk](/admin-panel/support/cx-desk).
+
+## Chat
+
+| Chat | Where | Who |
+| --- | --- | --- |
+| Ria | `/support/chat` | Everyone, signed in or not |
+| CXGenie bubble | Desktop pages | Signed-in customers |
+
+The Ria page shows the customer's latest order and common questions beside the chat. **My Chats** (past conversations) shows Coming soon, because the chat provider does not share that history with the website.
+
+## Contact page
+
+`/contact-us` shows phone, email and chat links with FAQ topics. The message form was removed on 20 November 2026.
+
+## How it is implemented
+
+- Call-backs go through `/api/me/...` to the backend.
+- Ria is shown inside the page as an embedded window.
+- CXGenie is loaded by `components/cx-genie-wrapper.tsx`, which gets a login token from `/api/chatbot-token`.
+
+## For testers
+
+- Request a call back, then try to request another.
+- Open the chat signed out and signed in.

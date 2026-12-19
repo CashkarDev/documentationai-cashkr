@@ -41,9 +41,26 @@ The Articles page shows a scrollable or paginated list of promotional articles p
   </Step>
 </Steps>
 
+## Pages and features
+
+| Page | What it has |
+| --- | --- |
+| `/articles` | Search, categories, featured, latest, most read, newsletter sign-up |
+| `/articles/browse` | All articles, 12 per page, newest or most popular |
+| `/articles/category/{name}` | One category, 12 per page |
+| `/articles/{slug}` | Contents list, share, author, comments, related articles, links to sell or see specs of devices mentioned |
+
+The newsletter form sends the email to Pabbly. **Guides** at `/guides` look similar but are written in the website code, not Strapi.
+
+<Callout kind="info">
+
+Articles are refreshed about every **5 minutes**, so a change in Strapi is not instant. Where this page says "real time", read it as within 5 minutes.
+
+</Callout>
+
 ## System logic
 
-Articles on this page always come from Strapi CMS and update in real time when marketing changes content.
+Articles on this page always come from Strapi CMS and update when marketing changes content.
 
 - Fetch articles dynamically from Strapi CMS, rather than hardcoding content in the website.
 - Reflect newly published or updated articles immediately on the Articles list and detail pages.

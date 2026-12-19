@@ -1,108 +1,41 @@
 ---
 title: Payment
-description: Define and manage user payout details for the Cashkr Website Payment screen, including profile storage, payout usage, and validation expectations.
+description: How customers save UPI and bank details on the Cashkr website and choose how they are paid.
 ---
 
-## What the Payment screen shows
+## What it does
 
-The Payment screen shows the user's stored payout details that Cashkr uses to send money after a device pickup and order completion. Users can add or update either bank account details or a UPI ID. Customers can also choose Amazon Gift Card as a payment method during the Sell Device order flow (available only for orders under ₹10,000).
+Customers save payout details in **Payments and wallet** (`/profile/payment`) or right after booking a pickup.
 
-<Callout kind="info">
+## Choosing a payout method
 
-Payment details are stored on the user's profile and used during payout processing after an order is successfully completed. Any change to payment details affects future payouts for that user.
+The choice comes **after** the order is booked, on the confirmation page: cash, UPI or bank. Nothing is pre-selected on the new design. If the customer does not choose, the order stays as cash. It can be changed until the order is closed.
 
-</Callout>
+Amazon gift card is chosen at checkout and shown only to eligible customers. It cannot be changed afterwards. See [Amazon Gift Card](/amazon-gift-card-payment).
 
-## Step-by-step user flow
+## Rules
 
-<Steps>
-  <Step title="Open the Payment section" icon="folder" title-type="p">
+| Detail | Rule |
+| --- | --- |
+| Saved methods | One UPI ID and one bank account |
+| UPI ID | Up to 40 characters |
+| Account number | 9 to 18 digits, entered twice |
+| IFSC | Standard 11-character format. The bank name is looked up |
+| Removing | Details can be edited but not removed |
 
-  - Open the **Profile** menu on the Cashkr Website.
-  - Select the **Payment** option to view existing payout details (if any).
+## Wallet
 
-  </Step>
+The wallet balance and "Paid to you so far" show **Coming soon** on the website, because the backend does not send this data to the website yet. Referral totals are shown separately under earnings.
 
-  <Step title="Add payout details" icon="plus" title-type="p">
+## How it is implemented
 
-  - On the Payment screen, add either **Bank Details** or a **UPI ID** for receiving payouts.
-  - Save the details so they are stored against the user's profile.
+- Details are saved through `/api/user/payment`.
+- The choice for an order is saved through `/api/lead/paymentId` to `PATCH /lead/{id}/Payment`.
+- Screens are `components/v4/account/PaymentMethods.tsx` and `components/v4/funnel/Booked.tsx`.
 
-  </Step>
+## For testers
 
-  <Step title="Update payout details" icon="edit" title-type="p">
-
-  - When the user edits Bank Details or UPI ID and saves, update the stored payout method on the profile.
-  - Reflect the updated details anywhere payouts are calculated or displayed.
-
-  </Step>
-</Steps>
-
-### Amazon Gift Card
-
-Customers can choose Amazon Gift Card as their payment method during the Sell Device order flow on the website, alongside Bank, UPI, and Cash. When Amazon Gift Card is selected, no payout is processed at order placement — the system queues gift card issuance. Once the vendor completes the order, the system automatically issues Amazon Gift Card details (gift card code and redemption instructions) to the customer. The gift card is redeemable exclusively on Amazon.
-
-<Callout kind="warning">
-
-Amazon Gift Card is only available for orders with a total value less than ₹10,000 at the time of order creation. Orders of ₹10,000 or above will not show the gift card option — customers must choose Cash, UPI, or Bank transfer instead. The gift card is issued after the vendor completes the order, not at payment selection.
-
-</Callout>
-
-## System behavior and connections
-
-Payment information is part of the user profile and feeds into payout processing and related surfaces.
-
-- Store Bank Account and UPI details as fields on the **user profile**.
-- Use these fields during **payout processing** after an order is marked as completed.
-- Link the same payment details into:
-  - The **admin/vendor payout flow** for calculating and executing payouts.
-  - The **customer app**, so changes made on the website appear consistently across platforms.
-- When Amazon Gift Card is selected as the payment method, the system does not process a payout at order placement. Upon vendor completion, the system automatically issues Amazon Gift Card details to the customer. See [Amazon Gift Card Payment Option](/amazon-gift-card-payment) for the full feature documentation.
-
-<Callout kind="tip">
-
-Align profile data models across Website, Admin Panel, Vendor flows, and Customer App so a single source of truth for Bank/UPI details drives all payout calculations and displays.
-
-</Callout>
-
-## Developer and tester notes
-
-**For developers**
-
-- Save payment details (Bank Account and UPI ID) securely with **encryption** in the database.
-- Add backend validation to:
-  - Reject malformed or incomplete bank details.
-  - Reject invalid UPI IDs.
-- Ensure payout logic uses the **current profile values** so recent updates are available for post-order payouts.
-- Propagate profile changes so updated payment details reflect consistently across:
-  - **Website**
-  - **Admin Panel**
-  - **Customer App**
-
-<Callout kind="tip">
-
-Treat payment detail changes as profile-level updates so all future payouts see the latest Bank/UPI details without extra configuration.
-
-</Callout>
-
-**For testers**
-
-- Verify that adding **invalid Bank details** or an **invalid UPI ID** shows a clear error and does not save the record.
-- Verify that **updates reflect across systems**:
-  - Change existing Bank or UPI details on the Payment screen.
-  - Confirm the updated values:
-    - Display correctly on the Payment screen.
-    - Are available in the Admin Panel and any payout-related views.
-    - Appear correctly in the Customer App.
-- During an **end-to-end order flow**, confirm that after order completion, payout processing is linked to the stored Bank/UPI details on the user's profile.
-- Verify that Amazon Gift Card option appears only for orders with total value less than ₹10,000. Create an order above ₹10,000 and confirm the gift card option is not shown.
-- Complete an order with Amazon Gift Card selected (via vendor app) and verify that gift card details are delivered to the customer after completion, not at order placement.
-
-## Screenshot
-
-<Image
-  src="https://cdn.eniston.com/bases/782a0d78-0c46-4953-a206-43d859847fed/attachments/mceclip0_1750931935.png"
-  width="1600"
-  height="789"
-  alt="Cashkr Website Payment screen showing stored bank and UPI payout details"
-/>
+- Enter two different account numbers and confirm it is refused.
+- Enter a wrong IFSC and a wrong UPI ID.
+- Book an order without choosing a method and confirm it shows as cash.
+- Change the method on an open order and check it in the Admin Panel.

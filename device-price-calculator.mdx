@@ -1,106 +1,63 @@
 ---
 title: Device Price Calculator
-description: >-
-  Understand how the Device Price Calculator works, how customers use it, and
-  how it connects to Admin Panel pricing, products, and classes.
+description: How the 8 Cashkr price calculators work, what is different from the sell flow, and the known gaps.
 ---
-## What the Device Price Calculator shows
 
-The device price calculator is a dedicated section on the website that lets customers estimate the resale value of their devices without creating an order.
+## What it does
 
-<Callout kind="info" collapsed="false">
-  - Customers estimate resale value without placing an order.
+The calculator tells a customer what their device is worth. There are **8 calculators**: mobile, laptop, tablet, Mac, watch, headphone, camera and console. `/calculator` links to all of them.
 
-  - Customers first pick a calculator type (Mobile, Laptop, Mac, Tablet), then answer condition questions.
-
-  - The calculator uses the same pricing logic as the main order flow.
-
-  - Pricing data comes from Admin Panel: Products, Class, and Pricing.
-
-  - Any price change in Admin Panel flows through to the calculator automatically.
+<Callout kind="info">
+On **stage**, the calculator uses the same question cards, names and photos as the sell flow, including "Does it turn on?". This was added on 14 December 2026 and is not live yet.
 </Callout>
 
-## Step-by-step user flow
+## The flow
 
-<Steps>
-  <Step title="Open the calculator page" icon="folder" title-type="p">
-    - The customer opens the **Calculator** page from the website homepage.
+```mermaid
+flowchart TD
+  A[Search and pick a model] --> B[Pick the variant]
+  B --> C[Answer questions]
+  C --> D[Backend calculates the price]
+  D --> E[Enter pincode]
+  E --> F{Pickup available?}
+  F -->|Yes| G[Login with OTP]
+  G --> H[Price shown, lead created]
+  H --> I[Continue to checkout]
+  F -->|No| J[Price shown without login]
+  J --> K[Join the waitlist]
+```
 
-    - The page loads the list of supported calculator types based on Admin Panel configuration.
-  </Step>
+## How it differs from the sell flow
 
-  <Step title="Select device category" icon="folder" title-type="p">
-    - The customer selects a device category calculator, such as **Mobile**, **Laptop**, **Mac**, or **Tablet**.
+| | Calculator | Sell flow |
+| --- | --- | --- |
+| Pincode | Asked after the questions | Asked before the questions |
+| Area not served | Price still shown, with a waitlist | Customer cannot continue |
+| Changing an answer | Keeps the other answers | Clears the later answers |
+| Accessories | Optional | Part of the questions |
 
-    - The selection determines which models, classes, and pricing rules to use.
-  </Step>
+## Pincode waitlist
 
-  <Step title="Answer condition questions" icon="folder" title-type="p">
-    - The customer moves through a series of device condition and configuration questions.
+When pickup is not available, the customer can ask to be told when Cashkr starts there. Signed-in customers join with one tap. Others enter a mobile number and, if they want, a name. The request goes through `/api/pincode-waitlist` to the backend. This is on stage only.
 
-    - Answers map to a specific device class and configuration (for example, storage, age, screen damage).
-  </Step>
+## How it is implemented
 
-  <Step title="View price estimate" icon="folder" title-type="p">
-    - The calculator displays a final **price estimate** based on the selected device, configuration, and condition.
+- Code is in `components/v4/calculator/`. The flow itself is `CalcFlow.tsx`.
+- Search uses `/api/search`, and pricing uses `/api/evaluate`. Both are the same as the sell flow.
+- Prices come from the backend, so Admin Panel changes apply without a website release.
 
-    - The estimate is consistent with what the customer would see in the main order flow for the same inputs.
-  </Step>
-</Steps>
+## Known gaps
 
-## System logic
+<Callout kind="alert">
 
-- Use the same pricing logic and rules as the Sell Device order flow.
+- The **extra camera lens** answer is not sent for pricing, so a camera price may differ from the sell flow.
+- If the customer already has an active order for that device, or has reached the daily limit, the calculator shows no message.
+- Leads from the calculator do not carry campaign details.
 
-- Pull product and pricing data dynamically from:
+</Callout>
 
-  - Admin Panel **Products**
+## For testers
 
-  - Admin Panel **Classes**
-
-  - Admin Panel **Pricing**
-
-- Apply condition and configuration rules (from Classes and Pricing) to compute the estimate.
-
-- Reflect any Admin Panel price changes in the calculator output without additional deployment or configuration.
-
-## Connections
-
-- **Admin Panel → Products**
-
-  - Provides available devices and variants for each calculator type (Mobile, Laptop, Mac, Tablet).
-
-- **Admin Panel → Class Page**
-
-  - Defines condition classes and maps condition answers to specific classes.
-
-- **Admin Panel → Pricing Page**
-
-  - Stores model-, class-, and configuration-based pricing used to generate the estimate.
-
-## Developer and tester notes
-
-**For developers**
-
-- Implement price calculation using the shared pricing logic used in the main order flow.
-
-- Read product, class, and pricing data directly from Admin Panel-backed APIs or data sources.
-
-- Confirm that price updates in Products/Pricing/Variant entities propagate to the calculator output without stale caching.
-
-- Keep condition and configuration mapping consistent with the Sell Device flow to avoid discrepancies.
-
-**For testers**
-
-- Verify that each device condition Q\&A path maps to the correct class and final estimated price.
-
-- Cross-check calculator estimates against the final price shown in the Sell Device order flow for identical inputs.
-
-- Test that updates to Admin Panel Products, Classes, or Pricing (including edge cases like disabled products or changed variants) appear in the calculator.
-
-- Validate the flow for each calculator type (Mobile, Laptop, Mac, Tablet), including unsupported or missing configurations.
-
-## Screenshot
-
-<Image src="https://blob-cdn.documentation.ai/org-39cfb2dd-42b8-41e4-a035-d7210b5839fe/doc-1aebdaec-9f45-458a-9429-3234288b0c70/1772179413709-zciw5zdypcp-calculator-page.calculator page?q=85&fm=auto&auto=compress%2Cformat" width="969" height="822" alt="" />
-
+- Compare the same answers in the calculator and the sell flow, in all 8 categories.
+- Try a served and an unserved pincode, signed in and signed out.
+- Join the waitlist, refresh, and confirm it still shows as done.

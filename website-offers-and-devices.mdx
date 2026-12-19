@@ -1,0 +1,45 @@
+---
+title: My Offers, My Devices and Model Requests
+description: Saved prices, the customer's device list, and requests for models Cashkr does not list yet.
+---
+
+## My offers
+
+`/profile/cart` lists prices the customer got but did not book.
+
+| State | What the customer can do |
+| --- | --- |
+| Price still held | **Sell now** opens checkout with the answers filled in |
+| Expired | **Get today's price** recalculates it |
+| Expired laptop | **Get a fresh offer** starts the questions again |
+
+Signed-in customers also see a reminder bar on the home and sell pages. Offers can be removed.
+
+<Callout kind="alert">
+**The hold period does not match yet.** The website text says the price is held for 7 days. On stage, the backend changed the hold to **3 days** on 10 December 2026. The expiry itself comes from the backend, so only the website text needs to change. Update it before release.
+</Callout>
+
+**Implementation:** `components/v4/account/MyOffers.tsx`, using `/api/customer/cart`. `lib/resume-lead.ts` restores the answers when a saved offer is opened.
+
+## My devices
+
+<Callout kind="info">
+Stage only as of 19 December 2026.
+</Callout>
+
+`/profile/my-devices` shows the devices a customer has saved, with today's price and their purchase bills. From the website they can view a device and **sell** it. Adding a device, adding a bill and removing a device are done in the Customer App.
+
+**Implementation:** `components/v4/account/MyDevices.tsx`, using the backend's `/customer/devices`.
+
+## Model requests
+
+When search finds nothing, the customer can ask Cashkr to add the model. They must be signed in and give the brand and model. `/profile/model-requests` shows each request with its status.
+
+**Implementation:** `/api/request-model` calls the backend's `/model-request`. Requests are handled in the Admin Panel. See [Model Requests](/model-requests).
+
+## For testers
+
+- Get a price, leave, and sell it from My offers without answering again.
+- Open an expired offer and confirm the price is recalculated.
+- Add a device in the Customer App and confirm it appears on the website.
+- Request a model and check its status after it is added in the Admin Panel.

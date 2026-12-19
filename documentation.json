@@ -218,6 +218,16 @@
                 "icon": "layout"
               },
               {
+                "title": "Design & Navigation",
+                "path": "website-design-and-navigation",
+                "icon": "palette"
+              },
+              {
+                "title": "Home Page",
+                "path": "website-home-page",
+                "icon": "home"
+              },
+              {
                 "title": "Core Features",
                 "path": "core-features",
                 "icon": "star"
@@ -245,6 +255,16 @@
                 "path": "payment",
                 "icon": "credit-card",
                 "badge": "Profile"
+              },
+              {
+                "title": "My Offers & Devices",
+                "path": "website-offers-and-devices",
+                "icon": "tag"
+              },
+              {
+                "title": "Support & Chat",
+                "path": "website-support-and-chat",
+                "icon": "message-circle"
               },
               {
                 "title": "Sell Device Flow",
@@ -278,7 +298,7 @@
                 "icon": "newspaper"
               },
               {
-                "title": "Finder",
+                "title": "Device Hub",
                 "path": "finder",
                 "icon": "compass"
               },
@@ -307,6 +327,16 @@
                 "path": "logout-and-account-deletion",
                 "icon": "log-out",
                 "badge": "Profile"
+              },
+              {
+                "title": "Platform & Releases",
+                "path": "website-platform",
+                "icon": "server"
+              },
+              {
+                "title": "Website Updates",
+                "path": "website-updates",
+                "icon": "history"
               }
             ]
           },
@@ -602,6 +632,11 @@
                 "title": "Admin Panel Overview",
                 "path": "admin-panel-overview",
                 "icon": "eye"
+              },
+              {
+                "title": "Admin Panel Updates",
+                "path": "admin-panel/recent-updates",
+                "icon": "history"
               },
               {
                 "title": "Authentication",
@@ -1689,6 +1724,11 @@
                 "icon": "indian-rupee",
                 "path": "backend/device-price-lifecycle",
                 "title": "Device Price Lifecycle"
+              },
+              {
+                "title": "Backend Updates",
+                "path": "backend/recent-updates",
+                "icon": "history"
               }
             ]
           },

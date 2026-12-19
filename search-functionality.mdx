@@ -1,96 +1,56 @@
 ---
 title: Search Functionality
-description: Understand how the homepage search bar surfaces active device models from the Admin Panel product database, routes users into model evaluation, and offers a model request when nothing matches.
+description: How device search works on the Cashkr website, what happens when nothing matches, and how searches are recorded.
 ---
 
-## What the search shows
+## What it does
 
-The homepage includes a universal search bar that lets customers search for any supported device model by brand or model name.
+Customers type a brand or model and pick a device to sell. Search is in the header on every page, in the home page hero, and in the calculators.
 
-<Callout kind="info">
-
-- Shows a universal search bar on the homepage
-- Supports type-to-search with autosuggestions for matching device models
-- Routes the user into that device's model evaluation flow (Q&A) when they select a result
-- Pulls results from the Admin Panel Product database and only shows active products with valid pricing and class
-
-</Callout>
-
-## Step-by-step user flow
+## The flow
 
 <Steps>
-  <Step title="Start typing in the search bar" icon="search" title-type="p">
+  <Step title="Type at least 2 characters" icon="search" title-type="p">
 
-  - User clicks the universal search bar on the homepage.
-  - User starts typing a brand name or specific device model.
-
-  </Step>
-
-  <Step title="Review autosuggestions" icon="list-ordered" title-type="p">
-
-  - The search component shows an autosuggestion dropdown of matching device models.
-  - All suggestions come from the active products in the Admin Panel Product database.
+  Results appear after a short pause in typing. The last 5 searches are shown before the customer types.
 
   </Step>
+  <Step title="Pick a result" icon="arrow-right" title-type="p">
 
-  <Step title="Select a device model" icon="arrow-right" title-type="p">
+  The device's sell page opens. In a calculator, the calculator continues with that device.
 
-  - User selects a device model from the autosuggestion list.
-  - The website routes the user directly to that device's model evaluation flow (Q&A).
+  </Step>
+  <Step title="No exact match" icon="help-circle" title-type="p">
+
+  The new design shows the closest models and a **Request it** option. See [Model Requests](/model-requests).
 
   </Step>
 </Steps>
 
-## When nothing matches
+## Rules
 
-Because search only returns active products with pricing and class assigned, a customer looking for a model Cashkr does not list gets no results.
-
-<Callout kind="info">
-
-Rather than leaving them at a dead end, the customer can open the **Request a model** form and tell Cashkr what they want to sell. The request reaches the Admin Panel, an admin adds the device, and the customer is notified on their registered number once it is available.
-
-See [Model Requests](/model-requests).
-
-</Callout>
-
-Where the form is launched from a search that returned nothing, the model field arrives pre-filled with what the customer typed.
-
-## System logic
-
-- Fetch device results from the **Admin Panel > Product** database.
-- Include **only active products**.
-- Show results **only when pricing and class are assigned**.
-- Exclude inactive or discontinued devices, or any product missing pricing or class.
+- Small spelling mistakes are accepted: one wrong letter per word.
+- Only devices the backend returns are shown. A device that is inactive, or has no price or class, does not appear.
+- If the backend does not answer within 8 seconds, the search stops with a message.
 
 <Callout kind="alert">
 
-These same rules decide whether a fulfilled model request actually becomes visible. A device created in response to a request but left inactive, or without pricing or class, still will not appear in search.
+A device added for a model request stays invisible in search until it is active **and** has pricing and a class. Check this before telling the customer it is ready.
 
 </Callout>
 
-## Connections
+## Search insights
 
-- **Admin Panel → Product Page**
-  - Device models added as products in the Admin Panel appear in the homepage search, as long as they are active and have valid pricing and class configured.
-- **Model Requests**
-  - Searches that return nothing are the entry point for [model requests](/model-requests), and the reason the request feature exists.
+Each search and each result tapped is recorded, so the Admin Panel can show what customers look for and what they cannot find. See [Search Insights](/admin-panel/system/search-insights). Recording never blocks the customer.
 
-## Developer and tester notes
+## How it is implemented
 
-**For developers**
+- `/api/search` calls the backend's `GET /search`. Results are then ordered by `lib/search-relevance.ts`.
+- Taps go to `/api/search/click`.
+- The search boxes are in `components/v4/search/`.
 
-- Implement **autosuggestions** that query the active product records as the user types in the search bar.
-- Ensure **search results only include active products** with valid pricing and class/condition configured.
-- Exclude any products that are inactive, discontinued, or missing required pricing or class data.
+## For testers
 
-**For testers**
-
-- Verify **search returns correct device models** for different brands and model names.
-- Confirm that **inactive or discontinued devices never appear** in autosuggestions or results.
-- Check that **products without pricing or class** do not appear in search.
-- Test that the **search bar works across devices** (desktop, tablet, mobile) and responds quickly.
-- Search for a model that does not exist and confirm the **Request a model** path is offered, with the typed term carried into the model field.
-
-## Screenshot
-
-<Image src="https://cdn.eniston.com/bases/782a0d78-0c46-4953-a206-43d859847fed/attachments/mceclip0_1751008347.png" width="1600" height="785" alt="Cashkr homepage showing the universal search bar and autosuggestion dropdown for device models" />
+- Search "ifone 13" and confirm iPhone 13 appears.
+- Search a model that does not exist and send a request.
+- Search, tap a result, and check it in Search Insights.

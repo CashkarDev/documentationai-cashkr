@@ -1,0 +1,68 @@
+---
+title: Design and Navigation
+description: The v5 look of the Cashkr website, plus the header, side menu, mobile tabs, footer, app banner and city picker.
+---
+
+## The v5 look
+
+<Callout kind="info">
+**Stage only** as of 19 December 2026. The new shell and page rebuild were done in November, and the whole site moved to the v5 look on 12 December.
+</Callout>
+
+The design comes from the Figma page "FINAL · Website v5". Every page now uses the same header, footer, buttons and cards.
+
+| Item | Rule |
+| --- | --- |
+| Main action | Black button (`#111111`) with a raised 3D edge |
+| Brand green | `#2a7b5f`, used for links and prices |
+| Background and cards | `#f4f4f2` page, white cards, 1px border |
+| Corners | Square. Only pills and avatars are round |
+| Fonts | Inter for text, Lexend Medium for headings |
+| Text style | Sentence case |
+| Tap size | At least 44px |
+| Content width | 1200px |
+
+**How it is implemented**
+
+- Design values live in `styles/v4/cashkr-tokens.css` and are exposed to Tailwind as classes that start with `ck-`.
+- Shared parts are in `components/v4/`.
+- `DESIGN.md` in the repository describes the older look and does not match v5.
+
+### Screen sizes
+
+There is one HTML page for every device. CSS decides the layout, so there is no separate mobile site.
+
+- **Phone and tablet layout:** everything below 1024px, and **every iPad at any width**.
+- **Desktop layout:** 1024px and wider, with a mouse or trackpad.
+
+## Desktop header and side menu
+
+The header has the logo, one search field with the pickup city inside it, Login or the account menu, Download app, and Menu.
+
+**Menu** opens a side panel with the 8 sell categories, tools, business, help, company and legal links. Signed-in customers also see their active orders, wallet and saved devices.
+
+## Mobile header and bottom tabs
+
+- **Browsing pages** show the logo, city, search and menu.
+- **Task pages** (questions, checkout, calculator steps, edit profile) show a back arrow and a title, so the customer stays in the flow.
+- **Bottom tabs:** Home, My devices, Orders, Support, Profile. They are hidden on task pages and on pages that have their own price bar.
+
+## App banner
+
+Phones and tablets show a "Get the Cashkr app" bar. On iPhone and iPad our bar is hidden, because Safari already shows Apple's own app banner and customers were seeing two.
+
+The button goes to `/app`, which opens the app if it is installed, or the right store if not. Campaign and referral details are carried along.
+
+## City picker
+
+The customer can type a 6-digit pincode, type a city name, or use their location. The last 5 searches are shown.
+
+1. A city name is looked up through `/api/search/city`. A pincode goes to `/api/pincode`.
+2. The chosen city is kept for 5 days.
+3. The picker also checks whether pickup is available for the device type being sold.
+
+## For testers
+
+- Check an iPad in landscape: it must show the tablet layout, not desktop.
+- On an iPhone, only Apple's app banner should appear.
+- Open a checkout page on a phone: no bottom tabs, and the back arrow works.

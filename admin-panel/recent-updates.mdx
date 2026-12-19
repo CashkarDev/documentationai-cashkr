@@ -1,0 +1,82 @@
+---
+title: Admin Panel Updates
+description: Recent Admin Panel features by the website team - what they do, how to use them, how they work, and whether they are on main or stage.
+---
+
+Covers October to December 2026. **Main** means merged to the production branch. **Stage** means waiting for release. Checked on 19 December 2026.
+
+## Issue Images (Main, 2 Nov)
+
+Controls the photos and options customers see in the website's condition questions, for each device type. Staff can change a photo and turn an option on or off.
+
+```mermaid
+flowchart LR
+  A[Staff uploads a photo] --> B[Saved for that device and issue]
+  B --> C[Backend sends it in issuesImages]
+  C --> D[Website shows it within about 10 minutes]
+```
+
+### "Help me check" videos (Main, 9 Dec)
+
+On the same page, staff can upload one video per device type for the Screen and Body questions. Each upload gets a new address, so customers never see an old copy. The new website that plays these videos is still on stage.
+
+## Vendor agreements (Stage, 18–19 Dec)
+
+The signing list shows **how** each vendor signed:
+
+| Label | Meaning |
+| --- | --- |
+| Signature in the app | Drawn signature. Tap to see it full size |
+| Tick only, in the app | Older app version, no drawing |
+| Recorded by hand | Added by staff |
+
+The drawn signature is also in the signed PDF, and the CSV has a link to it. The list loads 25 vendors at a time. Search, counts and the CSV still cover every vendor.
+
+## CX Desk call requests (Stage, 8 Dec)
+
+Calls that customers asked for are now easy to find.
+
+- The tile is called **Call requests** and shows how many were asked for by customers.
+- The list opens by itself while a customer is waiting.
+- **Done** keeps the last 30 days, with who called and when.
+
+## Model requests (Main, 5 Nov)
+
+- Filter by date and brand, and hide test data.
+- **Most requested** groups requests for the same device and shows the demand.
+- **Add to catalog** opens the model form with the brand and model filled in.
+- **Update search index** makes a new model appear in search.
+
+<Callout kind="info">
+The model must also be active, with pricing and a class, before customers can find it.
+</Callout>
+
+## Merchandise: Ship via Shiprocket (Main, 21 Nov)
+
+Staff can create a shipment from the order page, or select several orders and ship them one after another. The page shows the tracking number, or the reason it failed.
+
+<Callout kind="alert">
+Shipping charges the Shiprocket wallet and books a real pickup.
+</Callout>
+
+## Vendor hold (Main, 6 Nov)
+
+A reason is required to put a vendor on hold. The vendor sees it in the push notification. The backend releases the hold by itself when it ends.
+
+## Other changes
+
+| Change | What it does | Status |
+| --- | --- | --- |
+| Registration tracker | Shows how far each vendor got in registration, with a city filter | Main |
+| Push notifications | Pick users by name, and upload the banner image | Main |
+| Coupons | **Show on Coupons page** decides whether a coupon is listed on the website. A code-only coupon is never listed | Main |
+| Support open today | Turn off on a holiday so the app says support is closed | Main |
+| App banners | Choose the top slider or offers row, and what opens on tap | Stage |
+| Battery service photo | Shown in the order panel for revised prices | Stage |
+
+## For testers
+
+- Change an issue photo and check the website after 10 minutes.
+- Sign an agreement in the Vendor App, then check the label and the PDF.
+- Request a call from the website and follow it through to Done.
+- Turn off "Show on Coupons page" and confirm the coupon leaves `/coupons`.

@@ -1,0 +1,52 @@
+---
+title: Website Updates
+description: Dated list of feature and design changes on the Cashkr website, with live or stage status.
+---
+
+Newest first. Status is as of 19 December 2026.
+
+## On stage, waiting for release
+
+| Date | Change | Details |
+| --- | --- | --- |
+| 18–19 Dec | Clearer hints on the screen, body and working questions | [Sell flow](/sell-device-flow) |
+| 15 Dec | Home story box plays a pickup clip, new "How it works" photo | [Home](/website-home-page) |
+| 14 Dec | Questions match the Customer App. Option names and photos come from the Admin Panel | [Sell flow](/sell-device-flow) |
+| 14 Dec | Calculators use the same question cards | [Calculator](/device-price-calculator) |
+| 14 Dec | "Sell another device" links removed. New address, duplicate order and model request dialogs | [Address](/address) |
+| 14 Dec | Laptop specs guide for each operating system | [Sell flow](/sell-device-flow) |
+| 12 Dec | v5 look on every page, new desktop header and side menu, sentence case | [Design](/website-design-and-navigation) |
+| 12 Dec | One open question at a time. Offers carousel on the home page | [Sell flow](/sell-device-flow) |
+| 12 Dec | Our app banner hidden on iPhone and iPad | [Design](/website-design-and-navigation) |
+| 10 Dec | "Does it turn on?" asked first in every category. Recent searches in the city picker | [Sell flow](/sell-device-flow) |
+| 7–9 Dec | "Help me check" videos, photos on every option with tap to zoom | [Sell flow](/sell-device-flow) |
+| 8 Dec | Why Cashkr table and safety steps on the home page | [Home](/website-home-page) |
+| 5 Dec | Reschedule allowed until 1 hour before the slot | [Track orders](/track-orders) |
+| 3–8 Dec | My devices page, data download as PDF or JSON | [Devices](/website-offers-and-devices) |
+| 23–28 Nov | New account area, support page, live tracking, cancel, revised price | [Profile](/my-profile) |
+| 13–20 Nov | All pages rebuilt in the new design | [Design](/website-design-and-navigation) |
+
+## Live
+
+| Date | Change |
+| --- | --- |
+| 15 Dec | Live site runs 2 instances with more memory |
+| 11–15 Dec | Partner app location section in the privacy policy |
+| 3 Dec | "Deep scratches" answer added for phone screens |
+| 2 Dec | Device Hub "Get my price" opens the model's own sell page |
+| 2 Dec | Editing an address saves the new pincode's city |
+| 23 Nov | Camera body grades depend on the age of the device |
+| 16 Nov | Reloading checkout no longer books an order by itself |
+| 5 Nov | Inspection PIN shown on the orders list |
+| 3 Nov | Orders shown as cards |
+| 28 Oct | Guests log in before chatting, and chat opens afterwards |
+| 24 Oct | Coupon box hidden once an offer is applied |
+| 6 Oct – 12 Nov | BuyBack Days campaign, now ended |
+
+<Callout kind="info">
+The new website was released on 30 November and rolled back the same day. The live site has run the older design since then.
+</Callout>
+
+## BuyBack Days
+
+The campaign changes by date with no release needed. Each week is an entry in `lib/buyback/buybackDays.ts` with its dates, device types, codes and banners. The backend decides whether the campaign is on. Outside the dates, `/buyback-days` shows an idle page.

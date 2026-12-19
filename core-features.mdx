@@ -1,25 +1,47 @@
 ---
 title: Core Features
-description: High-level index of core Cashkr website features with concise behavior notes for product, QA, engineering, and operations teams.
+description: Directory of every Cashkr website feature, with a one-line summary and whether it is live or on stage.
 ---
 
-## Cashkr website core features
+Status is as of **19 December 2026**. "Stage" means built and waiting for the next website release.
 
-Cashkr website features are organized around key journeys like login, selling devices, and tracking orders, with each feature documented on its own page for deeper detail.
+## Selling
 
-<Callout kind="info">
-Use this page as a directory of core website capabilities. Click any feature name in the table to open its detailed documentation page.
-</Callout>
+| Feature | Summary | Status |
+| --- | --- | --- |
+| [Sell Device Flow](/sell-device-flow) | Pick a device, answer questions, get a price, book a pickup | Live, new version on stage |
+| [Device Price Calculator](/device-price-calculator) | 8 calculators | Live, new question cards on stage |
+| [Search](/search-functionality) | Find a device, with spelling tolerance and model requests | Live, new design on stage |
+| [Lead Creation](/lead-creation) | Lead saved as soon as a price is shown | Live |
+| "Help me check" videos | Short videos that explain a condition question | Stage |
+| Pincode waitlist | Customers are told when Cashkr reaches their area | Stage |
 
-| Feature | Description | Who Uses It | Notes |
-| --- | --- | --- | --- |
-| [Login & Registration](/login-registration) | Phone number + OTP login with shared authentication across Website and Customer App; new users complete basic profile after OTP. | Customers | Phone is the unique identifier; new users capture first name, last name, email, DOB; existing users skip registration and go straight to login session. |
-| [Profile Management](/my-profile) | View and edit personal details from the customer profile. | Customers | First name, last name, and email are editable; phone number is locked and immutable; profile data stays consistent across Website, Admin Panel, and Customer App. |
-| [Orders](/track-orders) | Track all customer orders with status and basic actions. | Customers, Operations | Supports statuses Generated, In Progress, Completed, Failed; Reschedule only when status is Generated and no vendor is assigned; Call Agent only after vendor assignment; status and schedule sync in real time across Website, Vendor App, Customer App, and Admin Panel. |
-| [Articles](/articles) | Marketing content listing fetched from Strapi CMS. | Customers, Marketing | Shows articles in list or grid with thumbnail, title, and preview; clicking opens article detail; content updates reflect in real time from Strapi; list and detail pages support SEO meta tags. |
-| [Corporate Buyback](/corporate-buyback) | Public lead capture form for bulk or corporate device disposal. | Businesses, Operations | No login required; required fields include name, phone, email, state, pincode, city, subject, and query; submission creates a lead in Admin Panel Buyback; Operations manages lead status through In Progress, Approved, and Completed. |
-| [Partner With Us](/partner-with-us) | Vendor partnership overview and app promotion. | Vendors and leads, Marketing | Static informational page with no forms or dynamic processing; primary CTA is Download Vendor App linking directly to Google Play; focused on vendor awareness and acquisition. |
-| [Sell Device Flow](/sell-device-flow) | Guided, step-based journey for selling a device and placing an order. | Customers, Operations | Covers device type, brand, model, and variant selection; serviceability check by area or pincode blocks progress when unsupported; condition questions drive pricing; coupon can be applied at checkout; collects address and pickup date/time; supports saved or new bank/UPI payment methods, with cash as default if none is selected. |
-| [Device Price Calculator](/device-price-calculator) | Instant resale value estimate without creating an order. | Customers, Operations | User selects category (Mobile, Laptop, Mac, Tablet) and answers condition questions; uses the same pricing logic as the Sell Device flow; pricing data comes from Admin Panel Products, Classes, and Pricing, so changes reflect automatically. |
-| [Search Functionality](/search-functionality) | Homepage universal search with device autosuggestions. | Customers, Operations | Type-to-search bar returns device suggestions; selecting a device routes directly into that model evaluation Q&A flow; results include only active products with valid pricing and class and exclude inactive or misconfigured products from Admin Panel. |
-| [Lead Creation](/lead-creation) | Automatic lead capture when orders are not completed. | Customers, Operations | Creates a lead only when a logged-in customer finishes device Q&A and sees the final price but does not confirm or place the order; lead is stored in Admin Panel Leads with device selection, all Q&A answers, pincode, and customer contact details for Operations follow-up and conversion. |
+## Account
+
+| Feature | Summary | Status |
+| --- | --- | --- |
+| [Login](/login-registration) | Phone and OTP in a drawer | Live |
+| [Track Orders](/track-orders) | Orders, reschedule, review, invoice | Live, new version on stage |
+| Live tracking and cancel | Map, live status, cancel with a reason | Stage |
+| [My Offers](/website-offers-and-devices) | Saved prices | Live, new design on stage |
+| [My Devices](/website-offers-and-devices) | Saved devices with today's price | Stage |
+| [Profile](/my-profile) | Details, phone change, email check | Live, phone change on stage |
+| [Address](/address) and [Payment](/payment) | Pickup addresses, UPI and bank | Live, new design on stage |
+| [Privacy](/logout-and-account-deletion) | Download data, delete account | Stage |
+| [Support and Chat](/website-support-and-chat) | FAQs, call-back, chat | Live as chat only, full page on stage |
+
+## Content and growth
+
+| Feature | Summary | Status |
+| --- | --- | --- |
+| [Home Page](/website-home-page) | New home page with offers and story clip | Stage |
+| [Design and Navigation](/website-design-and-navigation) | v5 look, header, side menu, tabs | Stage |
+| [Device Hub](/finder) | Specs, compare, search, buy links | Live |
+| Buyback Score | How well a device keeps its value | Stage |
+| [Articles](/articles) | Strapi articles and newsletter | Live |
+| [Refer & Earn](/refer-earn) | ₹100 for both people | Live |
+| [Corporate Buyback](/corporate-buyback) | Bulk enquiries and city pages | Live |
+| [Partner With Us](/partner-with-us) | Vendor information and enquiry form | Live, form on stage |
+| [Careers](/careers) | Open roles and applications | Live |
+
+For dates, see [Website Updates](/website-updates).

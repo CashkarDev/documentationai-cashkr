@@ -1,0 +1,113 @@
+---
+title: Backend Updates
+description: Recent backend changes by the website team - what changed, the rules, the endpoints, and whether they are on main or stage.
+---
+
+Covers November and December 2026. **Main** means merged to the production branch. **Stage** means waiting for release. Checked on 19 December 2026.
+
+## Coupons and influencer bonuses
+
+### A typed coupon follows its device value limits (Main, 18 Dec)
+
+Before this, a typed code ignored the coupon's minimum and maximum device value. A coupon for devices worth ₹5,000 or more worked on a ₹200 phone.
+
+- The check uses the price **before** any bonus.
+- A refused coupon returns `DEVICE_VALUE_NOT_ELIGIBLE` with a message that names the limit.
+- Brand limits are still not checked when a code is typed.
+
+Code: `src/services/Coupon/index.ts`.
+
+### One influencer bonus per customer (Main, 19 Dec)
+
+A customer can get a given influencer's bonus on **one order only**, through a link or a typed code.
+
+- A price that was never booked does not use it up. A failed order gives it back.
+- Repeat orders from the link are still credited to the influencer.
+- Once the bonus is used, a normal coupon can be applied.
+
+Code: `src/services/influencer/influencerUsage.ts`.
+
+## Prices and offers
+
+### Prices held for 3 days (Stage, 10 Dec)
+
+The hold changed from 7 days to 3. The saved offers list, booking, and WhatsApp messages all follow the same setting, `QUOTE_VALIDITY_DAYS`.
+
+### Reminder before an offer expires (Stage, 10 Dec)
+
+```mermaid
+flowchart LR
+  A[Offer not booked] --> B[24 hours left]
+  B --> C{8 AM to 10 PM, offers allowed, none sent today?}
+  C -->|Yes| D[Push sent, opens the offer]
+  C -->|No| E[Not sent]
+```
+
+It is off until `QUOTE_EXPIRY_PUSH_ENABLED` is set to true. A second reminder at 2 hours has its own switch. Admin endpoints under `/api/v1/admin/quote-expiry-push` show who is due and how many were sent, tapped and booked.
+
+## Orders
+
+### Customer reschedule rule (Stage, 5 Dec)
+
+Customers can reschedule only while the order is booked, reserved, or assigned and not yet on the way, until 60 minutes before the slot. Otherwise the answer is 409 with `RESCHEDULE_NOT_ALLOWED` or `RESCHEDULE_CUTOFF`. Partner reschedules are unchanged.
+
+### Partner will visit again (Stage, 3 Dec)
+
+If a partner reschedules after the inspection code was used, the visit starts again: the old code is removed and a new one is made on the next arrival. The revised price, photos and Cashboy are kept.
+
+### Resend the inspection code (Stage, 12 Dec)
+
+`POST /orders/{leadId}/resend-code` sends the same code again on WhatsApp, up to 3 times, at least 60 seconds apart. A failed send does not count.
+
+### Picked orders disappear live (Stage, 11 Dec)
+
+When a partner picks an order, other partners' apps receive `order_taken` and can remove it from the list without a refresh.
+
+### Battery service photo on a revised price (Stage, 5 Dec)
+
+The Vendor App can send `batteryServiceImage` when it reports a battery issue. The Admin Panel shows it on the order.
+
+## Customer account
+
+| Change | Endpoint or rule | Status |
+| --- | --- | --- |
+| My devices, with a daily price | `/customer/devices` | Stage |
+| Download my data as PDF or JSON | `/user/data-export/download/pdf` and `/json`. Payout details are masked, files last 7 days | Stage |
+| Reason for deleting an account | Saved for every deletion, with a weekly report at `/api/v1/admin/deletion-feedback` | Stage |
+| Revised price, accept or decline | Customer is asked only when the price drops | Stage |
+| Offers on the app's Order Success page | `GET /api/v1/ads?screen=pickup-booked`, up to 5 per list | Stage |
+| Pincode waitlist | `POST /pincode-waitlist` | Stage |
+| Sell together | Removed on 14 Dec | Stage |
+
+## Partners
+
+### One phone per partner login (Stage, 9 Dec)
+
+A partner or Cashboy can be logged in on one phone at a time. Logging in on a second phone returns `ACTIVE_ON_OTHER_DEVICE` with the name of the first phone. If they continue, the first phone is logged out.
+
+### Signed agreement (Stage, 18 Dec)
+
+Partners sign the agreement by drawing their signature in the app. Older app versions can still tick a box.
+
+- Only the partner can sign. A Cashboy cannot.
+- Only the current published version can be signed.
+- A valid signature is never overwritten.
+
+### Other partner changes
+
+| Change | Status |
+| --- | --- |
+| The hold reason is included in the "Account on hold" push | Main |
+| A permanent partner ID, starting at CKP-1001 | Stage |
+
+## Content used by the website
+
+**"Help me check" videos (Main, 9 Dec):** `GET /issuesImages` also returns `helpVideos`, one video per question (Screen or Body) for each device type. If there is no video, the website keeps Play disabled.
+
+**Banner placement and link (Stage, 2 Dec):** app banners can go in the top slider or the offers row, and can open a page when tapped.
+
+## Before releasing to production
+
+<Callout kind="alert">
+Several stage changes add database columns or tables. Run the migration **before** deploying the backend, and deploy the Admin Panel after it, because the Admin Panel reads the same tables.
+</Callout>

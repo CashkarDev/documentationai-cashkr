@@ -1,0 +1,60 @@
+---
+title: Platform and Releases
+description: For developers - how the Cashkr website is structured, cached, tracked, tested and released.
+---
+
+## Code map
+
+| Folder | What is in it |
+| --- | --- |
+| `app/(site)` | Sell pages for the 8 categories |
+| `app/(static)` | Company, coupons, guides, enterprise and careers pages |
+| `app/profile`, `app/device-hub`, `app/articles`, `app/calculator` | Those sections |
+| `app/api` | Website routes that call the backend |
+| `components/v4` | The new design |
+| `lib/data` | Shared data loading |
+| `content/newCopy` | Wording for the new design |
+| `store` | Saved answers in the sell flow and calculators |
+
+## How long data is kept
+
+| Data | Refreshes after |
+| --- | --- |
+| Device prices, variants, issue images | 10 minutes |
+| Articles, Device Hub, careers | 5 minutes |
+| Home page, reviews | 1 hour |
+| Brand lists, top models | 1 day |
+| Coupons page, final price | Always fresh |
+
+## Releases
+
+```mermaid
+flowchart LR
+  A[Feature branch] --> B[Pull request to stage]
+  B --> C[Checks and deploy to stage]
+  C --> D[Testing]
+  D --> E[Pull request to main]
+  E --> F[Live site]
+```
+
+- The site runs under PM2 on our own server. The live site runs **2 instances** so one can restart without downtime. Stage runs 1.
+- Stage is stopped while it builds, so it is unavailable for that time.
+- After a deploy, the workflow checks `/api/health`, goes back to the previous version if that fails, and posts to Slack.
+
+<Callout kind="alert">
+`/api/health` only confirms that the website is running. It does not check the backend or Strapi.
+</Callout>
+
+## Tracking
+
+- Google Tag Manager loads only on the live site, shortly after the customer first interacts or after 5 seconds.
+- A check runs every 3 hours and alerts Slack if GA4, Meta Pixel or Clarity stops working on the live site.
+- Errors on the server are reported to Sentry.
+
+## Tests
+
+Unit tests run with Jest and cover the shared logic in `lib/`. There are no automated tests for screens, so check the main flows by hand before a release.
+
+## Waiting on the backend or CMS
+
+The list is kept in `docs/backend-needed.md` in the website repository. It includes the wallet balance, Buyback Score lists, offer preferences and chat history.

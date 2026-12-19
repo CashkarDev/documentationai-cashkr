@@ -1,136 +1,49 @@
 ---
 title: My Profile
-description: Understand the My Profile screen on the Cashkr Website, including editable fields, email verification, locked phone behavior, data flow, and QA expectations.
+description: The account area of the Cashkr website - sections, editing details, changing the phone number, and verifying email.
 ---
 
-## What the My Profile screen shows
+<Callout kind="info">
+The new account area is on **stage** as of 19 December 2026. On the live site, customers edit their details at `/profile/account` with the older design.
+</Callout>
 
-The My Profile screen displays the user's basic account information and lets them update allowed profile details.
+## Account sections
 
-- Editable fields: **First Name**, **Last Name**, **Email**
-- Non-editable field: **Phone number** (locked)
-- Primary action: **Save** to persist changes
+| Section | What it is for |
+| --- | --- |
+| My orders | [Track Orders](/track-orders) |
+| My offers, My devices, Model requests | [My Offers and Devices](/website-offers-and-devices) |
+| Payments and wallet | [Payment](/payment) |
+| Saved addresses | [Address](/address) |
+| Profile and settings | This page |
+| Privacy and your data | [Logout and Account Deletion](/logout-and-account-deletion) |
+| Refer and earn | [Refer & Earn](/refer-earn) |
+| Help and support | [Support and Chat](/website-support-and-chat) |
+
+## Editing details
+
+At `/profile/edit` the customer can change their first name, last name, email and WhatsApp updates.
+
+### Changing the phone number
+
+The phone number can now be changed. An OTP is sent to the **new** number and must be entered before the change is saved. The number is still what the customer logs in with.
+
+### Verifying email
+
+A 6-digit code is sent to the email address. It can be sent again after 30 seconds. See [Email Verification](/email-verification).
 
 <Callout kind="info">
-
-The phone number is locked on the My Profile screen and must not be editable. Use the phone number as the primary login identifier and keep it consistent across Website, Admin Panel, and Customer App.
-
+Verifying an email does not make it a login method. Phone and OTP is the only way to sign in.
 </Callout>
 
-## Step-by-step user flow
+## How it is implemented
 
-<Steps>
-  <Step title="Open the My Profile screen" icon="user" title-type="p">
+- Details are saved with `PATCH /user/updateCustomerInfo`.
+- Most account actions go through one website route, `/api/me/...`. It only allows a fixed list of backend calls and adds the login token on the server.
+- Screens are in `components/v4/account/`.
 
-  - Click the **Profile** icon in the website header.
-  - Navigate to the **My Profile** screen.
+## For testers
 
-  </Step>
-
-  <Step title="View current profile details" icon="eye" title-type="p">
-
-  - See the user's **First Name**, **Last Name**, **Email**, and **Phone number**.
-  - Display the phone number in a **read-only** state.
-
-  </Step>
-
-  <Step title="Edit allowed fields" icon="edit" title-type="p">
-
-  - Allow the user to update **First Name**, **Last Name**, and **Email**.
-  - Do not allow any edit interaction on the **Phone number** field (no cursor focus, no keyboard input).
-
-  </Step>
-
-  <Step title="Save changes" icon="check-circle" title-type="p">
-
-  - When the user clicks **Save**, persist the edited **Name** and **Email** to the customer profile.
-  - After a successful save, show the updated details on the My Profile screen.
-
-  </Step>
-</Steps>
-
-<Callout kind="tip">
-
-For a smoother UX, keep the **Save** button disabled until at least one editable field changes and basic validation (for example, email format) passes.
-
-</Callout>
-
-## Verifying your email
-
-Customers can verify their email address with a one-time code sent to their inbox. The same capability exists in the Customer App, and verification state is shared across both.
-
-<Callout kind="info">
-
-This matters because email is a delivery channel, not just a profile field. The **inspection code** is sent by email as well as WhatsApp, and order notifications reach customers by email. An address with a typo fails silently — the customer only discovers it when they cannot produce an inspection code at the door.
-
-See [Email Verification](/email-verification) for the full flow.
-
-</Callout>
-
-<Callout kind="alert">
-
-**Email OTP is not a login method.** Phone plus OTP remains the only way to sign in, and the phone number stays the account's primary identifier. Verifying an email changes neither.
-
-</Callout>
-
-Because email is editable on this screen, editing and verification interact. Whether saving a new address clears an existing verified flag is **not yet confirmed** — see the open questions on the Email Verification page. If it does not, a profile can show a verified badge against an address that was never confirmed.
-
-## System logic and data flow
-
-Edits made on the My Profile screen update the core customer profile and stay consistent across surfaces.
-
-- Store updated **First Name**, **Last Name**, and **Email** in the **customer profile table**.
-- Keep the **Phone number** locked to protect login integrity and prevent accidental mismatches.
-- Ensure changes sync across:
-  - **Cashkr Website** (My Profile and any other user-facing display)
-  - **Admin Panel** customer records (orders and leads sections)
-  - **Customer App** profile views
-- Keep **email verification state** on the same customer record, so the Website and Customer App agree on whether an address is verified.
-
-<Callout kind="info">
-
-Treat profile data as a single source of truth. Any change made on the My Profile screen must be reflected in the Admin Panel and Customer App views that show customer identity details.
-
-</Callout>
-
-<Callout kind="tip">
-
-When implementing sync, prefer event-based or queued updates over direct cross-system writes to reduce coupling and make failures easier to monitor.
-
-</Callout>
-
-## Developer and tester notes
-
-**For developers**
-
-- Persist profile edits:
-  - Save **First Name**, **Last Name**, and **Email** to the **user profile table**.
-  - Use the same data source for Website, Admin Panel, and Customer App to avoid divergence.
-- Lock phone number:
-  - Make the **Phone number** field read-only on the **front-end** (no editing UI).
-  - Enforce immutability on the **back-end** so API calls cannot modify the phone number.
-- Handle email verification:
-  - Store verification state against the customer record, not per surface.
-  - Decide and document whether saving a changed email clears the verified flag, and enforce it server-side.
-- Handle sensitive data:
-  - Encrypt sensitive information such as **Email** at rest.
-  - Apply appropriate access controls so only authorized services can read decrypted values.
-
-**For testers**
-
-- Verify editable fields:
-  - Change **First Name** and **Last Name**, save, and confirm updates on the **My Profile** screen.
-  - Change **Email**, save, and confirm the new email appears on the **My Profile** screen.
-- Check email verification:
-  - Verify an email on the Website and confirm the Customer App shows it as verified without repeating the flow.
-  - Change the email after verifying and confirm the verified state behaves as specified rather than persisting silently.
-- Check cross-system consistency:
-  - Confirm updated **Name** and **Email** appear correctly in the **Admin Panel** (customer record, orders, and leads).
-  - Confirm the same updates appear in the **Customer App** profile views.
-- Confirm phone number lock:
-  - Ensure the **Phone number** field cannot be edited on the UI (no cursor, no keyboard input, no edit icon).
-  - Attempt to change the phone number via any available flows and verify that the back-end rejects such changes.
-
-## Screenshot
-
-<Image src="https://cdn.eniston.com/bases/782a0d78-0c46-4953-a206-43d859847fed/attachments/mceclip0_1750930435.png" alt="My Profile screen on the Cashkr Website showing basic user information" width="1600" height="778" />
+- Change the name and check it in the Customer App and Admin Panel.
+- Change the phone number, log out, and log in with the new one.
+- Verify an email on the website and confirm the Customer App shows it as verified.

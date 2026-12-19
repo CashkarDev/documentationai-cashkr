@@ -1,115 +1,67 @@
 ---
 title: Track Orders
-description: View and manage your Cashkr website orders with real-time status tracking, rescheduling options, and Call Agent support.
+description: Order list, order detail, live tracking, reschedule, cancel, revised price, invoice and review on the Cashkr website.
 ---
 
-## What the Track Orders page shows
-
-Track Orders displays all orders placed by the logged-in customer and keeps their statuses updated in real time.
-
-Customers see each order with its current status:
-
-- **Generated**
-- **In Progress**
-- **Completed**
-- **Failed**
-
-## Step-by-step user flow
-
-<Steps>
-  <Step title="Open the Orders page" icon="folder" title-type="p">
-
-  - From the **Profile** section, click **Orders** to open your full order list.
-  - Or click **Track Order** from the main navigation bar to go directly to the Orders page.
-
-  </Step>
-
-  <Step title="Review your order list and statuses" icon="list-ordered" title-type="p">
-
-  - View all past and current orders for the logged-in customer.
-  - Check the **status** of each order: **Generated**, **In Progress**, **Completed**, or **Failed**.
-  - Use the list to confirm that statuses update as actions happen in the Vendor App and Admin Panel.
-
-  </Step>
-
-  <Step title="Open order details" icon="folder" title-type="p">
-
-  - Click the **Details** button on any order row to open the order details view.
-  - Review full order information, including pickup, vendor assignment (when available), and action buttons such as **Reschedule** or **Call Agent**.
-
-  </Step>
-
-  <Step title="Reschedule when status is Generated" icon="edit" title-type="p">
-
-  - When an order status is **Generated** and no vendor is assigned, a **Reschedule** button appears in the order details.
-  - Click **Reschedule** to choose a new pickup **date** and **time**, then confirm the change.
-  - After rescheduling, the new schedule appears in the order details and is reflected in connected systems.
-
-  </Step>
-
-  <Step title="Call an agent after vendor assignment" icon="phone" title-type="p">
-
-  - When an order is assigned to a vendor, a **Call Agent** button appears in the order details.
-  - Click **Call Agent** to contact a Cashkr agent for help or questions about the order.
-
-  </Step>
-</Steps>
-
 <Callout kind="info">
-
-- Allow **rescheduling only while the status is Generated** and **no vendor is assigned**.
-- Show **Call Agent** **only after** a vendor is assigned to the order.
-- Keep order statuses in sync in real time between the **Website**, **Vendor App**, **Customer App**, and **Admin Panel**.
-
+Order detail pages, live tracking, cancelling, revised price and the new reschedule rule are on **stage** as of 19 December 2026. On the live site, the orders list shows details in place and Reschedule appears only while the order is Generated.
 </Callout>
 
-## System logic
+## Order stages
 
-- Track Orders shows **order history per user**; each logged-in customer only sees their own orders.
-- Status values must remain consistent across Website, Vendor App, Customer App, and Admin Panel.
-- Rescheduling updates the pickup date and time for the order everywhere it appears.
+```mermaid
+flowchart LR
+  A[Booked] --> B[Cashboy assigned]
+  B --> C[Out for pickup]
+  C --> D[Inspection]
+  D --> E[Completed and paid]
+  D --> F[Revised price]
+  F -->|Accept| E
+  F -->|Decline| G[Cancelled]
+```
 
-<Callout kind="tip">
+## Order list
 
-Use a single source of truth for order status and schedule so that changes from the Admin Panel or Vendor App immediately reflect on the Website and Customer App.
+`/profile/orders` has tabs for All, Active, Completed and Cancelled. Active orders show the **inspection PIN**, which the customer shares at pickup.
 
-</Callout>
+## What a customer can do
 
-## Connections
+| Action | When it is allowed |
+| --- | --- |
+| Reschedule | Booked, reserved, or assigned but not yet on the way, until **1 hour before the slot** |
+| Cancel | Until the Cashboy is out for pickup. After that, through support |
+| Correct the address | Only before anyone is assigned. The pincode cannot change |
+| Change payout method | Until the order is closed. Not for gift card orders |
+| Accept or decline a revised price | When the partner sends one. Declining cancels the pickup |
+| Download the invoice | After completion. All invoices can be downloaded as one PDF |
+| Review | After completion |
 
-- **Vendor App**  
-  Uses the same order data for live status, so changes in the Vendor App update statuses on the Website.
+**Reschedule** offers the next 7 days with the same three slots as checkout.
 
-- **Admin Panel**  
-  Admins can contact the customer, reschedule pickups, reassign vendors, and cancel orders. All actions taken in the Admin Panel update the order status and schedule shown on the Website and in the Customer App.
+**Cancel** asks for one of 8 reasons. "Other" needs a short note of 3 to 200 characters.
 
-- **Customer App**  
-  Actions and updates on the Website (such as rescheduling) reflect in the Customer App, and vice versa, through the shared backend.
+**Review:** 1 to 3 stars needs at least 10 characters. 4 or 5 stars opens the App Store or Play Store afterwards.
 
-## Developer and tester notes
+## Live tracking
 
-**For developers**
+`/profile/orders/{id}/track` shows the Cashboy on a map once they are on the way. Location, pickup status and revised prices arrive live over a socket connection. The revised price is also checked every 15 seconds in case the connection drops.
 
-- Keep **order statuses** (`Generated`, `In Progress`, `Completed`, `Failed`) updated dynamically for the logged-in customer.
-- Implement logic to allow **rescheduling only while the status is Generated and before vendor assignment**.
-- Show the **Call Agent** button only when a **vendor is assigned** to the order.
-- Ensure **real-time status sync** with the **Vendor App**, **Customer App**, and **Admin Panel**.
-- Update the **order schedule** (date and time) consistently across all systems when a reschedule occurs.
+## How it is implemented
 
-**For testers**
+| Feature | Website | Backend |
+| --- | --- | --- |
+| List | `/api/orders` | `GET /customer/orders` |
+| Detail | `components/v4/account/OrderView.tsx` | `GET /customer/orders/{id}` |
+| Tracking | `/api/orders/{id}/tracking`, `usePickupTracking.ts` | `GET /orders/{id}/tracking`, socket |
+| Reschedule | `lib/reschedule.ts`, `/api/orders/reschedule` | `PUT /order/reschedule` |
+| Invoice | `/api/invoice/{lead}` | Invoice service |
+| Review | `components/review/` | `/reviews/eligibility`, `/reviews/customer` |
 
-- Verify that **order status updates** (for example, `Generated → In Progress → Completed` or `Failed`) stay in sync between the Website and Admin Panel.
-- Confirm that **reschedule functionality** is available **only** when the status is **Generated** and **no vendor is assigned**.
-- Confirm that the **Vendor App** and **Customer App** receive live updates when an order status or schedule changes.
-- Check that the **Call Agent** button is:
-  - **Hidden** when no vendor is assigned.
-  - **Visible** only when a vendor is assigned to the order.
-- Validate that every order activity (status changes, reschedules, cancellations, vendor reassignments) appears correctly in the **activity timeline** for the order in the Admin Panel.
+The website decides only whether to show the Reschedule button. The backend makes the final decision.
 
-## Screenshots
+## For testers
 
-<Image src="https://cdn.eniston.com/bases/782a0d78-0c46-4953-a206-43d859847fed/attachments/mceclip1_1750933649.png" width="1600" height="796" alt="Orders list in Cashkr website showing multiple orders with statuses and action buttons" />
-
-**Order details**
-
-<Image src="https://cdn.eniston.com/bases/782a0d78-0c46-4953-a206-43d859847fed/attachments/mceclip0_1750933638.png" width="1600" height="801" alt="Order details view in Cashkr website with reschedule and Call Agent options" />
+- Reschedule 2 hours before the slot (allowed) and 30 minutes before (not allowed).
+- Send a revised price from the Vendor App and accept it, then repeat and decline.
+- Try to cancel after the Cashboy has set off.
+- Check that the website, Customer App and Admin Panel show the same stage.
