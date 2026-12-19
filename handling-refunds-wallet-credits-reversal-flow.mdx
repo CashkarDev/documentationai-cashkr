@@ -7,9 +7,17 @@ description: Standard operating procedure for handling vendor wallet refunds, cr
 
 Handle refunds in a consistent way across Finance, Ops, CX, Vendor Ops, and Business Development so that balances stay accurate, fraud is prevented, and every decision is auditable.
 
+<Callout kind="alert">
+
+**The Vendor App has no money wallet (December 2026).** Vendors pay customers directly with their own money, so a customer payment is not debited from a Cashkr balance. The only vendor balance in the app is **credits**.
+
+Use the **wallet refund** steps on this page only for an internal Finance case that really has a wallet entry. For everything else, use **credit reversal**. To add or deduct credits, see [Fines](/fines).
+
+</Callout>
+
 This SOP covers:
 
-- Vendor wallet refunds
+- Vendor wallet refunds (internal Finance cases only)
 - Vendor credit reversals
 - Rare customer refunds linked to misrouted payments
 
@@ -21,7 +29,7 @@ It defines when refunds are allowed, who can approve them, exact Admin Panel act
 
 <Tab title="Vendor wallet refunds" icon="wallet">
 
-Vendor wallet refunds apply when vendors paid customers from their wallet but the order is later reversed or corrected and the vendor balance must be restored.
+Vendor wallet refunds apply only when Finance has a wallet entry for the vendor that must be restored. Payments a vendor made directly to a customer by cash, UPI or bank transfer do not create one.
 
 Typical cases:
 
@@ -242,7 +250,7 @@ Restore the required number of credits.
 
 Path:
 
-- `Vendor → Credit Management → Add Credits`
+- `Vendors → Money → Vendor Fines`, operation type **Add Credits**. See [Fines](/fines).
 
 Fields:
 
@@ -396,8 +404,8 @@ If any of these notes or evidences are missing, the refund is treated as invalid
 
 **One-page quick summary**
 
-- **Wallet refund** = Vendor wallet balance returned  
-  Used when vendor overpaid or a reversal is approved.
+- **Wallet refund** = Internal Finance cases only  
+  The Vendor App has no money wallet.
 
 - **Credit refund** = Commission or unlock credits returned  
   Used when the vendor is not at fault.

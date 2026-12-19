@@ -25,7 +25,7 @@ Every customer sale is one `MasterLeads` row. It carries three price columns. Al
 flowchart TD
   A["Customer answers condition questions<br/>POST /api/v1/evaluateDevice"] --> B["Quote = base price − deductions<br/>(BuyBack bonus shown separately)"]
   B --> C["Lead created (New / Initiated)<br/>deviceGeneratedPrice = quote"]
-  C --> D{"Quote older than 7 days?"}
+  C --> D{"Quote older than 3 days?"}
   D -- yes --> E["Cart re-price<br/>deviceGeneratedPrice = new quote"]
   D -- no --> F
   E --> F["Order placed (Generated / OrderGenerated)<br/>deviceGeneratedPrice = quote + influencer bonus + referral bonus<br/>BuyBack bonus snapshot stored separately<br/>couponId stored (amount not copied)"]
@@ -53,7 +53,7 @@ flowchart TD
 
   <Step title="2. Lead and order placement (deviceGeneratedPrice)" icon="file-plus" title-type="p">
     - `POST /api/v1/lead` saves the chosen quote as `deviceGeneratedPrice` and stamps the vendor credit cost (`creditPoints`) and `tier`.
-    - A quote is valid for **7 days** (`QUOTE_VALIDITY_DAYS`). After that, placing the order returns **410** until the customer re-prices it from the cart. Re-pricing works for Mobile, Tablet, Mac, Camera, Headphone, Console and Watch only, not Laptop, Desktop, Drone, TV or AC.
+    - A quote is valid for **3 days** (`QUOTE_VALIDITY_DAYS`, changed from 7 on 10 Dec 2026; on stage as of 19 Dec 2026, so check production before relying on it). After that, placing the order returns **410** until the customer re-prices it from the cart. Re-pricing works for Mobile, Tablet, Mac, Camera, Headphone, Console and Watch only, not Laptop, Desktop, Drone, TV or AC.
     - `POST /api/v1/lead/:id` places the order. In one update it rewrites `deviceGeneratedPrice = quote + influencer bonus + referral (referee) bonus`, stores the BuyBack bonus snapshot in `buybackBonusAmount` / `buybackBonusCampaignId`, and links the coupon through `couponId`.
   </Step>
 
@@ -187,4 +187,3 @@ Most readers use a fallback: **Final if it exists, else Requote, else Generated*
 - [BuyBack Bonus Campaigns](/backend/modules/buyback-bonus-campaigns)
 - [Coupon](/backend/modules/coupon)
 - [Gift Cards](/backend/modules/gift-cards)
-

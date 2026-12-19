@@ -19,7 +19,7 @@ You use this module to align all teams on how orders move from creation to succe
 Key outcomes:
 
 - Faster pickups and fewer delays
-- Accurate vendor assignment based on coverage, wallet, credits, and performance
+- Accurate vendor assignment based on coverage, credits, and performance
 - Higher order completion and lower cancellation rates
 - Clear ownership across CX, Ops, Vendor Ops, and BD
 
@@ -115,7 +115,7 @@ The system selects a vendor based on:
 
 - Pincode match with the order address
 - Device type support (phone, tablet, laptop, Mac)
-- Vendor wallet and credits balance
+- Vendor credits balance
 - Vendor SLA score and performance
 - Distance and current availability
 - Past performance and reliability
@@ -157,7 +157,7 @@ Use manual assignment when:
 <Step title="Review eligible vendors" icon="bar-chart">
 
 - View the list of eligible vendors.
-- Check each vendor’s SLA score, credits, wallet balance, and device coverage.
+- Check each vendor’s SLA score, credits, and device coverage.
 
 </Step>
 
@@ -180,8 +180,7 @@ A vendor must meet specific conditions before unlocking and accepting an order.
 
 Before accepting an order, the vendor must:
 
-- Maintain the minimum wallet balance needed to pay the customer
-- Have sufficient credits to unlock the order
+- Have sufficient credits to accept the order
 - Cover the requested device type (phone, laptop, tablet, Mac, and so on)
 - Be within the serviceable area range for the customer address
 
@@ -193,7 +192,7 @@ Only when all conditions are satisfied:
 
 <Callout kind="info">
 
-If a vendor fails unlock conditions due to wallet or credits, treat it as a supply or readiness issue and coordinate with Vendor Ops and BD as needed.
+The Vendor App has no money wallet and does not check if the vendor has enough money. Vendors pay customers directly with their own money. If a vendor cannot accept an order because of low credits, the app asks them to top up.
 
 </Callout>
 
@@ -216,8 +215,8 @@ Trigger reassignment when any of these apply:
 - **Vendor violates behaviour rules**
   - CX reports misbehaviour or policy violation
   - Ops must reassign immediately and flag the vendor
-- **Vendor lacks wallet or credits**
-  - Vendor does not have enough balance or credits to continue
+- **Vendor cannot pay the customer**
+  - Vendor does not have enough money ready for the pickup
   - Order must be moved to another eligible vendor
 
 <Callout kind="alert">
@@ -235,7 +234,7 @@ Use this standard flow whenever you reassign an order from one vendor to another
 <Step title="Check current vendor status" icon="info">
 
 - Review the current vendor’s activity and timeline on the order.
-- Confirm the actual reason for delay or failure (no call, unreachable, decline, behaviour issue, or low wallet or credits).
+- Confirm the actual reason for delay or failure (no call, unreachable, decline, behaviour issue, or not able to pay).
 
 </Step>
 
@@ -257,7 +256,7 @@ Use this standard flow whenever you reassign an order from one vendor to another
 
 - Choose the next best eligible vendor based on:
   - SLA score and performance
-  - Credits and wallet balance
+  - Credits balance
   - Device coverage and service area
 
 </Step>
@@ -376,7 +375,7 @@ The customer receives:
 
 - **Order created:** confirmation that the order is placed and under processing
 - **Vendor assigned:** once a vendor unlocks and accepts the order
-- **Vendor en route:** when the vendor taps `Start Trip` in the app
+- **Vendor en route:** when the vendor marks the order **Out for Pickup** in the app
 
 Clear and prompt communication builds trust and improves conversion to successful pickup.
 
@@ -385,7 +384,7 @@ Clear and prompt communication builds trust and improves conversion to successfu
 The vendor receives:
 
 - **New order available:** when the system or Ops routes an order to the vendor
-- **Unlock requirements:** wallet and credits conditions, device type, and other criteria
+- **Credits needed:** how many credits the order costs
 - **Customer details after unlock:** contact information and address after successful unlock
 - **Route navigation:** access to the route and location for pickup
 - **Payment process guidelines:** clear guidance on how to complete payment at pickup
@@ -402,9 +401,9 @@ Use this as a quick recap during training or daily stand-up.
 
 **Vendor assignment**
 
-- Default: system auto-assignment based on pincode, device, wallet, credits, SLA score, distance, and performance  
+- Default: system auto-assignment based on pincode, device, credits, SLA score, distance, and performance  
 - Manual: Ops or Vendor Ops assign when auto-assignment fails or special handling is required  
-- Vendor must have enough wallet balance and credits and must cover the device type  
+- Vendor must have enough credits and must cover the device type  
 - Vendor unlocks the order, becomes officially assigned, and notifications go out
 
 **Reassignment**
@@ -413,7 +412,7 @@ Use this as a quick recap during training or daily stand-up.
   - Unresponsive or not calling within SLA
   - Not available or not supporting device type
   - Violating SLA or behaviour rules
-  - Out of coverage or lacking wallet or credits
+  - Out of coverage or not able to pay the customer
 - Follow the reassignment procedure and always log internal notes
 
 **Team roles**

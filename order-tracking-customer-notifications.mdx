@@ -29,6 +29,12 @@ Transparent, consistent messaging at every stage of the order journey reduces cu
 
 Customers see the following main order stages in their tracking view.
 
+<Callout kind="info">
+
+The Customer App uses its own names for these: **Booked, On the way, Inspecting, New offer, Kept, Coming back, Paying, Paid, Cancelled**. See [Order Confirmation & Tracking](/order-confirmation-tracking).
+
+</Callout>
+
 <Steps>
 
 <Step title="Order Created" icon="check">
@@ -51,7 +57,7 @@ The vendor starts the trip and is on the way to the customer location.
 
 <Step title="Vendor Arrived" icon="check-circle">
 
-The pickup partner reaches the customer address.
+The pickup partner reaches the customer address. The customer gets a 4-digit inspection code by email or WhatsApp and reads it out to start the inspection.
 
 </Step>
 
@@ -63,13 +69,13 @@ The vendor inspects the device and evaluates its condition.
 
 <Step title="Final Price Generated" icon="bar-chart">
 
-The system or vendor generates the final price for the device.
+The vendor confirms the same price, or sends a new price that the customer must accept.
 
 </Step>
 
-<Step title="Payment Sent (OTP Generated)" icon="lock">
+<Step title="Payment" icon="wallet">
 
-The vendor initiates payment, and the customer receives an OTP to confirm.
+The vendor pays the customer directly by cash, UPI or bank transfer, or by Amazon gift card when it is offered. The customer checks the money and signs on the vendor's phone. There is no payment OTP.
 
 </Step>
 
@@ -114,10 +120,9 @@ Customers receive SMS, WhatsApp, and App notifications at key events.
 | ----------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------- |
 | Order Creation                      | Customer places order          | Your order has been created! Your vendor partner will contact you soon for pickup.      |
 | Vendor Assigned                     | Vendor unlocks order           | A pickup partner has been assigned. They will call you shortly to confirm timings.      |
-| Vendor En Route                     | Vendor taps `Start Trip`       | Your pickup partner is on the way.                                                      |
-| Vendor Arrival                      | Vendor taps `Arrived`          | Your pickup partner has arrived at your location.                                       |
+| Vendor En Route                     | Vendor marks Out for Pickup    | Your pickup partner is on the way.                                                      |
+| Vendor Arrival                      | Vendor slides `Arrived`        | Your pickup partner has arrived at your location.                                       |
 | Final Price Ready                   | Vendor completes inspection    | Final price for your device is ready. Please confirm to proceed with payment.           |
-| OTP Payment                         | Vendor initiates payment       | Your payment OTP is XXXXXX. Share it with the pickup partner to complete payment.       |
 | Payment Success / Order Completion  | Payment processed              | Payment successful! Thank you for selling your device on Cashkr.                        |
 | Order Failed / Customer Rejected    | Vendor selects failure option  | Your order could not be completed. No worries—create another order anytime.             |
 
@@ -130,7 +135,7 @@ Customers receive SMS, WhatsApp, and App notifications at key events.
 
 ### App order history
 
-- Customers go to **My Orders** in the app.
+- Customers go to the **Orders** tab in the app.
 - They see:
   - Live order status.
   - Vendor details and contact (after assignment).
@@ -203,8 +208,8 @@ Recommended script:
 
 Steps:
 
-- Check payment logs.
-- Verify the transaction status.
+- Check the payment method, amount and proof saved on the order.
+- Ask the vendor for the UTR if it was UPI or bank transfer.
 - Escalate to Finance if needed.
 
 Recommended script:
@@ -312,7 +317,8 @@ Keep the customer informed about any change or delay.
 
 <Expandable title="Customer wants live tracking">
 
-- Share the vendor’s contact number and ETA.
+- The Customer App has a live map on the order page once the Cashboy is on the way. On 19 December 2026 its backend routes were not on production yet, so do not promise it until they are.
+- Until then, share the vendor’s contact number and ETA.
 - Only share these details **after** the order is assigned to a vendor.
 
 </Expandable>
@@ -323,7 +329,7 @@ Keep the customer informed about any change or delay.
 
 ### Order flow
 
-Created → Assigned → En Route → Arrived → Inspection → Final Price → OTP Payment → Completed
+Created → Assigned → En Route → Arrived → Inspection → Final Price → Payment and signature → Completed
 
 ### Automatic notifications sent at
 
@@ -332,13 +338,12 @@ Created → Assigned → En Route → Arrived → Inspection → Final Price →
 - Vendor En Route.
 - Arrival.
 - Final Price.
-- OTP Payment.
 - Completion or Failure.
 
 ### CX should
 
 - Provide clear ETA and set expectations.
 - Coordinate with the vendor when there are delays or issues.
-- Assist customers with payment and OTP verification.
+- Assist customers with the inspection code and payment questions.
 - Proactively update customers when there is any delay or change.
 - Escalate to Vendor Ops, Finance, or Tech as per the rules above.

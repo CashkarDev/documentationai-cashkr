@@ -1,194 +1,130 @@
 ---
-title: Vendor Payment OTP & Confirmation Flow
-description: Train vendors and internal teams on the mandatory wallet to OTP to bank transfer payment flow, confirmation rules, and fraud zero-tolerance policy.
+title: Vendor Payment & Confirmation Flow
+description: How a vendor pays the customer at pickup by cash, UPI, bank transfer or Amazon gift card, what proof the app needs, and the rules for vendors and internal teams.
 ---
 
 ## Overview
 
-This training guide is for Cashkr vendors and internal Ops, CX, Finance, and Tech teams. All payments from vendors to customers happen only through the wallet to OTP verification to bank transfer flow; no other payment method is allowed.
+This guide is for Cashkr vendors and internal Ops, CX, Finance and Tech teams. It explains how the customer gets paid at pickup in the current Vendor App.
 
-<Callout kind="info">
+<Callout kind="alert">
 
-All vendor payments must follow this exact path: wallet to OTP verification to bank transfer. No UPI, no cash, no manual transfers.
+**There is no payment OTP and no money wallet in the Vendor App.** Older training described a wallet → OTP → bank transfer flow. The vendor pays the customer directly with their own money and records the payment in the app.
 
 </Callout>
 
+The only code the customer gives is the **4-digit inspection code**, before the inspection starts. It does not confirm a payment. See [Complete](/complete).
+
 ## When payment happens
 
-Vendor payments happen only after all of the following:
+The **Pay customer** step opens only after:
 
-- Vendor completes the device inspection.
-- The app calculates and shows the final price.
-- The customer agrees to the final price.
+1. The inspection code and the vendor's selfie are done.
+2. The device is inspected and the 6 side photos are added (not needed for requoted orders).
+3. The final price is confirmed. If a new price was sent, the customer must accept it first. See [Requote Order](/requote-order).
+4. Front and back photos of the customer's government ID are added.
 
-Only then does the payment module open and the vendor can tap **Pay Now**.
+## Payment methods
 
-## Payment OTP flow
+| Method | How the vendor pays | Proof in the app |
+| --- | --- | --- |
+| **Cash** | Hands over cash at pickup | Amount and customer signature |
+| **UPI** | Pays the customer's UPI ID or UPI number from their own UPI app | Payment screenshot |
+| **Bank transfer** | Transfers to the customer's bank account from their own banking app | Payment screenshot |
+| **Amazon gift card** | Cashkr issues the card after the order is finished | Issuer confirmation in the app |
 
-Use this step-by-step flow every time you make a payment to a customer.
+Amazon gift card shows only when it is offered for that order. If the customer already chose it while booking, it is pre-selected and the amount is fixed.
+
+## Payment steps
 
 <Steps>
 
-<Step title="Vendor taps Pay Now" icon="play-circle">
+<Step title="Enter the amount" icon="wallet">
 
-- The app shows the final payable amount.
-- The vendor reviews and confirms the payment details with the customer.
-
-</Step>
-
-<Step title="Customer receives OTP" icon="phone">
-
-- The system sends an OTP via SMS to the customer's registered mobile number.
-- The vendor asks the customer to read the OTP aloud before entering it in the app.
-
-Vendor must never guess the OTP or enter it without clear verbal confirmation from the customer.
+- The amount must be at least the customer price, including any BuyBack bonus shown.
+- A lower amount shows *"Amount too low — Pay at least ₹X."* A much higher amount asks for a check.
 
 </Step>
 
-<Step title="Vendor enters OTP in the app" icon="terminal">
+<Step title="Choose how to pay" icon="credit-card">
 
-- The vendor enters the OTP on the payment screen.
-- If the OTP is correct:
-  - Payment is processed automatically.
-  - Wallet balance is deducted.
-  - Customer receives an instant bank transfer.
-- If the OTP is incorrect:
-  - Payment fails.
-  - The app prompts to retry with the correct OTP.
+Pick Cash, UPI, Bank transfer, or Amazon gift card when offered. For UPI or bank, add the customer's details and read them back to the customer.
 
 </Step>
 
-<Step title="Payment confirmation" icon="check-circle">
+<Step title="Add IMEI and bill photo" icon="camera">
 
-- The app shows a **Payment Successful** screen.
-- A transaction ID is generated.
-- The customer receives:
-  - SMS confirmation of payment.
-  - Bank credit notification within seconds.
-- The vendor sees:
-  - Payment success screen on the app.
-  - Transaction entry in wallet or payment history.
+Enter the **IMEI or serial number** and take a **Bill photo**. If there is no bill, take a blank photo.
+
+</Step>
+
+<Step title="Pay the customer" icon="smartphone">
+
+- **Cash:** hand over the money and tap **I have paid ₹X in cash**.
+- **UPI ID:** **Pay with UPI** opens the UPI app with the amount filled in.
+- **UPI number:** use **Copy UPI number** and pay from the UPI app.
+- **Bank:** use **Copy bank details** and transfer from the banking app.
+
+</Step>
+
+<Step title="Add the payment screenshot (UPI or bank)" icon="image">
+
+It must show the **amount**, **date** and **UTR number**. If the UPI app shows pending, wait for the success screen. Do not pay twice.
+
+</Step>
+
+<Step title="Customer signs and order finishes" icon="check-circle">
+
+The customer checks that the money has arrived and signs on the phone. Then tap **Finish order** and collect the device.
 
 </Step>
 
 </Steps>
 
-## Customer communication script
-
-Use clear, simple language so customers know what to expect.
+## What to say to the customer
 
 **Before payment**
 
-"Please check the final amount. You will receive an OTP on your phone. Kindly read it out to me so I can complete the payment."
+"Please check the final amount. How would you like to be paid: cash, UPI or bank transfer?"
 
-**After payment success**
+**After payment**
 
-"The payment is completed. You should receive an SMS or bank message shortly. Please check once."
+"I have paid ₹[Amount]. Please check that you have received it. Then please sign here to confirm."
 
-## What happens in the system after OTP payment
+## Rules vendors must follow
 
-Internally, once OTP verification succeeds:
-
-1. The wallet to customer bank transfer is triggered.
-2. Payment logs and transaction details are stored.
-3. The order cannot move to Completed status until payment is successful.
-4. The vendor cannot re-initiate payment without approval.
-5. Any refund or reversal can only be processed through the Admin panel.
-
-## OTP not received: troubleshooting
-
-If the customer does not receive the OTP, check these common issues first:
-
-| Issue          | Possible cause                 | Solution                                            |
-| -------------- | ------------------------------ | --------------------------------------------------- |
-| OTP not coming | Network issue                  | Ask customer to move to an open area and wait 30 seconds. |
-| OTP delayed    | SMS provider delay             | Tap **Resend OTP** in the app.                     |
-| Phone on DND   | DND blocking transactional SMS | Ask customer to temporarily turn off DND.          |
-| Wrong number   | Customer using different SIM   | Confirm the registered number in the order details. |
-| SIM error      | SIM blocked or offline         | Ask customer to restart the phone and check the SIM. |
-
-If the OTP still does not arrive after these checks and resend attempts, the vendor must contact Vendor Support and must not use any offline or alternative payment method.
-
-## Important rules vendors must follow
-
-Follow these rules strictly for every payment.
-
-### Mandatory rules
-
-- Receive OTP on the customer's phone and confirm it verbally before entry.
-- Complete the payment before taking the device from the customer.
-- Show the **Payment Successful** screen to the customer.
-- Ensure the transaction appears in wallet or payment history.
-
-### Strictly prohibited actions
-
-- Paying the customer with cash.
-- Paying via UPI apps such as Google Pay or PhonePe.
-- Taking the OTP from anyone other than the customer.
-- Guessing the OTP or entering random digits.
-- Taking the device without successful payment in the app.
+- Pay the full amount shown in the app.
+- Pay only to the details the customer gives and confirms.
+- Pay before taking the device and before asking for the signature.
+- Choose the method that was really used, and upload the real screenshot of that payment.
+- Never ask the customer for money, a UPI PIN, a bank password or a banking OTP.
 
 <Callout kind="alert">
 
-Zero tolerance fraud example: If a vendor enters random OTP digits, the payment fails but the vendor still takes the device. Such an order is marked as fraud, and the vendor is blocked from the platform. Legal action, including a police complaint, is also possible.
+Taking a device without paying, or uploading a false or edited payment screenshot, is fraud. Follow the [Vendor Hold & Deactivation Process](/vendor-hold-deactivation-process).
 
 </Callout>
 
-## After payment: order completion flow
+## Payment problems
 
-After you see **Payment Successful**:
+| Problem | What to do |
+| --- | --- |
+| UPI app shows pending | Wait for the success screen. Do not pay again. |
+| Money sent but the customer cannot see it | Check the UTR with the bank or UPI app. Wait for the customer to confirm before signing. |
+| App closed after paying | Open the same order. If a UPI or bank payout was started, the app reopens the payment screen so the vendor does not pay twice. |
+| Wrong UPI or bank details used | Contact the bank or UPI app and Cashkr support with the UTR. |
+| Gift card still processing | Wait longer, or pay another way when the app offers it. |
 
-1. Collect the device from the customer.
-2. Tap **Mark as Completed** in the app.
-3. The order moves to Completed Orders.
-4. The transaction remains visible in Payment or Wallet history.
+## Notes for internal teams
 
-## Refund rules
-
-Refunds, reversals, or adjustments are managed centrally and never by vendors.
-
-Refunds:
-
-- Are processed only through the Admin panel.
-- Return wallet amounts and any credits used, if applicable.
-
-Refunds are processed when:
-
-- There is a customer price dispute validated by Ops.
-- A wrong payment was made and confirmed.
-- An order cancellation is approved by Ops.
-- A vendor failure is corrected through internal review.
-
-## Internal training notes for teams
-
-### Ops team
-
-- Ensure vendors always follow the OTP payment process.
-- Monitor payment disputes and escalations.
-- Handle cases where the registered number or OTP flow is incorrect.
-
-### CX team
-
-- Explain the OTP payment process to customers when needed.
-- Handle "payment not received" or "money not credited" complaints.
-- Verify transaction IDs and payment status in tools.
-
-### Finance team
-
-- Reconcile wallet debits with bank transfers.
-- Track reversals, chargebacks, and refunds.
-- Maintain accurate vendor wallet and ledger records.
-
-### Tech team
-
-- Maintain and monitor the OTP gateway and SMS integrations.
-- Track payment failure logs and OTP errors.
-- Investigate and fix SMS delivery or delay issues.
+- **Ops and CX:** for a "payment not received" complaint, check the payment method, amount and screenshot on the order, then match the UTR with the vendor.
+- **Finance:** vendor-to-customer payments do not pass through a vendor wallet in the app. Credits are separate. See [Understanding Vendor Credits](/understanding-vendor-credits-and-wallet-system).
+- **Tech:** a second customer code at the signature step is built but switched off. The signature alone finishes the order today.
 
 ## Quick summary
 
 <Callout kind="info">
 
-Inspect the device, show the final price, tap Pay Now, have the customer read out the OTP, enter the OTP, confirm Payment Successful, collect the device, then mark the order as Completed.
+Confirm the price, add the customer's ID, choose the payment method, pay, add the screenshot for UPI or bank, take the customer's signature, tap **Finish order**.
 
 </Callout>

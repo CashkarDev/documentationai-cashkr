@@ -74,11 +74,11 @@ Follow these steps in every pickup issue case, regardless of the scenario.
 - If **customer is available and agrees to base price**:
   
   - Guide vendor to proceed with normal flow:
-    - `Out for Pickup` → OTP verification → inspection → `Complete`.
+    - `Out for Pickup` → slide **Arrived** → 4-digit code and selfie → inspection → payment and signature → **Finish order**.
 
 - If **pickup time or availability is the issue**:
   
-  - Use **Reschedule** from `In Progress` in Vendor App if vendor and customer agree on a new slot.  
+  - Use **Reschedule** in the Vendor App if vendor and customer agree on a new slot. It also works after Out for Pickup and Arrived.  
   - If Vendor App cannot support requested change, add **Admin Panel notes** and **escalate to Ops**.
 
 - If **condition-based price change is needed after inspection**:
@@ -87,7 +87,7 @@ Follow these steps in every pickup issue case, regardless of the scenario.
     - Status is `Out for Pickup` or `Inspection Started`.
     - Vendor has completed inspection with customer present.
     - OTP is verified.  
-  - Ask vendor to use **`Requote`**.  
+  - Ask vendor to use **`Requote`** and send the new price. The customer accepts or refuses it on their side.  
   - If customer accepts revised price: vendor should **Complete** the order.  
   - If customer rejects: vendor should use **`Fail After Requote`** with correct reason.
 
@@ -119,7 +119,7 @@ Follow these steps in every pickup issue case, regardless of the scenario.
 
 - Ask vendor to take the correct in-app action:
   
-  - `Reschedule` for slot changes from `In Progress`.  
+  - `Reschedule` for slot changes.  
   - `Requote` followed by `Complete` or `Fail After Requote` for price changes.  
   - `Fail` if pickup is not possible and no Requote was needed.
 
@@ -177,8 +177,8 @@ Customer is unreachable, not at home, or delayed beyond slot window while order 
   - If customer says they will come within a **reasonable wait time** and vendor agrees:  
     - Ask vendor to wait and update disposition in Vendor App appropriately.  
   - If customer will not be available today:
-    - Use **Reschedule** from `In Progress` if pickup is not yet `Out for Pickup` and vendor app allows it.  
-    - If already `Out for Pickup` and vendor cannot reschedule:
+    - Use **Reschedule** in the Vendor App. It is available before and after `Out for Pickup`.  
+    - If the customer does not want another visit:
       - Suggest vendor mark **`Fail`** with correct reason after reasonable attempts.  
       - Add Admin Panel notes and escalate to Ops if multiple fails are happening for the same customer.
 
@@ -208,12 +208,12 @@ Customer agrees to sell but wants a different time or date and order is already 
 
 - If status is `Out for Pickup` or vendor is already on-site:
   
-  - If vendor and customer agree on a same-day window that vendor can manage:
-    - Vendor can try **Reschedule** if allowed; else contact Ops to adjust routing and add Admin Panel notes.
-  - If customer wants another day:
+  - If vendor and customer agree on a new day or time:
+    - Vendor uses **Reschedule** on the order. On the next visit the customer gets a new code.
+  - If no new time can be agreed:
     - Vendor should not hold the order indefinitely.  
     - Either:
-      - Use **Reschedule** from the `In Progress` screen (if still applicable), or  
+      - Contact Ops to adjust routing and add Admin Panel notes, or  
       - Mark **`Fail`** with correct reason and let customer place a fresh order later, based on internal policy.
 
 **Proofs to collect**
@@ -302,17 +302,18 @@ Customer says OTP not received, OTP is invalid, or vendor cannot proceed with in
 
 - Confirm:
   
-  - Correct phone number on order.  
-  - Whether customer has network coverage and SMS enabled.  
-  - Whether vendor is triggering OTP from the correct screen as per [`Out for Pickup or Fail`](/out-for-pickup-or-fail).
+  - Correct email and WhatsApp number on order. The 4-digit code is sent by email or WhatsApp.  
+  - Whether customer has network coverage.  
+  - Whether vendor has slid **Arrived**, as per [`Complete`](/complete#start-the-inspection). The code is sent at that point.
 
 - For **OTP not received**:
   
   - Ask customer to:
     - Check network, toggle airplane mode, and wait a minute.  
-    - Check SMS inbox and spam folder.  
+    - Check WhatsApp, email inbox and spam folder.  
   - If still not received:
-    - Ask vendor to try sending again after some time, within allowed limits.  
+    - Ask vendor to resend the code after 60 seconds.  
+    - If no more codes can be sent, the customer can see the code on the order in the Cashkr app.  
     - If system still fails, log detailed notes and **escalate to Tech**.
 
 - For **OTP invalid or expired**:
@@ -324,7 +325,7 @@ Customer says OTP not received, OTP is invalid, or vendor cannot proceed with in
 
 <Callout kind="alert">
 
-Never suggest bypassing OTP or completing inspection/payment without proper OTP verification. OTP is mandatory for security and customer consent.
+Never suggest bypassing the inspection code. It is needed before the inspection starts. There is no separate payment OTP: the customer confirms the payment by signing in the Vendor App.
 
 </Callout>
 
@@ -478,8 +479,8 @@ Use these scripts during calls or chats. The left tab is the official English ve
 
 **If OTP or inspection issue**
 
-- "To protect your account, we always use an OTP before inspection and completion."  
-- "Can you confirm the last 4 digits of your phone number where you should receive the OTP?"  
+- "For your safety, we always use a 4-digit code before the inspection starts. It is sent by email or WhatsApp."  
+- "Can you confirm the last 4 digits of your WhatsApp number and your email address?"  
 - "I will ask our partner to resend the OTP. Once you receive it, please read it out exactly as it appears in the message."  
 - "If you still do not receive the OTP, I will log this as a technical issue and have our team review it."
 
@@ -542,9 +543,9 @@ Use these scripts during calls or chats. The left tab is the official English ve
 
 **If OTP or inspection issue**
 
-- "Security ke liye hum hamesha OTP use karte hain, tabhi inspection aur payment aage badhta hai."  
-- "Aap mujhe woh number confirm kar do jiske upar OTP aana chahiye, last 4 digits bata do."  
-- "Main partner ko bolta hoon OTP dobara send kare. Jab SMS aaye, please jaisa likha hai waisa hi OTP batana."  
+- "Security ke liye inspection se pehle 4-digit code lagta hai. Code email ya WhatsApp par aata hai."  
+- "Aap apne WhatsApp number ke last 4 digits aur email confirm kar do."  
+- "Main partner ko bolta hoon code dobara send kare. Jab message aaye, please jaisa likha hai waisa hi code batana."  
 - "Agar fir bhi OTP nahi aa raha ya error aa raha hai, to main isko technical issue ke jaise note karke hamari Tech team ko forward karunga."
 
 **If customer wants to cancel**
@@ -580,7 +581,7 @@ Use this as a quick reference to decide when and where to escalate after you hav
 Escalate to Ops when:
 
 - Multiple **failed pickups** for the same order or customer.  
-- **Reschedule** is needed but Vendor App or routing constraints make it complex.  
+- **Reschedule** is needed but routing constraints make it complex.  
 - Repeated **address or access issues** for the same society, pincode, or partner.  
 - Vendor capacity or coverage problems are impacting SLAs.
 
@@ -628,7 +629,7 @@ What to include:
 
 <Callout kind="alert">
 
-- Do **not** ask vendors to complete pickups without OTP or inspection.  
+- Do **not** ask vendors to complete pickups without the customer's code or inspection.  
 - Do **not** promise fixed prices or overrides outside the pricing and `Requote` system.  
 - Do **not** force customers to sell; if they refuse, use the correct `Fail` or `Fail After Requote` path.  
 - Do **not** change notes later to hide genuine issues; always record what actually happened.  

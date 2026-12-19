@@ -94,19 +94,19 @@ Use this same flow for almost every inbound ticket or call. Move through it quic
 <Callout kind="alert">
 
 **Never bypass OTP anywhere in the flow.**  
-For login, lead verification, or **vendor payment OTP**, you must follow the documented OTP steps. No manual adjustments, no cash/UPI workarounds.
+For login and for the 4-digit **inspection code** at pickup, you must follow the documented steps. There is no payment OTP: the vendor pays the customer by cash, UPI or bank transfer, and the customer signs to confirm.
 
 </Callout>
 
 <Callout kind="info">
 
-**Reschedule gating:** Users can only reschedule a pickup when the order status is **Generated** and no vendor is assigned. After vendor assignment, the reschedule option disappears and you must follow escalation rules.
+**Reschedule gating (Customer App):** Users can reschedule while the order shows as **Booked**, including after a Cashboy is assigned but has not left yet. Once the Cashboy is on the way, the option disappears and you must follow escalation rules. The server makes the final decision. On the live website, Reschedule still shows only while the order is **Generated**.
 
 </Callout>
 
 <Callout kind="tip">
 
-**Account deletion:** The Customer App only starts deletion. Actual deletion and anonymization happen on the website with phone + OTP verification.
+**Account deletion:** Customers can delete their account fully **inside the Customer App** with a one-time code, or on the website with phone + OTP. An open order blocks deletion in the app.
 
 </Callout>
 
@@ -119,7 +119,7 @@ Refer to:
 - Order tracking: [Track Orders](/track-orders) and [Order Confirmation and Tracking](/order-confirmation-tracking)
 - Payment details: [Payment](/payment) and [Payment Method](/payment-method)
 - Pickup stage issues: [Out for Pickup or Fail](/out-for-pickup-or-fail) and [Handling Customer Issues During Pickup](/handling-customer-issues-during-pickup)
-- Vendor payment OTP: [Vendor Payment OTP and Confirmation Flow](/vendor-payment-otp-confirmation-flow)
+- Vendor payment: [Vendor Payment and Confirmation Flow](/vendor-payment-otp-confirmation-flow)
 - Account deletion: [Delete Account](/delete-account) and [Logout and Account deletion](/logout-and-account-deletion)
 
 ---
@@ -340,8 +340,8 @@ Each card includes symptoms, checks, resolution, escalation rules, and ready-to-
   - Verify that:
     - Newly created order should show as **Generated**.
     - Status then flows: Generated → Assigned → Out for Pickup → In Progress → Completed / Failed.
-    - **Reschedule** is only available while **Generated** and **no vendor assigned**.
-    - **Call Agent** appears only after vendor is **Assigned**.
+    - **Reschedule** in the Customer App is available while the order shows as **Booked** (until the Cashboy is on the way).
+    - **Call** and **Chat** appear only after a Cashboy is assigned.
 
   **Resolution**
 
@@ -352,7 +352,7 @@ Each card includes symptoms, checks, resolution, escalation rules, and ready-to-
     - Inform user of the latest status as per Admin.
     - Ask them to restart the app or refresh the page.
   - If **Reschedule** or **Call Agent** not showing but Admin status matches gating rules:
-    - Explain the gating rule (for example, reschedule only before assignment).
+    - Explain the gating rule (for example, reschedule only before the Cashboy is on the way).
     - If still inconsistent, mark for escalation.
 
   **Escalate when**
@@ -377,9 +377,9 @@ Each card includes symptoms, checks, resolution, escalation rules, and ready-to-
 
       "I can see your order in our system with status Generated. Sometimes the app or website view takes a moment to refresh. Please log out and log back in, or refresh the Track Orders screen once. Make sure you are logged in with the same mobile number on which you placed this order."
 
-    - **When reschedule is not available because vendor is assigned:**
+    - **When reschedule is not available because the Cashboy is on the way:**
 
-      "Your order is already assigned to a pickup partner, so the reschedule option is disabled as per our process. If you need to change the timing now, I will record your request and share it with the operations team to see what can be arranged."
+      "Your pickup partner is already on the way, so the reschedule option is closed in the app. If you need to change the timing now, I will record your request and share it with the operations team to see what can be arranged."
 
     - **When status in app is behind Admin but you know the real status:**
 
@@ -395,9 +395,9 @@ Each card includes symptoms, checks, resolution, escalation rules, and ready-to-
 
       "System mein aapka order Generated status ke saath dikh raha hai. Kabhi-kabhi app ya website ko refresh hone mein thoda time lagta hai. Aap ek baar logout karke dubara login kijiye, ya Track Orders screen ko refresh kijiye. Dhyan rakhiye ki aap wahi mobile number se login ho jisse order place kiya tha."
 
-    - **When reschedule is not available because vendor is assigned:**
+    - **When reschedule is not available because the Cashboy is on the way:**
 
-      "Aapka order abhi pickup partner ko assign ho chuka hai, isliye process ke hisaab se reschedule option band ho jata hai. Agar aapko timing change karni hai, to main aapka request note karke operations team ko forward kar raha hoon, wo check karenge kya possible hai."
+      "Aapka pickup partner nikal chuka hai, isliye app mein reschedule option band ho jata hai. Agar aapko timing change karni hai, to main aapka request note karke operations team ko forward kar raha hoon, wo check karenge kya possible hai."
 
     - **When status in app is behind Admin but you know the real status:**
 
@@ -416,7 +416,7 @@ Each card includes symptoms, checks, resolution, escalation rules, and ready-to-
   - Customer says:
     - Agent came but cannot start inspection because OTP not working.
     - Did not receive email after order marked **Out for Pickup**.
-    - Vendor asking to skip OTP or take cash/UPI directly.
+    - Vendor asking to skip the code, paying less than the app price, or asking the customer for money.
     - Confusion or dispute about price at pickup.
 
   **What to check**
@@ -438,23 +438,24 @@ Each card includes symptoms, checks, resolution, escalation rules, and ready-to-
 
   <Callout kind="alert">
 
-  At pickup, vendor must not bypass lead OTP or change agreed prices outside approved flows. Any request to skip OTP or take cash/UPI directly is a compliance risk and must be escalated.
+  At pickup, vendor must not bypass lead OTP or change agreed prices outside approved flows. Any request to skip the code, pay less than the app price, or deal outside the order is a compliance risk and must be escalated. Being paid in cash or by UPI is normal.
 
   </Callout>
 
   **Resolution**
 
   - For **lead OTP not received / invalid at doorstep**:
-    - Confirm the phone number on which OTP is expected.
-    - Ask customer to stay near good network and keep SMS/WhatsApp accessible (depending on channel used for OTP/lead confirmation).
-    - If OTP expired, have vendor trigger resend from their app, then ask customer to read the latest OTP only.
+    - The 4-digit code is sent by **email or WhatsApp** when the vendor slides **Arrived**. Confirm the customer's email and WhatsApp number.
+    - Ask customer to stay near good network and check WhatsApp, email and spam.
+    - The vendor can resend the code after 60 seconds. Ask the customer to read the latest code only.
+    - If no more codes can be sent, the customer can see the code on the order in the Cashkr app.
   - For **email not received after Out for Pickup**:
     - Verify that Out for Pickup status is set.
     - Ask customer to check **spam/junk** and promotions folders.
     - If still missing, reassure them that order is active as per system and the agent will proceed as per schedule.
-  - For **vendor asking to skip OTP or take cash/UPI**:
-    - Clearly tell customer not to share OTP or money outside the official flow.
-    - Inform them that payment must follow Cashkr wallet and OTP-based confirmation only.
+  - For **vendor asking to skip the code, underpaying, or asking for money**:
+    - Tell the customer never to pay the vendor, and never to share a UPI PIN or banking OTP.
+    - Tell them to check that the full amount has arrived before they sign or hand over the device.
     - Capture vendor details and escalate to Vendor Ops / Compliance.
 
   **Escalate when**
@@ -463,8 +464,8 @@ Each card includes symptoms, checks, resolution, escalation rules, and ready-to-
   - Email or notification triggers fail consistently for many leads.
   - Any report of vendor:
 
-    - Asking to bypass OTP.
-    - Asking for cash or direct UPI instead of wallet → OTP → bank flow.
+    - Asking to bypass the inspection code.
+    - Paying less than the app price, or asking the customer for money.
     - Misbehaving or pressuring customer at pickup.
 
   Use [Handling Customer Issues During Pickup](/handling-customer-issues-during-pickup) to classify and escalate.
@@ -481,9 +482,9 @@ Each card includes symptoms, checks, resolution, escalation rules, and ready-to-
 
       "For your safety, the agent can start the inspection only after entering the correct OTP. I will request you to wait while the agent triggers a fresh OTP and then read out only the latest code you receive. Do not share this OTP with anyone else or on any other call."
 
-    - **When vendor asks to skip OTP or pay in cash/UPI:**
+    - **When vendor asks to skip the code, underpays, or asks for money:**
 
-      "As per Cashkr policy, your payment is processed only through our official flow. The vendor must complete OTP verification and follow wallet and bank transfer steps. Please do not hand over cash or pay via personal UPI. I am logging this and sharing it with our operations team right away."
+      "The vendor must enter your code before the inspection and pay you the full amount shown on your order. You never have to pay the vendor anything. Please check that the money has arrived before you sign or hand over the device. I am logging this and sharing it with our operations team right away."
 
     - **When Out for Pickup email not received but status is correct:**
 
@@ -499,9 +500,9 @@ Each card includes symptoms, checks, resolution, escalation rules, and ready-to-
 
       "Aapki safety ke liye agent sirf sahi OTP ke baad hi inspection start kar sakta hai. Main request karunga ki aap thodi der ruk jaiye, agent nayi OTP trigger karega, uske baad jo latest code aapko aaye wahi code unhe bataye. Ye OTP kisi aur ke saath share mat kijiye."
 
-    - **When vendor asks to skip OTP or pay in cash/UPI:**
+    - **When vendor asks to skip the code, underpays, or asks for money:**
 
-      "Cashkr ki policy ke hisaab se aapka payment sirf official process se hi hota hai. Vendor ko OTP verify karke wallet aur bank transfer steps follow karne hote hain. Aap cash ya personal UPI par payment mat kijiye. Main ye issue abhi operations team ko forward kar raha hoon."
+      "Vendor ko inspection se pehle aapka code enter karna hota hai aur order me jo poora amount dikh raha hai wahi dena hota hai. Aapko vendor ko koi paisa nahi dena hai. Sign karne ya device dene se pehle check kar lijiye ki paise aa gaye hain. Main ye issue abhi operations team ko forward kar raha hoon."
 
     - **When Out for Pickup email not received but status is correct:**
 
@@ -555,12 +556,12 @@ Each card includes symptoms, checks, resolution, escalation rules, and ready-to-
 
   - Payout is marked as completed in system but user has no credit in bank/UPI after the normal banking window.
   - Bank or UPI details appear corrupted or not syncing across Website, App, and Admin.
-  - Any mismatch between vendor payment OTP flow and customer-facing payout status.
+  - Any mismatch between the payment saved by the vendor and the customer-facing payout status.
 
   Also cross-check with:
 
   - [Return Flow and Payment Confirmation](/return-flow-payment-confirmation)
-  - [Vendor Payment OTP and Confirmation Flow](/vendor-payment-otp-confirmation-flow)
+  - [Vendor Payment and Confirmation Flow](/vendor-payment-otp-confirmation-flow)
 
   **User-facing scripts**
 
@@ -628,18 +629,19 @@ Each card includes symptoms, checks, resolution, escalation rules, and ready-to-
 
   **Key behaviors**
 
-  - Customer App **initiates** deletion but hands off to Website through email or deep link.
-  - Website handles actual deletion after **phone + OTP verification**.
+  - Customer App deletes the account **inside the app**: **Account → Privacy & data → Delete account**, pick a reason, enter the one-time code. There is no email or website step any more.
+  - An order in progress blocks deletion. The app shows "You have an order in progress" and sends no code.
+  - The Website has its own delete option with **phone + OTP verification**.
   - Once deletion completes, user cannot log in with that account and data is deleted/anonymized across systems.
   - Logout only clears the session token and redirects to home; it does not delete the account.
 
   **Resolution**
 
   - For **Customer App delete started but not finished**:
-    - Explain that actual deletion happens on the Website after OTP verification.
-    - Guide user to open the link sent via email or to open Website and use delete account option there.
-  - For **no mail app / deep link not opening**:
-    - Ask user to open the Website in a browser, log in with the same phone and use the Website delete option directly as per [Logout and Account deletion](/logout-and-account-deletion).
+    - Check for an open order first. It must be completed or cancelled before the account can be deleted.
+    - Ask the user to open **Account → Privacy & data → Delete account** again and enter the latest code.
+  - For **older app version that asks to send an email or open the website**:
+    - Ask the user to update the app, or to use the Website delete option as per [Logout and Account deletion](/logout-and-account-deletion).
   - For **OTP not received on Website during deletion**:
     - Handle similar to login OTP: check phone number, ask them to use resend, and wait for the SMS.
   - For **logout confusion**:
@@ -647,7 +649,7 @@ Each card includes symptoms, checks, resolution, escalation rules, and ready-to-
 
   **Escalate when**
 
-  - User has completed Website deletion flow (including OTP) but account still appears active and allows login.
+  - User has completed the deletion flow in the app or on the Website (including OTP) but account still appears active and allows login.
   - Deletion requests repeatedly fail due to backend errors or mismatched status across systems.
   - Any data retention or privacy concern beyond normal deletion behavior.
 
@@ -661,11 +663,11 @@ Each card includes symptoms, checks, resolution, escalation rules, and ready-to-
 
     - **When user started delete from app but account not deleted:**
 
-      "In the app we only start the delete process. Actual account deletion happens on our Website after we verify your phone with an OTP. You will need to open the link from your email or directly log in to our Website with the same number and follow the delete account option there."
+      "You can delete your account in the app itself. Please open Account, then Privacy and data, then Delete account, and enter the code we send to your number. If you have an order in progress, it has to be completed or cancelled first."
 
-    - **When deep link or email does not work:**
+    - **When the app is an old version:**
 
-      "If the mail app or link is not opening, you can open the Cashkr website in your browser, log in with your phone number, and then use the account deletion option from there. The Website will verify with OTP and then complete the deletion."
+      "Please update the Cashkr app and try again. You can also open the Cashkr website, log in with your phone number, and use the account deletion option there."
 
     - **When user only wants to log out:**
 
@@ -679,11 +681,11 @@ Each card includes symptoms, checks, resolution, escalation rules, and ready-to-
 
     - **When user started delete from app but account not deleted:**
 
-      "Customer App mein hum sirf delete process start karte hain. Actual account deletion hamari Website par hota hai, jahan phone number ke OTP se verify kara jata hai. Aapko email ka link open karna hoga ya directly browser mein Cashkr website par jaa kar same number se login karke delete account option follow karna hoga."
+      "Aap app ke andar hi apna account delete kar sakte hain. Account mein jaiye, phir Privacy and data, phir Delete account, aur aapke number par aaya code daaliye. Agar koi order chal raha hai, to pehle wo complete ya cancel hona chahiye."
 
-    - **When deep link or email does not work:**
+    - **When the app is an old version:**
 
-      "Agar mail app ya link open nahi ho raha, to aap browser mein Cashkr website khol ke phone number se login kijiye, phir wahan se account deletion option use kijiye. Website OTP se verify karegi aur fir deletion complete ho jayega."
+      "Aap Cashkr app update karke dobara try kijiye. Ya phir browser mein Cashkr website khol ke apne number se login kijiye aur wahan se account deletion option use kijiye."
 
     - **When user only wants to log out:**
 

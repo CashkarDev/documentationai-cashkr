@@ -1,11 +1,11 @@
 ---
 title: Vendor Refund Dispute Resolution Script
-description: Call and chat script for Vendor Support to handle refund, credit reversal, and wallet adjustment disputes with correct checks, expectations, and escalations.
+description: Call and chat script for Vendor Support to handle credit reversal and credit purchase payment disputes with correct checks, expectations, and escalations.
 ---
 
 ## Purpose of this script
 
-Handle vendor disputes about refunds, credit reversals, or wallet adjustments in a consistent way, while staying within Cashkr policies and approval rules.
+Handle vendor disputes about credit reversals or credit purchase payments in a consistent way, while staying within Cashkr policies and approval rules.
 
 Use this script whenever a vendor says money or credits are missing, delayed, or wrongly deducted.
 
@@ -17,19 +17,30 @@ Use this script whenever a vendor says money or credits are missing, delayed, or
 
 </Callout>
 
+<Callout kind="info">
+
+The Vendor App has **credits only**. It has no money wallet. Vendors pay customers directly with their own money, so a customer payment is never debited from an app balance. The **Credits** tab page is titled **Wallet**, but it shows credits.
+
+</Callout>
+
 ## Quick classification: what type of dispute is this?
 
 Use this to quickly identify what the vendor is talking about before you go deep.
 
 - **Vendor credit reversal dispute**
   - Vendor says: *"Mere credits cut ho gaye, lead fail kiya tha, wapas nahi aaye"* or *"Unlock kiya, pickup nahi hua, credits refund karo."*
-  - You see credits deducted when order was unlocked.
-  - Vendor expects credits back after order is marked `To Be Failed` and verified.
+  - You see credits deducted when order was accepted.
+  - Vendor expects credits back after they fail the order and the team accepts the fail reason.
 
-- **Vendor wallet refund dispute**
-  - Vendor says: *"Mere wallet se paise kata, order cancel ho gaya, paisa nahi aaya"* or *"Wrong/duplicate payment ho gaya."*
-  - You see a wallet debit or payout issue in transaction history.
-  - Refund needs Ops/Finance approval as per approval matrix.
+- **Credit purchase payment dispute**
+  - Vendor says: *"Credits ke liye payment kiya, paise kat gaye, credits nahi aaye"* or *"Do baar payment ho gaya."*
+  - You see an online payment or a direct transfer for credits.
+  - Online payments add credits instantly. Direct transfers (₹20,000 or more) are checked by the team and can take up to 24 hours.
+  - A money refund needs Ops/Finance approval as per approval matrix.
+
+- **Customer payment problem**
+  - Vendor says: *"Customer ko galat UPI par paise bhej diye"* or *"Customer ko paise nahi mile."*
+  - This money went directly from the vendor to the customer. Check the proof on the order, then ask the vendor to contact their bank or UPI app with the UTR.
 
 - **Other / not eligible**
   - Order completed successfully and credits were used as intended.
@@ -38,7 +49,7 @@ Use this to quickly identify what the vendor is talking about before you go deep
 
 ## Before you respond: checklist
 
-Confirm the facts in the Admin Panel and transaction history **before** you commit anything on the call/chat.
+Confirm the facts in the Admin Panel and credit history **before** you commit anything on the call/chat.
 
 <Steps>
 
@@ -61,13 +72,13 @@ Confirm the facts in the Admin Panel and transaction history **before** you comm
 
 </Step>
 
-<Step title="Check wallet and payout history (for money disputes)" icon="wallet">
+<Step title="Check the credit purchase (for money disputes)" icon="wallet">
 
-- Open the **vendor wallet / transaction history**.
+- Open the vendor's **credit purchase payments**.
 - Confirm:
-  - Payment type (UPI, bank transfer, other).
-  - Debit/credit entries related to the order or disputed amount.
-  - Any **refund transactions** already processed or failed.
+  - Payment type (online or direct transfer), amount and UTR.
+  - Whether the credits were added, are pending, or the payment was rejected.
+  - Any **refund** already processed or failed.
 
 </Step>
 
@@ -84,7 +95,7 @@ Confirm the facts in the Admin Panel and transaction history **before** you comm
 
 - Tag the case mentally as:
   - **Credit reversal case**, or
-  - **Wallet refund case**, or
+  - **Credit purchase payment case**, or
   - **Not eligible / policy case**.
 - Once you are clear, move to the script section below.
 
@@ -99,17 +110,16 @@ Collect all needed identifiers early so you do not have to go back and forth.
 - **Order ID** and **Vendor ID** (or registered mobile number).
 - **Payment reference**:
   - UTR/transaction reference if available.
-  - Payment mode (UPI, bank, wallet transfer, etc.).
+  - Payment mode (online or direct transfer).
 - **Dates and amounts**:
   - Date and time when the issue happened.
   - Exact amount vendor is claiming.
 - **Screenshots or proof**:
   - Payment success screenshot.
-  - Wallet statement/bank statement (if vendor can share via approved channel).
+  - Bank statement (if vendor can share via approved channel).
 - **What vendor expected**:
   - Credits back to account, or
-  - Money refund to wallet/bank, or
-  - Adjustment against future orders.
+  - Money refund to their bank.
 
 <Callout kind="info">
 
@@ -131,11 +141,11 @@ Use this flow on every refund/credit dispute. Follow the steps in order.
 
 </Step>
 
-<Step title="Clarify type of issue (credits vs wallet money)" icon="help-circle">
+<Step title="Clarify type of issue (credits vs money paid)" icon="help-circle">
 
 - Ask probing questions to understand if this is about:
-  - Credits used for unlocking a lead/order, or
-  - Money refunded to vendor wallet/bank.
+  - Credits used for accepting a lead/order, or
+  - Money paid to buy credits.
 - Repeat back what you understood and get a **yes** from the vendor.
 
 </Step>
@@ -144,7 +154,7 @@ Use this flow on every refund/credit dispute. Follow the steps in order.
 
 - While keeping the vendor on call/chat, quickly check:
   - Order status and timelines.
-  - Credit ledger and wallet transactions.
+  - Credit ledger and credit purchase payments.
 - If something is not visible or unclear, do not guess. Move to **"Escalate for manual review"** later.
 
 </Step>
@@ -154,9 +164,9 @@ Use this flow on every refund/credit dispute. Follow the steps in order.
 - If it is a **credit reversal** case:
   - Check if order is already marked **`To Be Failed`** with correct reason.
   - Check if verification is done or pending.
-- If it is a **wallet refund** case:
-  - Check if refund is already initiated or approved.
-  - If not initiated, check if case fits verified categories (system error, wrong/duplicate payment, ops‑approved return, etc.).
+- If it is a **credit purchase payment** case:
+  - Check if the credits were added, or the transfer is still being checked.
+  - If money must be returned, check if case fits verified categories (system error, wrong/duplicate payment, etc.).
 - If the order is **successfully completed** or clearly **vendor fault**, prepare to explain that a refund/credit is **not applicable**.
 
 </Step>
@@ -165,7 +175,7 @@ Use this flow on every refund/credit dispute. Follow the steps in order.
 
 - Share timelines:
   - For eligible **credit reversals**: typically within **24–48 hours after verification**.
-  - For eligible **wallet refunds**: as per **approval matrix and Finance processing timelines**.
+  - For eligible **money refunds**: as per **approval matrix and Finance processing timelines**.
 - If not eligible, be polite but firm and explain **why** with reference to order status and policy.
 
 </Step>
@@ -202,21 +212,21 @@ Use these as copy‑ready lines. Adapt names and order details, but keep the str
 
 If the vendor is angry:
 
-> "I get that this is frustrating when money or credits are involved. I will recheck the order, credits, and wallet history now and then explain what is possible."
+> "I get that this is frustrating when money or credits are involved. I will recheck the order and credit history now and then explain what is possible."
 
 ### Clarifying the issue
 
 > "Just to confirm, is your concern about:
 > 1) Credits deducted when you unlocked the order, or  
-> 2) Money that was debited from your wallet/bank and not received back?"
+> 2) Money you paid to buy credits?"
 
 If vendor says **credits**:
 
 > "Got it, so this is about credits used to unlock order \[Order ID] and you are expecting a credit reversal. I will check the order status and verification and then update you."
 
-If vendor says **wallet money**:
+If vendor says **money paid for credits**:
 
-> "Understood, this is about an amount of ₹\[X] that you paid and you are expecting a refund to your wallet/bank. I will check the transaction and refund status now."
+> "Understood, this is about ₹\[X] that you paid for credits. I will check the payment and the credit status now."
 
 ### Explaining credit reversal logic (eligible case)
 
@@ -246,23 +256,29 @@ If vendor fault/SLA violation:
 
 > "For this order, the failure reason is linked to pickup delay/SLA violation from the vendor side. In such cases, the credits are not eligible for reversal. We can only process reversals for verified cases where the issue is on the system side or as per approved Ops decision."
 
-### Explaining wallet refunds (eligible case)
+### Explaining a credit purchase problem
 
-> "I can see your payment of ₹\[X] on \[Date] with reference \[UTR/Ref]. This has been identified as a verified case for refund (for example, duplicate payment/system error/approved return)."
+If the transfer is still being checked:
 
-> "As per our refund process, this goes through the approval matrix and Finance processing. Once approved, the refund is usually processed within the standard Finance timelines. You will see it either in your Cashkr wallet or in your bank/UPI account depending on how the original payment was made."
+> "Your direct transfer of ₹\[X] is being checked. This can take up to 24 hours, and the credits will show in your Credits tab after approval."
+
+If a refund is eligible:
+
+> "I can see your payment of ₹\[X] on \[Date] with reference \[UTR/Ref]. This has been identified as a verified case for refund (for example, duplicate payment or system error)."
+
+> "As per our refund process, this goes through the approval matrix and Finance processing. Once approved, the refund is usually processed within the standard Finance timelines. You will see it in your bank/UPI account."
 
 If refund already processed:
 
-> "The refund for ₹\[X] was processed on \[Date]. You should see this entry as `Refund` in your Cashkr wallet / `Credit` in your bank/UPI statement. If you want, I can share the reference number for your bank."
+> "The refund for ₹\[X] was processed on \[Date]. You should see this as a credit in your bank/UPI statement. If you want, I can share the reference number for your bank."
 
-### Explaining why wallet refund is not possible (not eligible)
+### Explaining why a money refund is not possible (not eligible)
 
-> "I have rechecked the transaction and order details. For this case, the payment was used for a successfully completed order and there is no system error or duplicate debit. As per our Finance and Ops policy, this type of payment is not eligible for refund."
+> "I have rechecked the payment. The credits for this payment were added to your account and there is no system error or duplicate debit. As per our Finance and Ops policy, this type of payment is not eligible for refund."
 
 If vendor asks you to "adjust in future orders":
 
-> "At the moment we are not allowed to manually adjust completed payments against future orders outside the system. Any adjustment or refund has to follow the approval matrix and must be visible in your wallet/statement. For this case, the policy does not allow a refund or adjustment."
+> "At the moment we are not allowed to manually adjust completed payments against future orders outside the system. Any adjustment or refund has to follow the approval matrix and must be visible in your credit history or bank statement. For this case, the policy does not allow a refund or adjustment."
 
 ### Setting expectations and timelines
 
@@ -270,7 +286,7 @@ For **credit reversals (eligible)**:
 
 > "Your case is eligible for credit reversal after verification. The usual timeline is 24 to 48 hours after the `To Be Failed` case is verified. If it is not reversed even after that, you can contact us with this order ID and we will recheck with Ops."
 
-For **wallet refunds (eligible)**:
+For **money refunds (eligible)**:
 
 > "Your refund request fits the verified categories and I will log it as per the approval matrix. After Ops and Finance approval, the refund will be processed as per Finance timelines. You will receive a confirmation once it is done."
 
@@ -278,7 +294,7 @@ For **wallet refunds (eligible)**:
 
 If action is pending:
 
-> "To summarize, I have checked order \[Order ID], classified it as a \[credit reversal/wallet refund] case, and raised it for verification/approval. The expected timeline is \[X]. If there is any delay or update, we will inform you on your registered number."
+> "To summarize, I have checked order \[Order ID], classified it as a \[credit reversal/credit purchase payment] case, and raised it for verification/approval. The expected timeline is \[X]. If there is any delay or update, we will inform you on your registered number."
 
 If no action possible:
 
@@ -294,21 +310,21 @@ If no action possible:
 
 If vendor is angry:
 
-> "Main samajh sakta/sakti hoon jab paise ya credits ka issue hota hai toh gussa aata hai. Main aapka order, credits aur wallet history dubara check kar raha/rahi hoon, fir calmly aapko bataunga/bataungi kya possible hai."
+> "Main samajh sakta/sakti hoon jab paise ya credits ka issue hota hai toh gussa aata hai. Main aapka order aur credit history dubara check kar raha/rahi hoon, fir calmly aapko bataunga/bataungi kya possible hai."
 
 ### Clarifying the issue
 
 > "Ek baar confirm karna chahta/chahti hoon — aapka issue:
 > 1) Unlock karte time jo credits cut hue woh wapas chahiye, ya  
-> 2) Jo amount wallet/bank se kata hai woh refund chahiye?"
+> 2) Credits kharidne ke liye jo payment kiya uska issue hai?"
 
 If vendor says **credits**:
 
 > "Theek hai, toh yeh credits ka matter hai. Aapne order \[Order ID] unlock kiya tha aur aap expect kar rahe ho ki credits wapas aaye. Main abhi order status aur verification check karta/karti hoon."
 
-If vendor says **wallet money**:
+If vendor says **money paid for credits**:
 
-> "Samajh gaya/gayi, yeh wallet/bank ke paise ka issue hai, amount ₹\[X]. Main abhi transaction aur refund status check kar raha/rahi hoon."
+> "Samajh gaya/gayi, yeh credits ke payment ka issue hai, amount ₹\[X]. Main abhi payment aur credits ka status check kar raha/rahi hoon."
 
 ### Explaining credit reversal logic (eligible case)
 
@@ -338,23 +354,29 @@ If vendor fault/SLA violation:
 
 > "Is order ka failure reason vendor side pickup delay/SLA violation dikh raha hai. Aise cases me credits reversal allowed nahi hota. Hum sirf wahi cases reverse karte hain jahan system side issue ho, ya Ops se specifically approval mila ho."
 
-### Explaining wallet refunds (eligible case)
+### Explaining a credit purchase problem
 
-> "Yahan pe main dekh raha/rahi hoon ki ₹\[X] ka payment \[Date] ko aapke account se gaya tha, reference \[UTR/Ref]. Yeh case verified hai refund ke liye (jaise duplicate payment/system error/approved return)."
+If the transfer is still being checked:
 
-> "Aise cases me pehle Ops approval, phir Finance approval lagta hai, jo approval matrix ke hisaab se hota hai. Approval ke baad refund Finance standard timelines ke andar process ho jata hai. Aapko amount ya toh Cashkr wallet me dikhega ya directly bank/UPI me credit hoga, jis tarah se aapne payment kiya tha."
+> "Aapka ₹\[X] ka direct transfer check ho raha hai. Isme 24 ghante tak lag sakte hain. Approve hone ke baad credits aapke Credits tab me dikhenge."
+
+If a refund is eligible:
+
+> "Yahan pe main dekh raha/rahi hoon ki ₹\[X] ka payment \[Date] ko aapke account se gaya tha, reference \[UTR/Ref]. Yeh case verified hai refund ke liye (jaise duplicate payment ya system error)."
+
+> "Aise cases me pehle Ops approval, phir Finance approval lagta hai, jo approval matrix ke hisaab se hota hai. Approval ke baad refund Finance standard timelines ke andar process ho jata hai. Amount aapke bank/UPI me credit hoga."
 
 If refund already processed:
 
-> "Iska refund ₹\[X] ka \[Date] ko process ho chuka hai. Aapko Cashkr wallet me `Refund` entry dikhegi, ya bank/UPI statement me `Credit` dikhega. Zarurat ho toh main aapko reference number bhi de sakta/sakti hoon."
+> "Iska refund ₹\[X] ka \[Date] ko process ho chuka hai. Aapko bank/UPI statement me credit dikhega. Zarurat ho toh main aapko reference number bhi de sakta/sakti hoon."
 
-### Explaining why wallet refund nahi ho sakta (not eligible)
+### Explaining why a money refund nahi ho sakta (not eligible)
 
-> "Maine transaction aur order dono recheck kiya hai. Is case me payment successfully use hua hai completed order ke liye, aur koi system error ya duplicate debit nahi hai. Finance aur Ops policy ke hisaab se aise payment ka refund allowed nahi hai."
+> "Maine payment recheck kiya hai. Is payment ke credits aapke account me add ho chuke hain, aur koi system error ya duplicate debit nahi hai. Finance aur Ops policy ke hisaab se aise payment ka refund allowed nahi hai."
 
 If vendor says *"Chalo next order me adjust kar do"*:
 
-> "Abhi hum manual adjustment future orders ke against nahi kar sakte. Jo bhi refund ya adjustment hota hai, woh approval matrix ke through hota hai aur wallet/bank statement me clearly dikhta hai. Is specific case me policy refund ya adjustment allow nahi karti."
+> "Abhi hum manual adjustment future orders ke against nahi kar sakte. Jo bhi refund ya adjustment hota hai, woh approval matrix ke through hota hai aur credit history ya bank statement me clearly dikhta hai. Is specific case me policy refund ya adjustment allow nahi karti."
 
 ### Setting expectations and timelines
 
@@ -362,7 +384,7 @@ For **credit reversals (eligible)**:
 
 > "Aapka case credit reversal ke liye eligible hai, verification ke baad. Jab `To Be Failed` verification complete ho jata hai, uske 24–48 hours ke andar credits normally wapas aa jate hain. Agar itne time ke baad bhi nahi aata, toh aap yahi order ID ke saath hume contact kar sakte ho, hum Ops se dubara check kara denge."
 
-For **wallet refunds (eligible)**:
+For **money refunds (eligible)**:
 
 > "Yeh refund request verified category me aati hai, main isko approval matrix ke hisaab se log kar raha/rahi hoon. Ops aur Finance approve karne ke baad refund Finance timelines ke hisaab se process ho jayega. Kaam hote hi aapko confirmation mil jayega."
 
@@ -370,7 +392,7 @@ For **wallet refunds (eligible)**:
 
 If action pending:
 
-> "Toh short me — maine order \[Order ID] check karke isko \[credit reversal/wallet refund] type case ke jaise mark kiya hai aur verification/approval ke liye daal diya hai. Expected timeline \[X] hai. Agar koi delay ya extra information hogi, hum aapko aapke registered number par update kar denge."
+> "Toh short me — maine order \[Order ID] check karke isko \[credit reversal/credit purchase payment] type case ke jaise mark kiya hai aur verification/approval ke liye daal diya hai. Expected timeline \[X] hai. Agar koi delay ya extra information hogi, hum aapko aapke registered number par update kar denge."
 
 If no action possible:
 
@@ -427,7 +449,7 @@ Use these ready responses when vendors push back after you share the decision.
 - Do not:
   - Promise **any** refund or credit reversal before checking eligibility and approvals.
   - Commit refunds for **completed orders** or **vendor‑fault/SLA violation** cases.
-  - Bypass the **approval matrix** for wallet refunds or manual adjustments.
+  - Bypass the **approval matrix** for money refunds or manual adjustments.
   - Ignore **fraud indicators** (mismatched details, repeated disputes, inconsistent stories).
 
 </Callout>
@@ -458,18 +480,17 @@ What to send to Ops:
 
 Escalate to Finance when:
 
-- It is a **wallet refund** case that fits verified categories:
+- It is a **credit purchase payment** case that fits verified categories:
   - System error / duplicate payment.
-  - Ops‑approved return flow.
-  - Wrong debit clearly visible in wallet/bank mapping.
-- Refund is **approved** but **not yet visible** in vendor wallet/bank after expected Finance timelines.
-- You need clarification on **where** the refund landed (wallet vs bank/UPI).
+  - Money debited but credits not added.
+- A direct transfer is still pending after 24 hours.
+- Refund is **approved** but **not yet visible** in the vendor's bank after expected Finance timelines.
 
 What to send to Finance:
 
 - Transaction reference (UTR, payment ID), amount, date/time.
 - Vendor banking/UPI details on file.
-- Screenshot of wallet/transaction history.
+- Screenshot of the credit history.
 - Ops approval reference (if any) as per **approval matrix**.
 
 ### When to escalate to Compliance / Risk

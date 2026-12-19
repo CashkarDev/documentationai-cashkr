@@ -19,7 +19,7 @@ Captures a customer's device quote as a "lead" (a MasterLeads row with isComplet
 
 - Other files in src/services/lead/ (17 total) that belong to the Orders / Vendor lifecycle rather than lead capture: abandonedCart.service.ts, availableOrders.service.ts, failedLead.ts, inspectionCode.service.ts, inspectionTimer.service.ts, lead-assignment.service.ts, lead-reservation.service.ts, orderBonuses.ts (influencer + referral bonus resolution), orderCancellation.service.ts, pickupDelayed.service.ts, pickupReminder.service.ts, pickupSlot.service.ts (PICKUP_WINDOW_DAYS = 7, slots SLOT_10_13, SLOT_13_16, SLOT_16_19), query.ts, storeFailedLead.ts (Store module), hotLeadSweep.service.ts.
 
-- Nurture: src/services/lead/notification/leadNurture.service.ts, nurtureHoldout.ts, nurtureContext.ts (QUOTE_VALIDITY_DAYS = 7, dead-price guard, coupon-token button URL), marketingSuppression.service.ts, pushFallback.service.ts, botOpening.service.ts, botReengage.service.ts, quoteConfirmationBonus.service.ts, speedBonusExpiry.service.ts (no longer called by the cron), pabblySyncLead.service.ts, notification.service.ts (NotificationService, transactional push/WhatsApp/email for the order lifecycle), notificationTemplate.ts (HTML email builders; callers are commented out).
+- Nurture: src/services/lead/notification/leadNurture.service.ts, nurtureHoldout.ts, nurtureContext.ts (QUOTE_VALIDITY_DAYS, see Validations & Rules, dead-price guard, coupon-token button URL), marketingSuppression.service.ts, pushFallback.service.ts, botOpening.service.ts, botReengage.service.ts, quoteConfirmationBonus.service.ts, speedBonusExpiry.service.ts (no longer called by the cron), pabblySyncLead.service.ts, notification.service.ts (NotificationService, transactional push/WhatsApp/email for the order lifecycle), notificationTemplate.ts (HTML email builders; callers are commented out).
 
 - Jobs: src/jobs/leadNurture.job.ts, src/jobs/hotLeadSweep.job.ts (both started in src/server.ts only on the primary instance).
 
@@ -100,7 +100,7 @@ Not routed: LeadController.getLead and getLeadsByUser exist in the controller bu
 
 - Daily order cap: checkOrderLimit middleware, per customer, DAILY_LIMIT = 5, resets at midnight; 429 ORDER_LIMIT_EXCEEDED.
 
-- Quote validity: QUOTE_VALIDITY_DAYS = 7; completion returns 410 after that.
+- Quote validity: `QUOTE_VALIDITY_DAYS`, 3 days (changed from 7 on 10 Dec 2026; on stage as of 19 Dec 2026, so check production before relying on it). Completion returns 410 after that.
 
 - Nurture caps: quiet hours 9–21 IST, 20 h WA frequency cap, 6 msgs / 30 days, 7-day recent-order skip, abuse threshold, ~10% holdout, bot daily cap, one message per customer per tick, dead-price guard (quote == class deadPrice → skip), demo-phone guard.
 

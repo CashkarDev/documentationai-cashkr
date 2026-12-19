@@ -55,7 +55,7 @@ The onboarding pipeline covers the full lifecycle: lead received → screening c
 
 - Verification Team or Onboarding Associate runs the structured verification call using the flow in [Vendor Verification Script (Post Registration and KYC Confirmation)](/vendor-verification-script-post-registration-kyc-confirmation).
 - Re-verify key identity and capability details.
-- Explain Wallet, Credits, and basic usage expectations.
+- Explain credits, how the customer is paid, and basic usage expectations.
 - Note any missing or unclear documents and share how the vendor should fix them.
 
 </Step>
@@ -81,10 +81,9 @@ The onboarding pipeline covers the full lifecycle: lead received → screening c
 
 </Step>
 
-<Step title="Credits, wallet, and optional agents" icon="credit-card">
+<Step title="Credits and optional agents" icon="credit-card">
 
 - Finance and Ops ensure:
-  - Wallet account is configured for payouts and collections.
   - Credits are assigned or vendor is guided to **Buy Credits** as per [Buy Credits](/buy-credits).
 - If vendor operates with agents, guide them to [Add Agents](/add-agents) after activation; ensure proper mapping and audit readiness.
 
@@ -106,7 +105,7 @@ The onboarding pipeline covers the full lifecycle: lead received → screening c
 - Ops and CX monitor the vendor during the early monitoring period for:
   - Pickup timeliness and SLA adherence.
   - Customer feedback and behaviour.
-  - Payment and OTP integrity.
+  - Correct payments, proofs and inspection codes.
 - Increase, maintain, or reduce limits based on performance and escalate serious issues as per hold/deactivation policies.
 
 </Step>
@@ -117,16 +116,16 @@ The onboarding pipeline covers the full lifecycle: lead received → screening c
 
 <Callout kind="info">
 
-**Wallet vs Credits (for vendor partners)**
+**Credits vs customer payment (for vendor partners)**
 
-- **Wallet**: Money balance the vendor uses to pay customers during pickups. Linked to the vendor's bank or settlement account, managed by Finance.
-- **Credits**: Non-cash units required to unlock orders. Each lead unlock reduces credits according to the [Credit System](/credit-system) and vendor type.
+- **Credits**: Non-cash units required to accept orders. 1 credit = ₹10 + GST. Each accepted lead reduces credits according to the [Credit System](/credit-system) and vendor type.
+- **Customer payment**: The vendor's own money, paid directly to the customer at pickup by cash, UPI or bank transfer. The Vendor App has no money wallet.
 
-To handle live orders, a vendor generally needs **both**:
-- Sufficient **wallet** balance to pay customers.
-- Sufficient **credits** to unlock relevant orders.
+To handle live orders, a vendor needs **both**:
+- Enough **credits** to accept orders.
+- Enough of their own **money** ready to pay customers.
 
-Explain that vendors can buy credits from the **Buy Credits** section in the app and that credits become usable only after Admin Panel approval of the payment proof, as documented in [Buy Credits](/buy-credits).
+Vendors buy credits from the **Credits** tab on Android. Online payment adds credits instantly. Direct transfer (₹20,000 or more) is checked by the team and can take up to 24 hours, as documented in [Buy Credits](/buy-credits).
 
 </Callout>
 
@@ -139,7 +138,7 @@ Set the correct expectation that **registration alone does not mean activation**
 - **Vendor Onboarding Associate**
   - Owns lead from first contact until registration and initial screening decision.
   - Conducts screening call and short app demo if needed.
-  - Ensures vendor understands high-level model, Wallet, and Credits basics.
+  - Ensures vendor understands the high-level model, credits, and customer payment basics.
 
 - **Verification Team**
   - Validates documents, identity, and business details.
@@ -154,14 +153,13 @@ Set the correct expectation that **registration alone does not mean activation**
   - Coordinates with CX for training requirements.
 
 - **Finance Team**
-  - Verifies bank and payout details.
-  - Enables wallet or related financial accounts.
-  - Reviews and approves QR payments for credits.
-  - Tracks vendor top-ups and reconciles payouts.
+  - Verifies bank details.
+  - Reviews and approves direct-transfer payments for credits.
+  - Tracks vendor credit purchases.
 
 - **CX / Training Team**
   - Delivers app usage and order flow training.
-  - Handles early-stage questions on wallet, credits, and OTP.
+  - Handles early-stage questions on credits, customer payment, and the inspection code.
   - Monitors early vendor feedback and escalates patterns to Ops.
 
 ## Screening call: scripts and expectations
@@ -182,14 +180,14 @@ Use a short, structured script to qualify the vendor and set expectations. Adapt
 - "Which city and which areas or pincodes can you cover for pickups?"
 - "Which device types are you comfortable handling? For example, phones, laptops, Mac devices, tablets."
 - "Do you have reliable transport for pickups, like a bike or similar?"
-- "Are you comfortable paying customers on the spot through the Cashkr partner app, not in cash directly?"
+- "Are you comfortable paying customers on the spot with your own money, by cash, UPI or bank transfer, and recording it in the Cashkr partner app?"
 - "Do you understand that the final price depends on the physical inspection of the device?"
-- "Do you have valid ID proof, address proof, and a bank account for payments?"
+- "Do you have valid ID proof, address proof, and a bank account?"
 - "Are you comfortable following daily SLAs like timely pickup, accurate inspection, and professional behaviour?"
 
 **Short model explanation**
 
-"Cashkr sends you orders in the partner app. You unlock the order using credits, call the customer, visit the location, inspect the device, and then pay the customer using the app wallet. After payment and confirmation, the order is completed and settled."
+"Cashkr sends you orders in the partner app. You unlock the order using credits, call the customer, visit the location, inspect the device, and then pay the customer directly with your own money. You add the payment proof, the customer signs in the app, and the order is completed."
 
 **Close**
 
@@ -210,14 +208,14 @@ Use a short, structured script to qualify the vendor and set expectations. Adapt
 - "Aap kaunse city aur kaunse area ya pincode cover kar sakte ho pickup ke liye?"
 - "Kaunse devices handle karne mein aap comfortable ho? Jaise phones, laptops, Mac devices, tablets."
 - "Kya aapke paas pickup ke liye bike ya koi reliable transport hai?"
-- "Customer ko payment app ke through, wallet se deni hoti hai. Kya aap is tarah se payment karne mein comfortable ho? Direct cash allowed nahi hai."
+- "Customer ko payment aapko apne paise se on the spot karni hoti hai, cash, UPI ya bank transfer se, aur app mein record karni hoti hai. Kya aap isme comfortable ho?"
 - "Final price device ki physical inspection ke baad decide hota hai. Kya aap yeh samajhte ho aur accept ho?"
-- "Kya aapke paas valid ID proof, address proof aur bank account hai jisme payment aa sake?"
+- "Kya aapke paas valid ID proof, address proof aur bank account hai?"
 - "Daily SLA follow karna hota hai, jaise time par pickup, sahi inspection aur professional behaviour. Kya aap yeh sab follow kar paoge?"
 
 **Short model explanation**
 
-"Cashkr aapko app mein orders bhejta hai. Aap credits se order unlock karte ho, customer ko call karte ho, location par jaa kar device inspect karte ho, phir app wallet se customer ko payment karte ho. OTP aur confirmation ke baad order complete ho jata hai."
+"Cashkr aapko app mein orders bhejta hai. Aap credits se order unlock karte ho, customer ko call karte ho, location par jaa kar device inspect karte ho, phir apne paise se customer ko payment karte ho. Payment proof aur customer ke signature ke baad order complete ho jata hai."
 
 **Close**
 
@@ -232,8 +230,8 @@ Use a short, structured script to qualify the vendor and set expectations. Adapt
 
 During the screening call:
 - Do not promise any fixed earning, fixed number of leads, or guaranteed coverage.
-- Do not skip questions about transport, ID proof, or comfort with OTP and wallet payments.
-- If the vendor does not accept OTP and app-based payment flow, do not move ahead.
+- Do not skip questions about transport, ID proof, or comfort with paying customers on the spot.
+- If the vendor does not agree to pay the full app price and record the payment in the app, do not move ahead.
 
 </Callout>
 
@@ -256,7 +254,7 @@ Use this checklist during or immediately after the screening call. If critical g
 
 ### Financial and app readiness
 
-- **Comfort with app payments**: Vendor must be comfortable paying via wallet and OTP flow, not offline cash.
+- **Comfort with paying customers**: Vendor must have money ready for pickups and be comfortable recording each payment in the app.
 - **Bank / UPI presence**: Confirm that the vendor has at least one valid bank account or UPI linked to their name.
 - **Smartphone readiness**: Ensure they have a compatible smartphone with stable data to run the vendor app.
 
@@ -313,9 +311,9 @@ Use the detailed flow in [Vendor Verification Script (Post Registration and KYC 
   - State exactly what is missing.
   - Explain how to submit or correct it inside the app or via approved channels.
 - Explain:
-  - That vendors must maintain sufficient **Credits** to unlock leads and that credits require payment and admin approval.
-  - That vendors need sufficient **Wallet** balance to pay customers.
-  - That all pickups, inspections, and payments must follow the OTP-based flow described in [Vendor Payment OTP and Confirmation Flow](/vendor-payment-otp-confirmation-flow).
+  - That vendors must maintain enough **credits** to accept leads.
+  - That vendors pay customers directly with their own money and need it ready before a pickup.
+  - That the inspection starts with the customer's 4-digit code, and payments follow [Vendor Payment and Confirmation Flow](/vendor-payment-otp-confirmation-flow).
 
 ## Admin approvals, vendor type, and limits
 
@@ -339,22 +337,21 @@ When approving a new vendor, Ops Manager should:
 
 Avoid hard-coded numbers in this SOP; follow current Ops policies for precise limits and thresholds.
 
-### Wallet, credits, and finance checks
+### Credits and finance checks
 
 Finance Team and Ops must coordinate to ensure that:
 
 - Bank account details are verified and saved.
-- Wallet or equivalent payout mechanism is active.
 - Any initial credit allocations are added as per [Credit System](/credit-system).
 - For vendors who need to buy credits:
-  - Guide them to the **Buy Credits** flow in the app.
-  - Ensure the vendor understands that credits remain **Pending** until Admin Panel approves the payment proof, as in [Buy Credits](/buy-credits).
+  - Guide them to the **Credits** tab in the Android app.
+  - Explain that online payments add credits instantly, and only direct transfers stay **Pending** until the team approves them, as in [Buy Credits](/buy-credits).
 
 <Callout kind="alert">
 
 Do not allow a vendor to start unlocking real orders if:
-- Credits are in **Pending** status or not yet visible in the app.
-- Wallet is not active or bank details are unverified.
+- Credits are not yet visible in the app.
+- Bank details are unverified.
 - Admin Panel status is anything other than **Active**.
 
 </Callout>
@@ -368,20 +365,20 @@ Before marking a vendor ready for live orders, ensure they complete mandatory tr
 Share and walk through:
 
 - [Using the Vendor App (Login, Dashboard, Order Unlocking)](/using-the-vendor-app-login-dashboard-order-unlocking)
-  - Login with OTP once approved.
+  - Login with OTP and a selfie once approved.
   - Dashboard overview and order listing.
   - Unlock rules and checks before committing credits.
 - [Order Flow – Unlock → Pickup → Payment](/order-flow-unlock-pickup-payment)
   - Calling the customer and confirming details.
   - Moving orders to Out for Pickup or failing when needed.
   - On-site inspection rules and no manual pricing.
-  - Payment OTP flow and strict ban on offline or partial cash deals.
+  - Paying the customer in full, adding the proof and taking the signature. No deals outside the order.
 
 Confirm that the vendor:
 
 - Can open the app, view available orders, and read order details correctly.
 - Understands when to unlock, when to skip, and when to fail.
-- Can explain the OTP and payment process back to the trainer in simple words.
+- Can explain the inspection code and payment process back to the trainer in simple words.
 
 ### What the vendor should expect
 
@@ -391,7 +388,7 @@ Set clear expectations during training:
 
 - Orders will be available based on area, time, vendor type, and current policy; there is no guarantee of a fixed volume.
 - Performance, customer feedback, and SLA adherence directly impact how many and which orders they see.
-- Wallet balance and credits are the vendor's responsibility; Cashkr provides visibility but does not auto-top-up.
+- Credits and the money to pay customers are the vendor's responsibility; credits are not topped up automatically.
 - Repeated SLA violations, fraud risk, or process bypass can lead to hold, deactivation, or permanent block as per [Vendor Hold and Deactivation Process](/vendor-hold-deactivation-process).
 
 </Callout>
@@ -403,7 +400,7 @@ Once the vendor is active and has completed training:
 - **Ops and CX** should track:
   - Pickup delays or repeated reschedules.
   - Customer complaints or negative feedback.
-  - Any deviations from OTP payment and inspection rules.
+  - Any deviations from payment and inspection rules.
 - **Ops Manager** reviews performance at regular intervals during the early monitoring period to decide whether to:
   - Increase limits and relax trial conditions.
   - Maintain current limits and extend monitoring.
@@ -457,19 +454,19 @@ Vendors sometimes register without uploading all required documents or upload un
 
 If bank details or UPI seem invalid, mismatched, or risky:
 
-- Do not enable payouts or wallet usage until verified.
+- Do not approve the account until verified.
 - Ask for corrected details or a different account that matches the KYC name or approved business entity.
 - Coordinate with Finance for any additional checks.
 - If the vendor cannot provide a suitable account, reject or keep on hold rather than forcing a workaround.
 
 </Expandable>
 
-<Expandable title="Vendor not comfortable with OTP or app-based payments">
+<Expandable title="Vendor not comfortable recording payments in the app">
 
-Some vendors may prefer direct cash or offline payments and resist OTP-based flows.
+Some vendors may not want to share payment proof, take the customer's ID photo, or use the inspection code.
 
-- Re-explain the complete OTP and app-based payment process and why Cashkr needs it for customer safety and audit.
-- Make it clear that **offline payments and manual pricing are not allowed**.
+- Re-explain the process and why Cashkr needs it for customer safety and audit.
+- Make it clear that **deals outside the order and manual pricing are not allowed**.
 - If the vendor still refuses or appears unlikely to follow the flow, stop onboarding and mark the lead as not suitable.
 
 </Expandable>
@@ -513,7 +510,7 @@ If the vendor plans to operate with multiple agents or pickup staff:
 
 - First complete vendor's own activation and training.
 - Then guide them to [Add Agents](/add-agents) from inside the vendor app:
-  - Ensure each agent has a unique name, phone, and email.
+  - Complete all three steps: details, Aadhaar, and OTP on the agent's phone.
   - Avoid duplicates and confirm vendor-agent mapping is visible in the Admin Panel.
 - Remind the vendor that they are responsible for agent behaviour and that all SLA and fraud rules still apply.
 

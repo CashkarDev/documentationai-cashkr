@@ -10,10 +10,11 @@ For CX, Vendor Ops, Finance, Support, and Admin teams.
 ## Quick summary
 
 - Process returns only for vendor or system faults (inspection error, wrong payment, IMEI mismatch, internal correction).
-- Do not process returns for customer change-of-mind or regret after OTP payment.
+- Do not process returns for customer change-of-mind or regret after payment and signature.
 - Confirm payment status first in every case; no payment means no return flow.
 - Ops Manager must approve all returns; Finance approves reversals when payment is already made.
-- Vendor Ops executes physical return; Admin and Finance handle wallet, credits, and order status updates.
+- Vendor Ops executes physical return; Admin and Finance handle credits, payment recovery, and order status updates.
+- Vendors pay customers directly by cash, UPI or bank transfer. There is no vendor wallet or payment OTP in the app. See [Vendor Payment & Confirmation Flow](/vendor-payment-otp-confirmation-flow).
 - CX owns communication with customer and vendor and closes the ticket after confirmation.
 
 ## Purpose of this SOP
@@ -53,7 +54,7 @@ Typical reasons:
 Typical reasons:
 
 - Vendor completed order but payment not received by customer.
-- Vendor entered wrong customer number.
+- Vendor paid the wrong UPI ID or account.
 
 ### D. Internal operations correction (rare)
 
@@ -65,13 +66,13 @@ Typical reasons:
 
 <Callout kind="alert">
 
-Never process a return for customer change-of-mind or regret after OTP payment.
+Never process a return for customer change-of-mind or regret after payment and signature.
 
 </Callout>
 
-## Key ownership rule (post-OTP)
+## Key ownership rule (after payment)
 
-Once the customer enters the OTP and payment is made, ownership of the device shifts to Cashkr.
+Once the customer has been paid and has signed in the Vendor App, the sale is complete and the device is no longer the customer's.
 
 Return is allowed only when Ops confirms a vendor fault or system fault (including payment or inspection errors).
 
@@ -98,9 +99,9 @@ Use this flow whenever a valid return case is identified.
 
     Check:
 
-    - Vendor wallet transaction
-    - Bank payout logs
-    - Payment timestamp
+    - Payment method and amount saved on the order
+    - Vendor's payment screenshot (UPI or bank transfer)
+    - Customer's signature on the order
     - Customer SMS or bank app screenshot
     - UPI reference ID or transaction ID
 
@@ -167,10 +168,7 @@ Use this flow whenever a valid return case is identified.
       - If vendor at fault, apply the deduction as per policy.
       - If customer at fault, refund credits fully.
       - If Ops or system fault, adjust as per case and internal rules.
-    - Reverse wallet deduction or handle payment reversal (if needed):
-      - From vendor wallet.
-      - From Cashkr internal wallet.
-      - Using future settlement offset.
+    - Agree how the customer's payment goes back (if needed). The vendor paid it directly, so there is no app wallet to reverse. Finance records the decision.
 
     Ensure all changes are traceable for audit.
   </Step>
@@ -200,9 +198,9 @@ Use this section whenever a payment-related issue is reported, even if return is
     When a customer claims they have not received payment, keep them informed while you verify.
 
     - Inform the customer you need 2–5 minutes to verify.
-    - Check vendor wallet deduction.
-    - Check payout logs.
-    - Validate the UPI ID or contact number used.
+    - Check the payment method, amount and screenshot on the order.
+    - Ask the vendor for the UTR if it was UPI or bank transfer.
+    - Validate the UPI ID or account used.
     - Ask the customer to check:
       - SMS inbox.
       - Bank app.
@@ -226,27 +224,27 @@ Use this section whenever a payment-related issue is reported, even if return is
 
     - Ask vendor for an error screenshot.
     - Ask vendor to check:
-      - Wallet balance.
+      - Payment status in their own UPI or banking app.
       - Network connectivity.
-      - Payment status in the Admin Panel.
+      - The customer's UPI ID or account details.
 
     Based on the checks:
 
-    - If there is a wallet deduction but no payout, Finance must resolve from the backend.
-    - If payout shows as completed but customer has no credit, treat it as a customer bank delay and inform CX accordingly.
+    - If the payment shows pending, the vendor must wait and must not pay twice.
+    - If money left the vendor's account but the customer has not received it, the vendor checks the UTR with their bank or UPI app. Inform CX accordingly.
 
     Keep both vendor and CX updated so communication with the customer stays consistent.
 
   </Tab>
 
-  <Tab title="Wrong customer number entered" icon="alert-triangle">
+  <Tab title="Wrong UPI or account used" icon="alert-triangle">
 
-    When payment is sent to the wrong customer number:
+    When payment is sent to the wrong UPI ID or account:
 
     - Confirm the transaction ID and recipient details.
-    - If payment went to the wrong number, get Ops Manager approval for correction.
-    - Finance reverses or adjusts the amount internally as per process.
-    - After correction is confirmed, initiate payment again to the correct customer UPI or bank details.
+    - The vendor contacts their bank or UPI app with the UTR to recover the money.
+    - Inform the Ops Manager.
+    - The vendor pays the customer again using the correct UPI or bank details.
 
     Do not promise instant money recovery to the customer; align expectations based on Finance and Ops inputs.
 
@@ -259,8 +257,8 @@ Vendor is responsible when any of these apply:
 
 - Wrong inspection (condition or device details).
 - Wrong IMEI captured.
-- Wrong customer number entered for payment.
-- Payment not triggered correctly due to vendor error.
+- Wrong UPI ID or account used for payment.
+- Customer not paid in full due to vendor error.
 - Rude behaviour that causes escalation.
 - Taking device before payment confirmation.
 - Miscommunication that leads to dispute.
@@ -279,12 +277,12 @@ Customer is responsible when any of these apply:
 - Gave wrong device information.
 - Provided wrong UPI number.
 - Provided wrong model details.
-- Demands return after OTP completion when there is no inspection or technical error.
+- Demands return after payment and signature when there is no inspection or technical error.
 - Changes mind after pickup without any vendor or system fault.
 
 <Callout kind="alert">
 
-Do not process returns when only the customer changed their mind or regrets the price after OTP confirmation.
+Do not process returns when only the customer changed their mind or regrets the price after payment and signature.
 
 </Callout>
 
@@ -308,7 +306,7 @@ Use when Ops Manager has approved the return and Vendor Ops is arranging pickup.
 
 Use when the customer is asking for a return that does not meet the rules.
 
-> Once the payment is completed using OTP, the order cannot be reversed unless there was an inspection or technical error. In this case, the device is not eligible for return.
+> Once you have been paid and have signed, the order cannot be reversed unless there was an inspection or technical error. In this case, the device is not eligible for return.
 
 ### C. Payment under review
 
@@ -352,7 +350,7 @@ Return happens only when:
 Return does not happen for:
 
 - Customer changed mind.
-- Customer regret after OTP payment.
+- Customer regret after payment and signature.
 - Price dissatisfaction without any inspection or system error.
 - Any case clearly caused by customer fault.
 
@@ -360,8 +358,8 @@ Return does not happen for:
 
 Always verify payment status using:
 
-- Vendor wallet transactions.
-- Payout logs.
+- Payment method, amount and screenshot on the order.
+- Customer signature on the order.
 - Bank or UPI SMS.
 - Transaction ID or UPI reference.
 - Admin Panel payment status.
@@ -372,4 +370,4 @@ Always verify payment status using:
 - **Ops** — Reviews inspection and confirms fault, assigns vendor for return.
 - **Finance** — Confirms payment status, handles reversals and internal adjustments.
 - **Vendor Ops / Vendor** — Executes physical device return and captures proof.
-- **Admin** — Updates order status, vendor credits, and wallet or internal balances.
+- **Admin** — Updates order status, and vendor credits.

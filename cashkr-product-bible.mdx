@@ -777,7 +777,7 @@ Devices are classified into three tiers:
 
 **Key gating rules:**
 
-- Customer can reschedule: only in `Generated` with no vendor assigned
+- Customer can reschedule: in the Customer App while the order shows as Booked (until the Cashboy is on the way); on the live website only in `Generated`
 
 - Call Agent button: only after `Assigned`
 
@@ -1065,7 +1065,8 @@ The following documented SOPs exist for common website flows:
 | Lead creation           | Triggered when logged-in user sees price but doesn't confirm order        |
 | Coupon discount         | Flat amount added to device value; never stacks                           |
 | Coupon platforms        | Each coupon targets Mobile, Web, or Both separately                       |
-| Reschedule availability | Only in `Generated` status with no vendor assigned                        |
+| Price hold              | 3 days from the quote, if the device matches the answers                  |
+| Reschedule availability | Customer App: while Booked. Live website: only in `Generated`             |
 | Vendor unlock           | Requires sufficient credits AND below Max Lead cap                        |
 | Credit deduction        | Only on successful unlock, never on failed attempts                       |
 | Vendor type             | Set by admin only; vendors cannot select their own type                   |

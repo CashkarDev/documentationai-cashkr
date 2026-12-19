@@ -5,6 +5,10 @@ description: The Cashkr questions that come up every week, answered with the act
 
 ## Orders and leads
 
+<Expandable title="How long is a price valid?" default-open="false">
+**3 days.** If the customer books within 3 days and the device matches their answers, they get that price. After that, the app offers today's price from **Account → My offers**. Inspection can still change the price if the condition is different.
+</Expandable>
+
 <Expandable title="What is the difference between a lead and an order?" default-open="false">
 A **lead** is a logged-in customer who reached the final price screen and did not confirm. It captures the device, condition answers, pincode, and contact details, and lands in Admin Panel → Leads for follow-up.
 
@@ -14,13 +18,13 @@ If someone reports "the order disappeared," check first whether it was ever an o
 </Expandable>
 
 <Expandable title="Why can a customer not reschedule their pickup?" default-open="false">
-Reschedule is available only while the order is in `Generated` status **and** no vendor has been assigned. Once a vendor is assigned, the customer-facing reschedule action disappears by design.
+In the Customer App, Reschedule shows while the order is **Booked**, which includes an order with a Cashboy assigned who has not left yet. Once the Cashboy is on the way, the button is gone and the change has to go through the vendor or admin.
 
-After assignment, rescheduling has to go through the vendor or admin.
+The server makes the final decision. See [Reschedule Pickup](/reschedule-pickup).
 </Expandable>
 
-<Expandable title="Why does the Call Agent button not appear?" default-open="false">
-It only renders after a vendor is assigned. Before assignment there is no agent to call. This is expected behaviour, not a missing button.
+<Expandable title="Why does the Call button not appear?" default-open="false">
+It only shows after a Cashboy is assigned and the order has their masked number. Before assignment there is nobody to call. This is expected behaviour, not a missing button.
 </Expandable>
 
 <Expandable title="What is a reserved order?" default-open="false">
@@ -54,7 +58,7 @@ Order limits and vendor-type restrictions can also apply independently.
 <Expandable title="Is the Cashkr Wallet where device payouts go?" default-open="false">
 No. The Wallet holds **referral earnings only**. Withdrawals are UPI-only, minimum ₹100, and manually approved.
 
-Device payouts are a completely separate flow — UPI, bank transfer, or cash, with cash as the default when nothing is selected. Confusing the two is the single most common support misdiagnosis.
+Device payouts are a completely separate flow — UPI, bank transfer, cash, or an Amazon gift card when eligible. The Customer App asks for this after booking and nothing is pre-selected. Confusing the two is the single most common support misdiagnosis.
 </Expandable>
 
 <Expandable title="How many credits does an unlock cost?" default-open="false">
@@ -70,7 +74,7 @@ Referee rewards approve instantly at checkout. **Referrer** rewards are created 
 ## Accounts
 
 <Expandable title="Can a customer change their phone number?" default-open="false">
-No. The phone number is the permanent primary key for a customer and cannot be changed after registration.
+Yes, in the Customer App: **Account → Contact details → Change mobile**. The new number is verified with a code, and old orders stay with the account. A number that already has an account is refused. See [Customer App My Profile](/customer-app-my-profile).
 </Expandable>
 
 <Expandable title="Can someone delete their account to reset referral eligibility?" default-open="false">
@@ -78,5 +82,5 @@ No. Eligibility is enforced on the phone number, so deleting and re-registering 
 </Expandable>
 
 <Expandable title="How many pickup addresses can a customer save?" default-open="false">
-Three. Note also that the pickup address is snapshotted into the order at confirmation — editing the address book later does not change existing orders.
+Three: one each for Home, Office and Other. A second address of the same type is refused. Note also that the pickup address is snapshotted into the order at confirmation — editing the address book later does not change existing orders.
 </Expandable>

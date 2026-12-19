@@ -19,7 +19,7 @@ You are ready for pickup communication when you:
 - Understand the 4 touchpoints: after unlock, before arrival, during inspection, payment and completion.
 - Use respectful, professional language in all calls and messages.
 - Explain that prices and changes are system-based, not your personal decision.
-- Follow the OTP flow correctly and never bypass it.
+- Use the customer's inspection code correctly and never bypass it.
 - Know how to respond calmly if the customer disagrees with price, is not available, or refuses to sell.
 
 ## End-to-end communication timeline
@@ -30,9 +30,9 @@ Use this sequence for every pickup. Timings are guidance; follow local condition
 
 <Step title="After order unlock" icon="phone">
 
-- Call the customer as soon as possible (ideally within 10 minutes of unlocking the order).
+- Call the customer as soon as possible (within 30 minutes of accepting the order).
 - Introduce yourself, confirm the device and address, and agree on a convenient pickup time.
-- Mark the correct disposition and status in the vendor app after the call. See [Out for Pickup or Fail](/out-for-pickup-or-fail).
+- Save the call result in the vendor app after the call. See [Out for Pickup or Fail](/out-for-pickup-or-fail).
 
 </Step>
 
@@ -47,16 +47,17 @@ Use this sequence for every pickup. Timings are guidance; follow local condition
 <Step title="During pickup and inspection" icon="monitor">
 
 - Greet the customer politely, clearly connect yourself with Cashkr, and request permission to start inspection.
+- Slide **Arrived** and ask for the 4-digit code the customer gets by email or WhatsApp.
 - Explain what you are checking and that the final price is calculated by the app based on actual condition.
 - If the final price changes from the initial quote, use the standard language from [Price Change Explanation Script](/price-change-explanation-script).
 
 </Step>
 
-<Step title="Payment, OTP, and completion" icon="check-circle">
+<Step title="Payment and completion" icon="check-circle">
 
-- Explain the OTP-based payment flow before starting payment.
-- Ask for the OTP only after the customer confirms they are ready to proceed.
-- Complete the payment in the app, confirm success on both sides, and close the order correctly (complete, reschedule, or failure based on the approved flow such as [Fail After Requote](/fail-after-requote)).
+- Ask how the customer wants to be paid: cash, UPI, or bank transfer.
+- Pay the full amount and ask the customer to check that it has arrived.
+- Add the proof, take the customer's signature, and close the order correctly (complete, reschedule, or failure based on the approved flow such as [Fail After Requote](/fail-after-requote)).
 
 </Step>
 
@@ -69,7 +70,7 @@ These touchpoints match the customer-visible stages described in [Order Tracking
 1. After order unlock (Vendor Assigned / En Route planned)
 2. Before arrival (En Route, confirming availability)
 3. During inspection (Arrived / Inspection in Progress / Final Price Generated)
-4. Payment and completion (OTP Payment / Completed or Failed)
+4. Payment and completion (Completed or Failed)
 
 Each touchpoint below includes call scripts and WhatsApp or SMS templates.
 
@@ -175,6 +176,10 @@ These lines are mostly spoken in person at the door, but you may use them on cal
 
 "Hello [Customer Name], I am [Your Name] from Cashkr, here for the pickup and inspection of your [Device]. May I come in and check the device now?"
 
+**Asking for the inspection code**
+
+"Cashkr has sent you a 4-digit code by email or WhatsApp. Please read it out so I can start the inspection. This code does not approve any payment."
+
 **Explaining the inspection**
 
 "During this inspection, I will check the body condition, screen, battery health, and basic functions of the [Device]. The Cashkr app will calculate the final price based on the actual condition."
@@ -185,7 +190,7 @@ These lines are mostly spoken in person at the door, but you may use them on cal
 
 **Explaining system-based pricing**
 
-"The final price is fully system-defined in the Cashkr app. I do not have permission to manually increase or decrease it. If the condition is different from what was selected earlier, the app updates the price automatically."
+"The final price is fully system-defined in the Cashkr app. I do not have permission to manually increase or decrease it. If the condition is different from what was selected earlier, I send the new price from the app and you can accept it or say no."
 
 For more detailed phrases and objections, follow [Price Change Explanation Script](/price-change-explanation-script).
 
@@ -209,25 +214,25 @@ When considering fail or reschedule, follow the rules in [Handling Customer Issu
 
 </Tabs>
 
-## Stage 4: Payment, OTP, and completion
+## Stage 4: Payment and completion
 
-OTP-based payment protects both customer and Cashkr. Always seek clear consent before completing payment.
+Pay the customer directly by cash, UPI, or bank transfer. There is no payment OTP. Always confirm the amount and method before paying. See [Vendor Payment and Confirmation Flow](/vendor-payment-otp-confirmation-flow).
 
 <Tabs>
 
 <Tab title="Call scripts" icon="phone">
 
-**Explaining OTP-based payment**
+**Explaining the payment**
 
-"Now I will initiate the payment through the Cashkr app. You will receive a one-time password (OTP) on your registered mobile number. Once you share that OTP with me, I will confirm the payment and the amount will be processed to your account."
+"The final price is ₹[Amount]. How would you like to be paid: cash, UPI, or bank transfer? I also need a photo of the front and back of your ID for the order."
 
-(If customer asks why OTP is required)
+(For UPI or bank transfer)
 
-"The OTP confirms that you agree to the final price and that the payment is going to the correct person. Without your OTP, the payment cannot be completed."
+"Please confirm your UPI ID or account details. I will read them back to you before I pay."
 
 **Checking payment success**
 
-"I have completed the payment in the Cashkr app. You should receive an SMS or bank notification shortly. Could you please check your messages or bank app and confirm that you have received the payment?"
+"I have paid ₹[Amount]. Could you please check that you have received it? Then please sign here on my phone to confirm."
 
 **Closing the interaction**
 
@@ -239,13 +244,13 @@ If the customer refuses to proceed at this stage, follow the appropriate flow fr
 
 <Tab title="WhatsApp/SMS templates" icon="message-square">
 
-**Template 1 – Payment initiation confirmation**
+**Template 1 – Payment sent**
 
-"Hi [Customer Name], I have initiated the Cashkr payment for your [Device] at the agreed final price of [Amount]. You will receive an OTP on your registered mobile number. Share this OTP only with me for this payment."
+"Hi [Customer Name], I have sent ₹[Amount] for your [Device] by [UPI / bank transfer]. The UTR number is [UTR]. Please check and confirm that you have received it."
 
 **Template 2 – Payment success confirmation**
 
-"Hi [Customer Name], your Cashkr payment for [Device] has been completed. Please check your SMS or bank app for confirmation. Thank you for using Cashkr."
+"Hi [Customer Name], your Cashkr payment for [Device] has been completed. Thank you for using Cashkr."
 
 </Tab>
 
@@ -295,24 +300,23 @@ Then:
 
 </Expandable>
 
-<Expandable title="OTP not received or technical issue with payment">
+<Expandable title="Inspection code not received or payment not showing">
 
-**Goal:** Explain why OTP is needed, troubleshoot calmly, and avoid any workarounds.
+**Goal:** Troubleshoot calmly and avoid any workarounds.
 
-**Suggested response**
+**If the inspection code has not arrived**
 
-"The OTP is required to confirm that you approve the final price and the payment. Without the OTP, the Cashkr system will not allow me to complete the transaction."
+- "Please check your email and WhatsApp. The code is 4 digits."
+- "I can send it again after 60 seconds."
+- If codes cannot be sent any more: "Please open your order in the Cashkr app. The code is shown there."
 
-Steps to communicate:
+**If the payment is not showing**
 
-- "Let us first confirm that your network is working and the SIM with this number is in the phone."
-- "Sometimes the OTP can take a few minutes. Let us wait briefly and try again."
+- "The bank sometimes takes a few minutes. Let us wait and check again."
+- Check the UTR in your UPI or banking app. If it shows pending, wait. Do not pay twice.
+- Do not take the signature or the device until the customer confirms the money.
 
-If OTP still not received or app has an issue:
-
-- "It looks like there is a technical issue with receiving the OTP or completing the payment right now. I will not be able to complete the pickup without this. I will report this to Cashkr support and we can either wait for a fix or reschedule, depending on what support advises."
-
-Do not take any alternate payment or bypass the app. Follow the escalation guidance in [Handling Customer Issues During Pickup](/handling-customer-issues-during-pickup).
+If it still does not work, contact Cashkr support or reschedule. Follow the escalation guidance in [Handling Customer Issues During Pickup](/handling-customer-issues-during-pickup).
 
 </Expandable>
 
@@ -322,7 +326,7 @@ Do not take any alternate payment or bypass the app. Follow the escalation guida
 
 **Suggested response**
 
-"For your safety, Cashkr uses OTP-based payment so that the payment is made only after you approve the final price. Without your OTP, I cannot take the device or complete the payment."
+"For your safety, I pay you the full amount first. You check the money, and only after that you sign and hand over the device. Please never share a UPI PIN or a banking OTP with anyone."
 
 (If customer asks about data on the device)
 
@@ -387,8 +391,9 @@ The following actions are not allowed under any circumstances:
 - Threatening, intimidating, or pressuring the customer to accept a price or complete the sale.
 - Asking the customer for any extra money beyond what is shown in the Cashkr app.
 - Blaming Cashkr or making negative statements about the company or the app to justify price or policy.
-- Taking payment in any form outside the Cashkr system or attempting to settle directly with the customer.
-- Bypassing the OTP flow, guessing OTPs, or asking the customer to share screenshots of OTP messages instead of reading the code.
+- Paying less than the app price, or making a deal with the customer outside the order.
+- Guessing the inspection code, or asking the customer for a UPI PIN or banking OTP.
+- Uploading a false or edited payment screenshot.
 - Editing order details, address, or condition in a way that does not match reality in order to influence price.
 - Sharing customer data, photos, or device information with anyone for non-Cashkr purposes.
 
@@ -396,13 +401,13 @@ The following actions are not allowed under any circumstances:
 
 If you are unsure how to handle a difficult situation, stop, stay calm, and follow [Handling Customer Issues During Pickup](/handling-customer-issues-during-pickup) or contact the designated support channel instead of improvising.
 
-## Safety, OTP, and compliance reminders
+## Safety and compliance reminders
 
 <Callout kind="alert">
 
-- Always complete payment only through the Cashkr app using the official OTP flow described in [Vendor Payment OTP and Confirmation Flow](/vendor-payment-otp-confirmation-flow).
-- Never suggest or accept direct cash, UPI, or other off-app payment arrangements for Cashkr orders.
-- Never proceed with pickup if the customer clearly says they do not agree with the final price or are not comfortable sharing the OTP.
+- Pay the customer in full and record the method and proof on the order, as described in [Vendor Payment and Confirmation Flow](/vendor-payment-otp-confirmation-flow).
+- Never take the device before the customer confirms the money and signs.
+- Never proceed with pickup if the customer clearly says they do not agree with the final price or does not want to share the inspection code.
 
 </Callout>
 

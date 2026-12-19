@@ -29,7 +29,7 @@ Use this SOP when implementing or QA-ing the coupon field on the checkout page s
 
   <Step title="Update price in real time" icon="list-ordered">
 
-  After a successful validation, recalculate the order amount and show the updated value immediately in the price summary, indicating the applied discount and final payable value.
+  After a successful validation, recalculate the order amount and show the updated value immediately in the price summary, showing the coupon amount and the higher price the customer gets.
 
   </Step>
 
@@ -47,11 +47,11 @@ Use this SOP when implementing or QA-ing the coupon field on the checkout page s
 
 - **Discount type**
 
-  - Coupons are **flat-value discounts** (for example, reduce the price by Rs 400 from the device calculated price).
+  - Coupons **add a flat amount** to the price the customer gets (for example, ₹400 on top of the device calculated price). They never reduce it.
 
 - **Inputs to coupon applicability**
 
-  - **Base price**: Start from the **device calculated price**, then subtract the flat coupon value.
+  - **Base price**: Start from the **device calculated price**, then add the flat coupon value.
   - **User type**: Limit coupons by customer segment (for example, first-time users only, or all users).
   - **Device type**: Restrict coupons to specific device categories or models when required.
   - **Platform**: Apply rules based on where the user is placing the order (for example, web vs app vs other supported platforms).

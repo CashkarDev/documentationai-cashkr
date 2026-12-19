@@ -49,7 +49,7 @@ Early lifecycle state before the order is fully generated and visible in normal 
 Confirmed, fully created order that is ready for operational handling.
 
 - **Meaning**: The order is confirmed by the customer and fully created in the system with a stable Order ID.
-- **Typical trigger**: The customer taps Confirm Order on the Customer App or Website. Cashkr generates an Order ID, marks primary status as `Generated`, and sends the lead OTP to the customer's WhatsApp.
+- **Typical trigger**: The customer taps Confirm Order on the Customer App or Website. Cashkr generates an Order ID, and marks primary status as `Generated`.
 - **Where it appears**: Shown on customer Order Confirmation & Tracking and Track Orders screens, and available to the assignment logic that feeds the Vendor App.
 
 ### InProgress
@@ -57,16 +57,16 @@ Confirmed, fully created order that is ready for operational handling.
 Active order currently being handled by a vendor.
 
 - **Meaning**: A vendor is working on the order, from initial contact through pickup and inspection.
-- **Typical trigger**: A vendor unlocks or accepts the order from the Available Orders list in the Vendor App, moving it out of the pool of unclaimed leads.
-- **Where it appears**: Vendor App In Progress Orders list, customer Track Orders as an active order, and operational dashboards tracking open workload.
+- **Typical trigger**: A vendor accepts the order from **Orders → New** in the Vendor App, moving it out of the pool of unclaimed leads.
+- **Where it appears**: Vendor App **Orders → Active**, customer Track Orders as an active order, and operational dashboards tracking open workload.
 
 ### Completed
 
 Successfully finished order that has reached a good outcome.
 
-- **Meaning**: The vendor has completed OTP-based verification on-site, finished inspection, and confirmed the transaction.
-- **Typical trigger**: The vendor taps Complete Order in the Vendor App after OTP verification and inspection.
-- **Where it appears**: Customer history in Track Orders, Vendor App completed lists, and Admin Panel and reporting as `Completed` for payout and performance metrics.
+- **Meaning**: The vendor has started the visit with the customer's code, finished inspection, and paid the customer.
+- **Typical trigger**: The vendor taps **Finish order** in the Vendor App after payment and the customer's signature.
+- **Where it appears**: Customer history in Track Orders, Vendor App **Orders → Done**, and Admin Panel and reporting as `Completed` for performance metrics.
 
 ### Failed
 
@@ -98,7 +98,7 @@ Very early timeline marker that the order flow has started but is not yet fully 
 Point in time when the system has created the order after customer confirmation.
 
 - **Meaning**: Confirms that the order record now exists with an Order ID and is ready for assignment and tracking.
-- **Typical trigger**: The user taps Confirm Order. Cashkr generates an Order ID, sends a lead OTP to the customer's WhatsApp, sets primary status to `Generated`, and secondary status to `OrderGenerated`.
+- **Typical trigger**: The user taps Confirm Order. Cashkr generates an Order ID, sets primary status to `Generated`, and secondary status to `OrderGenerated`.
 
 ### Assigned
 
@@ -120,16 +120,16 @@ Vendor has committed to going to the customer's address.
 
 On-site inspection has begun.
 
-- **Meaning**: The vendor is performing inspection and has usually completed OTP verification with the customer.
-- **Typical trigger**: On-site, the vendor taps Inspection Started in the Vendor App after marking the order Out for Pickup and verifying the customer's OTP.
-- **Where it fits**: Still under primary `InProgress`, and unlocks subsequent options such as Complete Order and Requote.
+- **Meaning**: The vendor is performing inspection after entering the customer's 4-digit code.
+- **Typical trigger**: On-site, the vendor slides **Arrived**, enters the code the customer gets by email or WhatsApp, and takes a selfie.
+- **Where it fits**: Still under primary `InProgress`, and opens the final price step, where the vendor keeps the price or sends a new one.
 
 ### Completed
 
 Timeline marker that the order flow ended successfully.
 
 - **Meaning**: Confirms the final success state, mirroring the primary `Completed` lifecycle.
-- **Typical trigger**: After inspection and OTP verification, the vendor taps Complete Order in the Vendor App. The system sets both primary and secondary statuses to `Completed`, and the payout process starts.
+- **Typical trigger**: After paying the customer and taking their signature, the vendor taps **Finish order** in the Vendor App. The system sets both primary and secondary statuses to `Completed`.
 
 ### Failed
 
@@ -155,13 +155,13 @@ The most common successful lifecycle from a product perspective is:
 
   <Step title="Customer confirms the order" icon="arrow-right">
 
-  The customer completes the sell-device flow and taps Confirm Order on the Customer App or Website. Cashkr generates the Order ID, sends the lead OTP to the customer's WhatsApp, sets primary status to `Generated`, and secondary status to `OrderGenerated`. The order appears in customer tracking views such as Order Confirmation & Tracking and Track Orders.
+  The customer completes the sell-device flow and taps Confirm Order on the Customer App or Website. Cashkr generates the Order ID, sets primary status to `Generated`, and secondary status to `OrderGenerated`. The order appears in customer tracking views such as Order Confirmation & Tracking and Track Orders.
 
   </Step>
 
   <Step title="System assigns a vendor" icon="arrow-right">
 
-  The order becomes eligible for vendor assignment. When a vendor unlocks the order from the Available Orders list, the system treats this as accepting the order. The order moves out of Available Orders, appears in the vendor's In Progress Orders list, and secondary status changes to `Assigned` under primary `InProgress`.
+  The order becomes eligible for vendor assignment. When a vendor accepts the order from **Orders → New**, the order moves to the vendor's **Active** list, and secondary status changes to `Assigned` under primary `InProgress`.
 
   </Step>
 
@@ -171,15 +171,15 @@ The most common successful lifecycle from a product perspective is:
 
   </Step>
 
-  <Step title="Vendor starts inspection and verifies OTP" icon="arrow-right">
+  <Step title="Vendor arrives and starts inspection" icon="arrow-right">
 
-  On-site, the vendor taps Inspection Started in the Vendor App and verifies the customer's OTP. Secondary status becomes `InspectionStarted`. After OTP verification and inspection, the app shows options like Complete Order and Requote.
+  On-site, the vendor slides **Arrived**. The customer gets a 4-digit code by email or WhatsApp. The vendor enters it and takes a selfie. Secondary status becomes `InspectionStarted`. After inspection, the vendor keeps the price or sends a new price for the customer to accept.
 
   </Step>
 
   <Step title="Vendor completes or fails the order" icon="arrow-right">
 
-  If the offer is accepted and inspection passes, the vendor taps Complete Order. This sets primary and secondary status to `Completed` and triggers the payout queue. If the vendor cannot fulfill the order (for example, condition mismatch after requote), the vendor uses Fail or Fail After Requote, which sets primary and secondary status to `Failed` with an associated failure reason.
+  If the offer is accepted and inspection passes, the vendor pays the customer, takes their signature and taps **Finish order**. This sets primary and secondary status to `Completed`. If the vendor cannot fulfill the order (for example, condition mismatch after requote), the vendor uses Fail or Fail After Requote, which sets primary and secondary status to `Failed` with an associated failure reason.
 
   </Step>
 
@@ -201,13 +201,14 @@ Once the vendor adds credits and unlocks the reserved lead, the order transition
 
 Customers mainly experience statuses through confirmation and tracking screens.
 
-- **Order Confirmation & Tracking** shows the order as `Generated` after confirmation and sends the lead OTP.
+- **Order Confirmation & Tracking** shows the order as `Generated` after confirmation.
 - **Track Orders** presents active statuses like `Generated`, `Assigned`, `OutForPickup`, and `InProgress`, and moves orders with `Completed` and `Failed` into history.
 
 <Callout kind="info">
 
-- Allow customers to reschedule pickup only while primary status is `Generated` and **before** any vendor is assigned.
-- Once a vendor is assigned (secondary `Assigned`, primary `InProgress`), block reschedule from the customer side and route changes through the vendor or support.
+- **Customer App:** reschedule shows while the order is Booked for the customer. That covers `Generated`, `Reserved` and `Assigned`, until the vendor is `OutForPickup`.
+- **Live website:** reschedule shows only while primary status is `Generated`.
+- The backend makes the final decision. See [Reschedule Pickup](/reschedule-pickup).
 
 </Callout>
 
@@ -266,7 +267,7 @@ Use these pages for deep dives into specific behaviors related to order status:
 
   <Card title="Complete" href="/complete" icon="check-circle" cta="When orders complete">
 
-  Preconditions for completion, OTP verification, and payout triggering.
+  Inspection code, final price, customer payment and signature.
 
   </Card>
 
@@ -288,7 +289,7 @@ Use these pages for deep dives into specific behaviors related to order status:
 
   <Card title="Order Confirmation & Tracking" href="/order-confirmation-tracking" icon="info" cta="Customer status view">
 
-  Customer confirmation, OTP sending, and status visibility right after order generation.
+  Customer confirmation and status visibility right after order generation.
 
   </Card>
 

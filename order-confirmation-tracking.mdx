@@ -65,7 +65,8 @@ The tracking and new-offer routes were still missing on **production** on 19 Dec
 | **Reschedule** | Booked | See [Reschedule Pickup](/reschedule-pickup) |
 | **Cancel** | Booked | Reasons come from the server (`customer/cancel-reasons`). "The time doesn't work" opens Reschedule instead |
 | **Instructions for the Cashboy** | Open orders | Tags and a note, e.g. gate code |
-| **Change address** | Open orders | Pincode cannot change |
+| **Change address** | Booked, until the Cashboy is on the way | Pincode cannot change |
+| **Call the Cashboy** | After a Cashboy is assigned | Uses the masked number on the order. No number, no Call button |
 | **Chat with Cashboy** | After a Cashboy is assigned | In-app chat (`chat/rooms` + socket) |
 | **PIN** | At pickup | Customer gives the PIN to the Cashboy to confirm the handover |
 | **Invoice / handover receipt** | After pickup | PDF (`Invoice/:id`) |

@@ -14,9 +14,9 @@ Each device type has its own configurable inspection duration managed from the A
 ## How it works
 
 <Steps>
-<Step title="Start inspection after OTP verification" icon="play-circle">
+<Step title="Start inspection after the customer's code" icon="play-circle">
 
-The timer begins when the vendor taps **Inspection Started** in the Vendor App during the Out for Pickup flow. This happens after the order is marked for pickup and the customer lead OTP is entered successfully.
+The vendor slides **Arrived**, enters the customer's 4-digit code and takes a selfie. The inspection then starts and the timer begins.
 
 </Step>
 
@@ -65,20 +65,27 @@ If the timer expires, the vendor cannot complete or fail the order without first
 
 ## Admin configuration
 
-Admins configure the inspection duration for each device type from the Admin Panel on the [Inspection Duration](/inspection-duration) page under Settings. Changes apply immediately to all new inspections that start after the configuration update.
+Admins configure the inspection duration for each device type from the Admin Panel on the [Inspection Duration](/inspection-duration) page (**Vendors → Roster → Inspection Durations**). Changes apply immediately to all new inspections that start after the configuration update.
 
 ## Vendor app behavior
 
-The countdown timer appears on the inspection screen as soon as the vendor taps **Inspection Started**. The timer counts down from the configured duration for the device type attached to the order.
+The countdown timer appears as soon as the inspection starts. The timer counts down from the configured duration for the device type attached to the order.
 
 If the timer reaches zero, the app shows a delay reason selection screen before allowing the vendor to continue. This keeps the inspection flow moving while ensuring the delay is explained in a consistent, structured way.
 
-Common delay reasons can include:
+The delay reasons in the app are:
 
-- Customer had questions about pricing
-- Device condition required deeper inspection
-- Customer was not ready at pickup location
-- Network or app issues during inspection
+- Customer was still backing up or resetting the device
+- Customer negotiating on the final price after inspection
+- Device was locked (pattern, password, iCloud, MDM or EMI lock)
+- Device did not match the booking
+- Extra testing required
+- More than one device inspected in this visit
+- App not working or no network at customer location
+- Waiting for price approval or support response from Cashkr
+- Inspection was completed on time, only submission was delayed
+
+The app asks for the reason once per order.
 
 After selecting a reason, the vendor returns to the normal Complete or Fail flow and finishes the order as usual.
 
@@ -87,13 +94,13 @@ After selecting a reason, the vendor returns to the normal Complete or Fail flow
 | Data Point | Description | When Captured |
 |---------|-------------|---------------|
 | Inspection timer duration | The configured maximum inspection time for the device type | When inspection starts |
-| Total time taken | Actual elapsed time from Inspection Started to order completion or failure | When vendor completes or fails |
+| Total time taken | Actual elapsed time from inspection start to order completion or failure | When vendor completes or fails |
 | Delay reason | The reason selected by the vendor for exceeding the timer | Only if the timer expired before completion or failure |
 | Timer status (within/exceeded) | Derived flag indicating whether the vendor finished within or beyond the configured duration | When vendor completes or fails |
 
 ## Device type durations
 
-Each supported device type uses a configurable inspection duration set by admins from **Admin Panel > Settings > Inspection Duration**. The values below represent configurable duration slots, not fixed defaults.
+Each supported device type uses a configurable inspection duration set by admins from **Vendors → Roster → Inspection Durations**. The values below represent configurable duration slots, not fixed defaults.
 
 | Device Type | Configurable Duration |
 |------------|------------------------|
@@ -105,6 +112,10 @@ Each supported device type uses a configurable inspection duration set by admins
 | Headphone | Admin-defined |
 | Watch | Admin-defined |
 | Console | Admin-defined |
+| Drone | Admin-defined |
+| TV | Admin-defined |
+| AC | Admin-defined |
+| Desktop | Admin-defined |
 
 ## Where timer data appears
 

@@ -51,8 +51,12 @@ Help confused users navigate to Sell Device.
 
 - Phone  
 - Laptop  
-- MacBook  
 - Tablet / iPad  
+- Mac / iMac  
+- Earbuds / headphones  
+- Watch  
+- Console  
+- Camera  
 
 **Internal notes**
 
@@ -90,15 +94,17 @@ Help confused users navigate to Sell Device.
 
 Condition selection decides the initial estimated price.
 
+In the Customer App the first question is always **"Does it turn on?"**, and each question has its own page.
+
 **For phones**
 
-- Display condition (cracks, green line, spots)  
-- Body condition  
-- Battery health  
-- Camera working  
-- Face ID or Touch ID  
-- Buttons and ports  
-- Functional faults  
+- Whether it turns on  
+- Age of the phone  
+- Screen condition  
+- Back and sides  
+- SIM tray (some iPhones only)  
+- Anything damaged, repaired or not working  
+- Bill, box and charger  
 
 **For laptops and MacBooks**
 
@@ -111,7 +117,7 @@ Condition selection decides the initial estimated price.
 
 **Internal notes**
 
-- Price is not locked at this stage.  
+- The customer does not have a price yet at this stage. It is held for 3 days once it is shown.  
 - Wrong selection leads to price changes after vendor inspection.  
 - Sales and CX must set the correct expectation with the customer.
 
@@ -131,10 +137,11 @@ Condition selection decides the initial estimated price.
 
 - Estimated price  
 - Option to Sell Now or Continue  
+- In the Customer App: the exact price after OTP, and the date until which it is held  
 
 <Callout kind="info">
 
-Estimated price is not the final price. The final price is confirmed only after the vendor inspects the actual device condition.
+The price is **held for 3 days**. If the customer books in that time and the device matches the answers, they get this price. The final price is confirmed when the vendor inspects the device, and it can change if the condition is different.
 
 </Callout>
 
@@ -247,7 +254,7 @@ Sales and CX often handle customer questions at this point, so they must underst
 
 Q: Will the price change later?
 
-Script: “Price may change depending on actual condition after inspection.”
+Script: “Your price is held for 3 days. If the device matches what you told us, you get this price. It can change only if the condition is different at inspection.”
 
 </Expandable>
 
@@ -271,7 +278,7 @@ Q: Is pickup free?
 
 Q: When will the vendor come?
 
-“Usually the same day or next day, depending on availability.”
+“In the slot you choose: 10 AM to 1 PM, 1 to 4 PM, or 4 to 8 PM, within the next 7 days.”
 
 </Expandable>
 
@@ -279,7 +286,7 @@ Q: When will the vendor come?
 
 Q: Can I change my address after placing order?
 
-“Yes, before the vendor arrives you can update it.”
+“Yes, until the Cashboy is on the way. The pincode cannot be changed.”
 
 </Expandable>
 
@@ -349,7 +356,7 @@ Device Type → Model → Variant → Condition → Price → Address → Create
 
 **Internal teams should remember**
 
-- Price shown is an estimate.  
+- Price shown is held for 3 days, subject to inspection.  
 - Device condition is the key factor in final pricing.  
 - Proper address is essential.  
 - Serviceable pincode is required.  

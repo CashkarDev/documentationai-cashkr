@@ -85,10 +85,10 @@ There are six major SLA categories, each with defined violation types.
 
 | Violation                 | Description                                                               |
 | ------------------------- | ------------------------------------------------------------------------- |
-| Delayed payment           | Vendor delays OTP payment after inspection.                               |
-| Offline payment attempt   | Vendor attempts Google Pay, PhonePe, cash, or other offline payment.     |
+| Delayed payment           | Vendor delays paying the customer after the price is agreed.              |
+| Deal outside the order    | Vendor pays less than the app price, or does not record the real payment method and proof. Cash, UPI and bank transfer are allowed methods in the app. |
 | Taking device before payment | Vendor takes the device before payment completion (major violation, fraud risk). |
-| Entering OTP without customer consent | Vendor enters payment OTP without clear customer permission.           |
+| Misusing the inspection code | Vendor enters the customer's 4-digit code without clear customer permission. |
 
 </Tab>
 
@@ -110,7 +110,7 @@ There are six major SLA categories, each with defined violation types.
 | Tampering with device            | Vendor removes parts or intentionally damages it. |
 | Forcing customer for lower price | Vendor uses coercion or pressure to reduce price. |
 | Asking for extra money / hidden charges | Vendor asks for extra or hidden charges.          |
-| Using personal UPI for payment   | Vendor uses personal UPI for customer payment (against policy). |
+| False payment proof              | Vendor uploads a fake or edited payment screenshot. |
 | Fake location / fake completion mark | Vendor manipulates system location or completion status. |
 
 </Tab>
@@ -124,7 +124,7 @@ SLA violations fall into three severity categories. Use these levels to decide t
 | Level                     | Examples                                             | Default action                                      |
 | ------------------------- | ---------------------------------------------------- | --------------------------------------------------- |
 | Level 1 — Minor           | Late by a small margin, customer not responding, low-impact issues | Warning and education.                              |
-| Level 2 — Major           | No-show, wrong inspection, rude behaviour, offline payment attempt | Credit deduction, lead limit reduction, SLA strike. |
+| Level 2 — Major           | No-show, wrong inspection, rude behaviour, deal outside the order | Credit deduction, lead limit reduction, SLA strike. |
 | Level 3 — Critical / Fraud | Taking device without payment, fake entries, intentional cheating, threatening customer | Immediate hold or block, escalation to Ops Manager, possible legal action. |
 
 ## SLA violation tracking system
@@ -253,7 +253,7 @@ Use this matrix to decide credits and escalation for common scenarios.
 | Minor delay                  | Maybe         | No                | Active        | No          |
 | Wrong inspection             | Yes           | Yes               | Strike        | Yes         |
 | Rude behaviour               | Yes           | Yes               | Strike        | Yes         |
-| Offline UPI attempt          | Yes           | Yes               | Hold          | Yes         |
+| Deal outside the order       | Yes           | Yes               | Hold          | Yes         |
 | No-show                      | Yes           | Yes               | Strike        | Yes         |
 | Device taken without payment | Yes           | Yes (full)        | Block         | Immediate   |
 | Customer rejects price       | No            | No                | Active        | No          |
@@ -298,7 +298,7 @@ Use these standard messages when communicating SLA actions to vendors.
 - Vendor fault
 - Wrong inspection
 - No-show
-- Offline payment
+- Deal outside the order
 - Behaviour issue
 
 ### Always refund credits when
@@ -306,7 +306,7 @@ Use these standard messages when communicating SLA actions to vendors.
 - Customer fault
 - Mismatch created by customer
 - Customer cancels
-- OTP issues from customer side
+- Inspection code issues from customer side
 
 ## Quick overview
 

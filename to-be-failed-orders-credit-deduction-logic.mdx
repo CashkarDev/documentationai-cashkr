@@ -1,11 +1,13 @@
 ---
 title: "To Be Failed Orders and Credit Deduction Logic"
-description: Training guide for Vendor App, Ops, CX, and Finance teams on handling To Be Failed orders, credit deductions, refunds, and wallet adjustments.
+description: Training guide for Vendor App, Ops, CX, and Finance teams on handling To Be Failed orders, credit deductions, and credit refunds.
 ---
 
 ## Overview
 
-Use this guide when a vendor cannot complete a pickup and the order moves into a To Be Failed state. It aligns Vendor App, Ops, CX, and Finance teams on fail reasons, credit and wallet logic, internal review flow, and strict rules for deductions and refunds.
+Use this guide when a vendor cannot complete a pickup and the order moves into a To Be Failed state. It aligns Vendor App, Ops, CX, and Finance teams on fail reasons, credit logic, internal review flow, and strict rules for deductions and refunds.
+
+"To Be Failed" is the internal name. In the Vendor App the button is **Fail**, and the order then shows that Cashkr is reviewing it.
 
 A To Be Failed order is any order where the vendor cannot complete pickup successfully due to:
 
@@ -37,7 +39,14 @@ These are not instantly failed. Ops verifies before marking the order as Failed 
 
 ## Types of To Be Failed reasons
 
-There are two categories of reasons: customer-side (vendor not at fault) and vendor-side (vendor at fault).
+There are two categories for the review: customer-side (vendor not at fault) and vendor-side (vendor at fault). These are Ops review categories, not the exact names in the app.
+
+### Reasons a vendor can pick in the app
+
+- **Before a new price is sent:** Not Interested In Selling, Sold Device Elsewhere, Not Reachable Or Responding, Was Just Checking, Getting Better Price Elsewhere, Rescheduled Multiple Times, Customer Out Of Town Area, Duplicate Lead, RoadSide Pickup, Dealer Lead, Cancelled By Customer (told in chat), Finance Phone, Clone Device, Others.
+- **After a new price is sent:** Requote Price Not Accepted, Finance Phone, Wrong Model, Clone Device, Not Interested In Selling, Others.
+
+Every fail needs a selfie. Some reasons also need a photo, a signature, the prices, or a written note. See [Out for Pickup or Fail](/out-for-pickup-or-fail).
 
 ### Customer-side fail reasons (vendor not at fault)
 
@@ -50,14 +59,13 @@ These reasons do not deduct credits.
 | Customer Address Wrong       | Vendor reached but not found      |
 | Customer Not Available       | Customer not at home              |
 | Customer Changed Mind        | Customer opted not to sell        |
-| OTP Not Provided             | Customer refuses or delays payment OTP |
+| Inspection Code Not Shared   | Customer refuses to share the 4-digit inspection code |
 | Device Not Charged / Not Accessible | Cannot verify device               |
 | Customer Asking Higher Price | Beyond platform price             |
 
 Result:
 
 - Credits returned  
-- Wallet untouched  
 - Vendor performance unaffected  
 
 ### Vendor-side fail reasons (vendor at fault)
@@ -72,7 +80,7 @@ These reasons lead to credit deduction and sometimes an SLA penalty.
 | Arrived Late Beyond SLA       | Customer cancels due to vendor delay      |
 | Rude Behaviour                | Customer reports behaviour issue          |
 | Device Taken Without Payment  | Serious fraud                              |
-| Attempting Offline Payment    | Google Pay, Cash, PhonePe                 |
+| False Payment Record          | Short payment, or an edited or wrong payment screenshot |
 | Multiple Cancels by Vendor    | Pattern of poor behaviour                  |
 | Failing to Understand Device Condition | Inaccurate inspections                    |
 | Asking for Extra Charges      | Illegal behaviour                          |
@@ -86,7 +94,7 @@ Result:
 
 ## Credit deduction logic
 
-When an order is unlocked, credits are deducted instantly.
+When an order is accepted (unlocked), credits are deducted instantly.
 
 - **Situation 1 → Vendor not at fault:** Credits should be refunded fully after Ops review.  
 - **Situation 2 → Vendor is at fault:** Credits are not refunded.
@@ -97,21 +105,11 @@ General rule: if the vendor made a mistake, credits are deducted. If the custome
 
 </Callout>
 
-## Wallet deduction logic
+## If the customer was already paid
 
-Wallet is not involved until payment is attempted.
+The Vendor App has no money wallet. The vendor pays the customer directly by cash, UPI or bank transfer, so there is no wallet amount to reverse.
 
-Wallet is refunded only when:
-
-- Vendor paid customer (rare scenario before failure)  
-- Ops changes order to failed and triggers refund  
-- Payment must be reversed  
-
-<Callout kind="info">
-
-Wallet is not touched in most failure cases. Wallet comes into play only when payment has already happened and needs to be reversed.
-
-</Callout>
+If an order fails after the customer was paid, collect the payment proof and UTR and escalate to Ops and Finance. Credits are reviewed separately.
 
 ## Internal review flow (Ops)
 
@@ -121,7 +119,7 @@ Every To Be Failed order goes through a 5 step process.
 
 <Step title="Vendor submits fail reason" icon="edit">
 
-Vendor selects a fail reason and adds a short explanation in the system.
+Vendor taps **Fail**, selects a reason and takes a selfie. Some reasons also need a photo, signature, prices or a note.
 
 </Step>
 
@@ -146,8 +144,7 @@ Ops verifies the case using:
 
 <Step title="Update vendor balance" icon="database">
 
-- Adjust credits  
-- Adjust wallet if needed  
+- Return or keep the credits. The vendor sees the result under **Credits for this order**.  
 
 </Step>
 
@@ -185,9 +182,9 @@ Vendor reaches beyond SLA and customer cancels due to delay.
 - If customer chose wrong options → Credits refunded  
 - If vendor claims wrongly → Credits deducted  
 
-### Example 4: Vendor tries offline payment
+### Example 4: False payment record
 
-Vendor attempts payment outside the app such as Google Pay, Cash, or PhonePe.
+Vendor takes the device without paying the full amount, or uploads a false payment screenshot. Cash, UPI and bank transfer are allowed methods; the violation is not paying or giving false proof.
 
 - Major violation  
 - Credits deducted  
@@ -226,7 +223,7 @@ Treat these as strict rules. Always approve credit refunds in these customer iss
 - Customer unreachable  
 - Customer wrong device details  
 - Customer changed mind  
-- Customer refuses OTP  
+- Customer refuses to share the inspection code  
 - Customer unavailable after agreed time  
 - Customer only wants higher price  
 - Customer cancels before inspection  
@@ -249,8 +246,7 @@ Use this section as a quick recap during vendor workshops.
 - Legit mismatch  
 - Price disagreement  
 
-**Wallet refund:**
+**If the customer was already paid:**
 
-- Only when payment already happened  
-- Never automatic  
-- Only through Admin panel
+- There is no wallet refund in the app  
+- Escalate to Ops and Finance with the payment proof

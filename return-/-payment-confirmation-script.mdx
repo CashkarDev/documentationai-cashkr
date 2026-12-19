@@ -1,7 +1,7 @@
 ---
 title: Return / Payment Confirmation Script
 description: >-
-  Handle payment confirmation and return requests calmly while following OTP
+  Handle payment confirmation and return requests calmly while following
   payment, verification, and approval rules.
 ---
 <Callout kind="info" collapsed="false">
@@ -11,7 +11,7 @@ description: >-
 
   - Customer says payment not received after pickup
 
-  - Customer asks for return or refund after OTP payment
+  - Customer asks for return or refund after payment
 
   - Vendor or internal team raises payment/return confusion
 
@@ -26,9 +26,9 @@ description: >-
 
   - **Do not promise instant refund or return.** Say you will verify with Ops/Finance.
 
-  - **No return** if customer has **already confirmed OTP and payment is successful** and it is just a change-of-mind.
+  - **No return** if customer has **already been paid and has signed** and it is just a change-of-mind.
 
-  - Payment must be through **wallet → OTP → bank transfer inside app** only. No cash, UPI, or offline transfers.
+  - The vendor pays the customer directly by **cash, UPI or bank transfer**, or Amazon gift card when offered. There is no payment OTP and no vendor wallet.
 </Callout>
 
 ## Before you speak (internal checklist)
@@ -51,11 +51,11 @@ description: >-
   </Step>
 
   <Step title="Verify payment status first" icon="database" title-type="p">
-    - Check vendor wallet deduction and payout logs.
+    - Check the payment method and amount saved on the order.
 
-    - Check payment timestamp, transaction ID, and status.
+    - For UPI or bank transfer, check the screenshot: amount, date, and UTR.
 
-    - Confirm if bank transfer shows as successful or still pending.
+    - Check if the customer's signature is on the order.
 
     - If no valid payment found, treat as **no payment**. No return flow.
   </Step>
@@ -63,7 +63,7 @@ description: >-
   <Step title="Check return eligibility (only if payment confirmed)" icon="shield" title-type="p">
     - Confirm reason for return; check if it is **system/vendor fault** or **customer regret**.
 
-    - Remember: **no return** for change-of-mind or regret after correct OTP payment.
+    - Remember: **no return** for change-of-mind or regret after correct payment and signature.
 
     - Follow `/return-flow-payment-confirmation` SOP for eligibility rules.
   </Step>
@@ -149,21 +149,21 @@ description: >-
 
     **2) While checking**
 
-    "I am checking your order and payment details in our system right now. This will take a minute because I need to confirm the wallet deduction, OTP payment status, and bank transfer logs. Stay on the line; I will update you shortly."
+    "I am checking your order and payment details in our system right now. This will take a minute because I need to confirm the payment method, the amount, and the payment proof. Stay on the line; I will update you shortly."
 
     **3) Path 1: No payment found in system**
 
-    "I have checked your order, vendor wallet, and payment logs. As of now, our system is not showing any successful payment for this order.
+    "I have checked your order and payment details. As of now, our system is not showing any payment for this order.
 
-    Payment on Cashkr always happens only through our app flow using OTP, not through cash or UPI outside the app.
+    Our partner should pay you the full amount by cash, UPI or bank transfer before taking the device and before you sign.
 
     For now, we will treat this as **no payment received in system**. We will still log your concern and verify once more internally. You will get an update from us after we check with the Finance and Ops team."
 
     **4) Path 2: Payment successful, but customer not credited**
 
-    "Thank you for waiting. Our system shows that the OTP payment is successful and the payout is initiated to your bank account. Sometimes, banks can take some time to reflect the amount.
+    "Thank you for waiting. Our system shows that the partner paid ₹\[Amount] by \[UPI / bank transfer]. The UTR number is \[UTR]. Sometimes, banks can take some time to reflect the amount.
 
-    I will now raise this to our Finance team with your order ID, payment time, and transaction details. They will verify the payout with the bank and confirm whether the amount is already credited or still in process.
+    I will now raise this to our Finance team with your order ID, payment time, and transaction details. They will verify it with the partner and confirm whether the amount is already credited or still in process.
 
     I cannot promise an instant refund or reversal, but we will verify this and share a clear update with you. You will receive an update on this number."
 
@@ -171,15 +171,15 @@ description: >-
 
     **1) Eligibility check (first response)**
 
-    "I understand you want to return the device or stop the order even after the payment OTP is confirmed. I will first check if this case is eligible for a return as per our policy.
+    "I understand you want to return the device or stop the order after the payment is done. I will first check if this case is eligible for a return as per our policy.
 
-    Returns are only allowed in specific cases like system or vendor fault. They are not allowed for change-of-mind after a correct OTP payment. Let me check your order notes and details."
+    Returns are only allowed in specific cases like system or vendor fault. They are not allowed for change-of-mind after you have been paid and have signed. Let me check your order notes and details."
 
     **2) Not eligible (change-of-mind / regret)**
 
-    "I have checked your order and there is no issue recorded with the device condition or our process. The payment was done correctly through OTP and confirmed on your side as well.
+    "I have checked your order and there is no issue recorded with the device condition or our process. The payment was done correctly and you signed to confirm it.
 
-    As per our policy, we are not allowed to process returns or refunds for change-of-mind after a successful OTP payment.
+    As per our policy, we are not allowed to process returns or refunds for change-of-mind after a successful payment.
 
     I understand this may not be the answer you were hoping for, but we need to follow the same rules for every customer to keep the system fair."
 
@@ -207,21 +207,21 @@ description: >-
 
     **2) While checking**
 
-    "Main abhi aapka order, vendor wallet aur payment details system mein check kar raha/rahi hoon. Isme ek do minute lag sakte hain kyunki mujhe OTP payment status aur bank transfer logs bhi verify karne hain. Aap line pe hi rahiye, main aapko update deta/deti hoon."
+    "Main abhi aapka order aur payment details system mein check kar raha/rahi hoon. Isme ek do minute lag sakte hain kyunki mujhe payment method, amount aur payment proof verify karna hai. Aap line pe hi rahiye, main aapko update deta/deti hoon."
 
     **3) Path 1: No payment found in system**
 
-    "Maine aapka order, vendor wallet aur payment logs check kar liye hain. Abhi ke hisaab se hamare system mein is order ke liye koi successful payment show nahi ho raha.
+    "Maine aapka order aur payment details check kar liye hain. Abhi ke hisaab se hamare system mein is order ke liye koi payment show nahi ho raha.
 
-    Cashkr par payment sirf app ke through OTP se hota hai, cash ya UPI se bahar payment allow nahi hai.
+    Partner ko device lene se pehle aur aapke sign karne se pehle poora amount cash, UPI ya bank transfer se dena hota hai.
 
     Abhi ke liye hum isko **payment system mein receive nahi hua** maan rahe hain. Phir bhi main aapki concern ko log kar raha/rahi hoon aur Finance aur Ops team se dobara cross check karwaunga/karwaungi. Verification ke baad hum aapko is number par update denge."
 
     **4) Path 2: Payment successful, but customer not credited**
 
-    "Shukriya hold pe rehne ke liye. Hamare system mein OTP payment successful dikh raha hai aur payout aapke bank ke liye initiate ho chuka hai. Kabhi kabhi bank side se amount reflect hone mein time lag sakta hai.
+    "Shukriya hold pe rehne ke liye. Hamare system mein dikh raha hai ki partner ne ₹\[Amount] \[UPI / bank transfer] se pay kiya hai. UTR number \[UTR] hai. Kabhi kabhi bank side se amount reflect hone mein time lag sakta hai.
 
-    Ab main ye case hamari Finance team ko forward karunga/karungi. Woh transaction details aur bank ke sath verify karenge ki amount credit ho chuka hai ya abhi process mein hai.
+    Ab main ye case hamari Finance team ko forward karunga/karungi. Woh partner ke sath transaction details verify karenge ki amount credit ho chuka hai ya abhi process mein hai.
 
     Main abhi turant refund ya reversal ka promise nahi kar sakta/sakti, lekin hum zaroor verify karke aapko clear update denge. Aapko isi number par update milega."
 
@@ -229,15 +229,15 @@ description: >-
 
     **1) Eligibility check (first response)**
 
-    "Mujhe samajh aa raha hai ki aap payment OTP ke baad order cancel karna ya device wapas dena chahte ho. Main pehle check karunga/karungi ki hamari policy ke hisaab se ye case return ke liye eligible hai ya nahi.
+    "Mujhe samajh aa raha hai ki aap payment ke baad order cancel karna ya device wapas dena chahte ho. Main pehle check karunga/karungi ki hamari policy ke hisaab se ye case return ke liye eligible hai ya nahi.
 
-    Hamari policy mein sirf kuch special cases mein hi return allow hota hai, jaise system error ya vendor ki galti. Sirf soch badal jane ya opinion change hone par, OTP payment ke baad return allow nahi hai. Main abhi aapka order detail check karta/karti hoon."
+    Hamari policy mein sirf kuch special cases mein hi return allow hota hai, jaise system error ya vendor ki galti. Sirf soch badal jane ya opinion change hone par, payment aur sign ke baad return allow nahi hai. Main abhi aapka order detail check karta/karti hoon."
 
     **2) Not eligible (change-of-mind / regret)**
 
-    "Maine aapka order check kiya. Device condition ya process ke regarding koi issue record nahi hai, aur payment aapne OTP se confirm bhi kiya tha.
+    "Maine aapka order check kiya. Device condition ya process ke regarding koi issue record nahi hai, aur payment milne ke baad aapne sign bhi kiya tha.
 
-    Policy ke hisaab se, successful OTP payment ke baad sirf change-of-mind ya regret ke reason se hum return ya refund process nahi kar sakte.
+    Policy ke hisaab se, successful payment ke baad sirf change-of-mind ya regret ke reason se hum return ya refund process nahi kar sakte.
 
     Mujhe pata hai ye sun kar aapko accha nahi lagega, lekin humein sab customers ke liye same rule follow karna padta hai, taaki system fair rahe."
 
@@ -265,9 +265,9 @@ description: >-
   <Expandable title="Customer says no SMS received for payment" default-open="false">
     "Thank you for sharing this.
 
-    On our side, I will check if any OTP payment or payout is showing against your number and order ID.
+    On our side, I will check which payment method and amount are saved on your order.
 
-    Payment with Cashkr is always through our app using OTP and then bank transfer. If there is no OTP and no SMS from bank, it usually means the payment is not completed.
+    If you were paid by UPI or bank transfer, please also check your bank or UPI app, because the SMS can be late. I will check the UTR number on our side.
 
     Let me verify this in our system. If there is no payment, we will guide you on the correct process and keep a note of your issue."
   </Expandable>
@@ -275,15 +275,15 @@ description: >-
   <Expandable title="Customer says amount not credited to bank" default-open="false">
     "I understand your concern that the amount has not yet come into your bank account.
 
-    I will first confirm in our system whether the vendor wallet was deducted and payout initiated for your order. If payment is successful on our side, sometimes banks take time to show the credit.
+    I will first check the payment proof and UTR saved on your order. If the payment was successful, sometimes banks take time to show the credit.
 
-    I will raise this to Finance with your transaction details. They will verify with payout logs and bank. I cannot confirm a refund right now, but I will ensure the case is tracked and you receive an update."
+    I will raise this to Finance with your transaction details. They will verify it with the partner. I cannot confirm a refund right now, but I will ensure the case is tracked and you receive an update."
   </Expandable>
 
   <Expandable title="Payment shows deducted on vendor side but customer not credited" default-open="false">
-    "You are saying the vendor is showing that amount is deducted from their wallet, but you have not received money yet.
+    "You are saying the vendor's bank or UPI app shows the amount as paid, but you have not received money yet.
 
-    I will double-check vendor wallet logs, payout status, and your order timeline. If vendor wallet is debited and payout is triggered, we will treat this as a **payout verification case** and send it to Finance.
+    I will double-check the payment screenshot, the UTR, and your order timeline. If the money left the vendor's account, we will treat this as a **payout verification case** and send it to Finance.
 
     Till Finance confirms from their side, avoid giving any assurance of refund or extra payment to the customer. Keep the communication as: 'We are verifying with our Finance team and will update you.'"
   </Expandable>
@@ -291,9 +291,9 @@ description: >-
   <Expandable title="Return not eligible (change of mind)" default-open="false">
     "I hear that you want to return the device because you changed your mind.
 
-    I have checked your order history and there is no documented issue with device condition, inspection, or process. Payment was done correctly via OTP and confirmed by you at the time of pickup.
+    I have checked your order history and there is no documented issue with device condition, inspection, or process. Payment was done correctly and you signed to confirm it at the time of pickup.
 
-    As per our return SOP, we cannot approve returns when it is only change-of-mind after a successful OTP payment. You can say:
+    As per our return SOP, we cannot approve returns when it is only change-of-mind after a successful payment. You can say:
 
     'We understand your situation, but as per Cashkr policy, return or refund is not possible in this case because the payment and pickup were completed correctly. We must follow the same rules for everyone.'"
   </Expandable>
@@ -323,11 +323,11 @@ description: >-
 
     - Note call type: payment not received, return request, or both.
 
-    - Capture whether OTP payment is confirmed or not.
+    - Capture the payment method and whether the payment is confirmed or not.
   </Step>
 
   <Step title="Attach proofs and system checks" icon="database" title-type="p">
-    - Attach screenshots of vendor wallet, payout logs, and payment dashboard.
+    - Attach the payment details and screenshot from the order.
 
     - Add customer screenshots: bank SMS, app statement, or WhatsApp messages.
 
@@ -366,8 +366,8 @@ description: >-
     End-to-end rules for when returns are allowed and how to confirm payments before deciding.
   </Card>
 
-  <Card title="Vendor payment OTP and confirmation flow" href="/vendor-payment-otp-confirmation-flow" icon="lock" cta="Review flow" horizontal="false">
-    Standard wallet → OTP → bank flow for vendor payments; no cash or UPI allowed.
+  <Card title="Vendor payment and confirmation flow" href="/vendor-payment-otp-confirmation-flow" icon="lock" cta="Review flow" horizontal="false">
+    How vendors pay customers by cash, UPI or bank transfer, and what proof is saved.
   </Card>
 
   <Card title="Handling refunds, wallet and credits reversal" href="/handling-refunds-wallet-credits-reversal-flow" icon="database" cta="Read refund rules" horizontal="false">

@@ -1,88 +1,79 @@
 ---
 title: Agent Assignment Script (Explaining Pickup Agent Flow)
-description: Training script for explaining how pickup agents are auto-assigned after unlock, how tracking, failures, payments, and escalations work, and how vendor credits stay safe.
+description: Training script for explaining how vendors add their own Cashboys, assign them to orders, and stay responsible for the pickup, payment and credits.
 ---
 
 **Used by:** Vendor Management / Operations Team  
-**Purpose:** Explain the pickup agent assignment and visit flow clearly to vendors, reduce confusion, and protect trust around credits and payments.
+**Purpose:** Explain clearly who goes for the pickup, how a vendor assigns a Cashboy, and how credits and payment work when a Cashboy does the visit.
 
 ## Key rules to remember
 
 <Callout kind="info">
 
-Pickup agents are assigned automatically by the system after the vendor unlocks an order. Vendors do not choose or assign pickup agents manually.
+The vendor who accepts the order does the pickup. They can go themselves or assign one of their **own Cashboys** (pickup agents) in the Vendor App. The app does not assign a Cashkr agent automatically.
 
 </Callout>
 
 <Callout kind="alert">
 
-Only Cashkr-authorized pickup agents can complete pickups. Do not commit or encourage any personal or third-party pickup outside the Cashkr network.
+Only a Cashboy added to the vendor's team in the app should do a pickup. Do not let a vendor send a person who is not added in the app.
 
 </Callout>
 
 <Callout kind="tip">
 
-Reassure vendors that their credits and payouts stay safe when issues are due to agent error or system-level problems. Always mention logs, photos, and timestamps.
+The vendor stays responsible for the Cashboy's behaviour, inspection and payment. The credits for the order are always the vendor's.
 
 </Callout>
 
-<Callout kind="info">
-
-For delays or missed pickups beyond the standard time window, check the assigned agent status, then trigger escalation or reassignment as per SLA.
-
-</Callout>
-
-## What happens after vendor unlocks an order
-
-Use this mental model to explain the flow confidently in your own words.
+## How it works
 
 <Steps>
 
-<Step title="Order unlock and credit deduction" icon="check-circle">
+<Step title="Vendor adds a Cashboy" icon="user-plus">
 
-- Vendor unlocks the order in the Vendor App.
-- The system deducts the required credits from the vendor wallet instantly.
-- The order moves into pickup processing.
-
-</Step>
-
-<Step title="Automatic pickup agent assignment" icon="users">
-
-- System auto-assigns a verified Cashkr pickup agent based on the customer pincode and vendor coverage.
-- Assignment usually completes within 10 minutes.
-- The agent receives customer and device details directly in the pickup app.
+- Open **Account → Team** and add the Cashboy.
+- There are three steps: details, Aadhaar, and OTP verification on the Cashboy's phone.
+- Only approved Cashboys can be sent on orders. See [Add Agents](/add-agents).
 
 </Step>
 
-<Step title="Pickup visit and inspection" icon="monitor">
+<Step title="Vendor accepts the order" icon="check-circle">
 
-- The assigned agent visits the customer within the scheduled time slot.
-- During the visit, the agent verifies device condition, captures photos, and logs GPS/timestamp proof.
-- The agent updates the pickup status in the system from their app.
-
-</Step>
-
-<Step title="Payment and wallet deduction" icon="payment">
-
-- After successful inspection, the agent confirms the final payment in the Cashkr app.
-- The system deducts the payout amount from the vendor wallet and pays the customer.
-- The vendor can see this under `Transactions → Customer Payouts` in the Vendor App.
+- The credits are deducted from the vendor's balance when the order is accepted.
+- The order moves to the vendor's active orders.
 
 </Step>
 
-<Step title="Order completion or fail" icon="check">
+<Step title="Vendor assigns the Cashboy" icon="users">
 
-- If everything is valid, the order moves to completed status with all proofs logged.
-- If the pickup fails (customer unavailable, mismatch, refusal, or agent error), the agent selects the fail reason with notes and proof.
-- The system and Ops team review fail reasons within 24 hours.
+- Open the order and choose the Cashboy.
+- The vendor can change or remove the Cashboy **until the inspection starts**. After that the app shows *"Inspection has started. The cashboy cannot be changed now."*
+- If no Cashboy is assigned, the vendor does the pickup.
 
 </Step>
 
-<Step title="Reassignment or escalation (if delayed or failed)" icon="alert-triangle">
+<Step title="Cashboy does the pickup" icon="truck">
 
-- If the first agent is delayed beyond TAT or marks an incorrect status, Ops verifies logs and can reassign the order to another available agent.
-- For valid failures not caused by the vendor, credits are reversed as per policy, usually within 24 hours.
-- Keep the vendor informed that escalations are handled by the Ops and logistics teams.
+- The Cashboy logs in to the same app with their own number and punches in with a selfie.
+- They call the customer, go out for pickup, slide **Arrived**, enter the customer's 4-digit code and take a selfie.
+- They inspect the device and confirm the final price. A changed price must be accepted by the customer.
+
+</Step>
+
+<Step title="Customer is paid" icon="wallet">
+
+- The customer is paid directly by cash, UPI or bank transfer. Nothing is deducted from a wallet in the app.
+- UPI and bank payments need a screenshot with the amount, date and UTR.
+- The customer signs, and the order is finished. See [Vendor Payment and Confirmation Flow](/vendor-payment-otp-confirmation-flow).
+
+</Step>
+
+<Step title="If the pickup fails" icon="alert-triangle">
+
+- The vendor or Cashboy selects the fail reason and takes a selfie.
+- The team reviews the request. If it is accepted, the order's credits are returned to the vendor.
+- See [To Be Failed Orders and Credit Deduction Logic](/to-be-failed-orders-credit-deduction-logic).
 
 </Step>
 
@@ -90,173 +81,84 @@ Use this mental model to explain the flow confidently in your own words.
 
 ## Script library: common vendor questions
 
-Use these expandable sections during training or as a quick-search script library.  
-Each response is written so you can read it out or paste it into chat directly.
-
 <ExpandableGroup>
 
-<Expandable title='1. "Who will go for the pickup once I unlock the order?"' default-open="true">
+<Expandable title='1. "Who will go for the pickup once I accept the order?"' default-open="true">
 
-> Once you unlock an order, a Cashkr pickup agent is automatically assigned to that order based on the customer pincode and your area coverage.  
->  
-> The assignment happens through our internal system, so you do not need to manually assign or contact anyone.  
->  
-> The pickup agent gets all customer and device details instantly in their app and is responsible for completing the visit within the scheduled time.
+> You can go yourself, or you can send your own Cashboy. Open the order in your app and choose the Cashboy you want to send.
 
 </Expandable>
 
 <Expandable title='2. "Do I have to assign the pickup person myself?"'>
 
-> No, you do not need to assign anyone manually.  
->  
-> Our system automatically links your order with a verified Cashkr pickup partner who is active in that pincode.  
->  
-> Once assigned, the agent gets a notification in their app and is required to visit the customer within the committed time window.
+> Yes, if you want someone else to go. The app does not assign anyone for you. If you do not assign a Cashboy, the pickup stays with you.
 
 </Expandable>
 
-<Expandable title='3. "It has been a while – the pickup agent has not come yet."'>
+<Expandable title='3. "Can I assign my own person for pickup?"'>
 
-> I understand your concern. Sometimes there can be short delays due to traffic, previous appointments, or clustering in that area.  
->  
-> I will first check which pickup partner is assigned to your order and see their latest status update.  
->  
-> If the visit is delayed beyond the standard time, I will raise this with our logistics team and request either a status update or reassignment so the pickup is completed as soon as possible.  
->  
-> You will receive the updated status in your app once the agent is reassigned or the visit is confirmed.
-
-If the delay is verified beyond TAT, use this follow-up line:
-
-> Thank you for your patience. I have reported the delay to our logistics team. They are reassigning this order to another available agent right now. You will see the updated agent details and status in your app shortly.
+> Yes. First add them under **Account → Team** with their details, Aadhaar and OTP. Then you can assign them to an order. Please do not send anyone who is not added in the app.
 
 </Expandable>
 
-<Expandable title='4. "How will I know the pickup agent details?"'>
+<Expandable title='4. "Can I change the Cashboy after assigning?"'>
 
-> You can see the assigned pickup agent details directly in your Vendor App.  
->  
-> Open the specific order and scroll down to the `Pickup Details` section. There you will see the agent name, contact number, and pickup schedule.  
->  
-> The agent will also call you before starting the pickup to coordinate if needed.
+> Yes, until the inspection starts. After the customer's code is entered and the inspection starts, the Cashboy cannot be changed.
 
 </Expandable>
 
-<Expandable title='5. "What if the pickup agent fails or marks a wrong status?"'>
+<Expandable title='5. "My Cashboy has not reached the customer yet."'>
 
-> Every pickup is tracked through the system and verified with photo, timestamp, and GPS proof.  
->  
-> If you feel an agent has wrongly marked the order as failed or incomplete, you can immediately raise it with us through support.  
->  
-> Our team will check the backend logs and the agent’s visit proof. If we confirm that the failure was due to agent error or incorrect marking, we will correct the order status and reverse your credits as per policy.  
->  
-> Your credits remain safe in cases where the issue is on the agent or system side.
+> Please call your Cashboy first and update the customer. If they cannot go, assign another Cashboy or go yourself before the inspection starts. If the customer wants another time, reschedule the order in the app.
 
 </Expandable>
 
 <Expandable title='6. "Customer says no one came for pickup."'>
 
-> Let me check that for you right away.  
->  
-> Our agents always log their visit attempts with timestamp and GPS location. It is also possible that the customer may have missed the call or was unavailable during the slot.  
->  
-> I will review the agent’s visit logs and confirm whether a visit was made, and at what time.  
->  
-> If we see that the customer was not available or the slot was missed, we can help you reschedule the pickup to a new time that works for the customer.
+> Let me check the order status and the call results on this order. Please also confirm with your Cashboy. If the visit was missed, please call the customer and agree a new time.
 
 </Expandable>
 
-<Expandable title='7. "Can I assign my own person for pickup?"'>
+<Expandable title='7. "How do I know if payment is done after pickup?"'>
 
-> Currently, all pickups are handled only by Cashkr-authorized agents. This is important for quality, safety, and payment verification.  
->  
-> Personal staff or third-party pickups are not allowed. This ensures a standard process, correct device checks, and secure payout tracking for every customer.  
->  
-> If you have any issues with pickup coverage in your area, you can let us know and we will check what options are available from our side.
+> The payment method, amount and proof are saved on the order when it is finished. The customer is paid directly, so there is no wallet deduction in the app.
 
 </Expandable>
 
-<Expandable title='8. "How do I know if payment is done after pickup?"'>
+<Expandable title='8. "What happens if my Cashboy fails the order?"'>
 
-> Once the pickup agent completes the inspection and confirms the final value, they will mark the payment as completed in the Cashkr app.  
->  
-> The customer payment amount is then automatically deducted from your Wallet balance.  
->  
-> You will receive an instant notification, and you can always see the entry in your Vendor App under `Transactions → Customer Payouts`.  
->  
-> You do not need to do any manual payment confirmation from your side.
+> Our team reviews the fail reason. If it is accepted, your credits for that order are returned. If the reason is wrong, share the order ID with support so we can check it.
 
 </Expandable>
 
-<Expandable title='9. "Can I talk directly to the pickup agent?"'>
+<Expandable title='9. "Who is responsible if my Cashboy makes a mistake?"'>
 
-> Yes, you can contact the assigned pickup agent using the mobile number shown inside the order details in your app.  
->  
-> For any change in pickup time, route issues, or disputes, request the agent to update the same in the app and also inform us through support.  
->  
-> Keeping all changes and issues recorded in the app helps us track responsibility clearly and protect your credits.
-
-</Expandable>
-
-<Expandable title='10. "What happens if the agent marks the pickup failed?"'>
-
-> When an agent marks a pickup as failed, the system captures the fail reason along with the visit proof.  
->  
-> If the failure reason is valid, like the customer being unavailable, the device not matching details, or the customer refusing, the order will close automatically and your credits will be reversed within 24 hours as per policy.  
->  
-> If we find that the failure is due to an agent-side issue or incorrect marking, we will reopen the order and can assign another pickup agent.  
->  
-> In both cases, your credits remain protected when the problem is not from your side.
+> You are responsible for every pickup on your account, including the ones your Cashboy does. Please train them on inspection, payment and behaviour before they start.
 
 </Expandable>
 
 </ExpandableGroup>
 
-## Internal quick reference: stages and SLAs
+## Internal quick reference
 
-Use this section as an internal cheat sheet when handling escalations or explaining timelines.
+| Stage | Action | Owner |
+| --- | --- | --- |
+| Order accepted | Credits are deducted from the vendor's balance | Vendor |
+| Cashboy assigned | Optional; can change until the inspection starts | Vendor |
+| Visit and inspection | Code, selfie, inspection, final price | Vendor or Cashboy |
+| Payment | Pay the customer directly and add proof | Vendor or Cashboy |
+| Fail review | Check the reason and decide on credits | Ops team |
+| Reassignment to another vendor | Only when Ops moves the order; the first vendor's credits are returned | Ops team |
 
-### Stage 1: Order unlocked
+## Key tone phrases
 
-- **Action:** Vendor unlocks the order; required credits are deducted from the vendor wallet.
-- **Owner:** Vendor.
-- **SLA:** Instant.
+- "You can go yourself or assign your own Cashboy in the app."
+- "Please add your pickup person in the app before sending them."
+- "You can change the Cashboy until the inspection starts."
+- "You are responsible for every pickup on your account."
 
-### Stage 2: Pickup assigned
+## Related docs
 
-- **Action:** System auto-assigns the nearest verified pickup agent based on pincode and coverage.
-- **Owner:** System.
-- **SLA:** Within 10 minutes of unlock.
-
-### Stage 3: Pickup visit and inspection
-
-- **Action:** Agent visits the customer location, verifies device, captures photos, and logs GPS/timestamp.
-- **Owner:** Pickup agent.
-- **SLA:** Within the scheduled pickup slot.
-
-### Stage 4: Payment and wallet deduction
-
-- **Action:** Agent completes inspection and confirms payment in the app; wallet debits and customer payout are processed automatically.
-- **Owner:** System.
-- **SLA:** Instant after successful pickup completion.
-
-### Stage 5: Order completion or fail review
-
-- **Action:** System and Ops validate proofs for completed and failed pickups, then finalize status and credit treatment.
-- **Owner:** System + Ops team.
-- **SLA:** Within 24 hours.
-
-### Stage 6: Reassignment or escalation
-
-- **Action:** For delays beyond SLA or disputed failures, Ops checks logs and, if needed, reassigns the pickup to another agent or escalates to logistics.
-- **Owner:** Ops team.
-- **SLA:** Within 2 hours from identifying the delay or escalation.
-
-## Key tone phrases (use these to keep trust)
-
-Use these lines across conversations to reinforce process, safety, and transparency.
-
-- "The pickup agent gets the details automatically, you do not need to assign anyone manually."
-- "Your credits remain safe; we will verify the agent logs and visit proof."
-- "All pickups are verified with timestamp, photo, and location proof from the agent app."
-- "We will make sure your pickup is completed smoothly and within the committed time."
-- "You can always track your pickup and agent details directly in the Vendor App."
+- [Add Agents](/add-agents)
+- [Vendor Behavior & Pickup Guidelines](/vendor-behavior-pickup-guidelines)
+- [Order Flow – Unlock → Pickup → Payment](/order-flow-unlock-pickup-payment)

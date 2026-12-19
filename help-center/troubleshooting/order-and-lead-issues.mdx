@@ -41,7 +41,7 @@ A transition made in the Vendor App should appear in the Admin Panel and Custome
 
 ## Customer says the price changed at pickup
 
-This is the **requote** flow and it is expected, not a fault. Every online quote is provisional until physical inspection.
+This is the **requote** flow and it is expected, not a fault. An online price is held for 3 days, but it depends on the device matching the customer's answers at inspection.
 
 The vendor revises the price when the device condition differs from what the customer declared. The customer can accept, which moves the order to `Completed`, or decline, which produces a fail-after-requote.
 
@@ -61,8 +61,11 @@ Escalate only if the requote has no recorded condition justification, or the pat
   </Step>
 </Steps>
 
-## Customer cannot start the sell flow at all
+## Customer cannot start or finish the sell flow
 
-Check serviceability first. An unserviceable pincode blocks the journey outright and prevents lead creation — there will be no record of the attempt in Leads. See [Area](/area).
+Check serviceability first. See [Area](/area).
+
+- **Website:** an unserviceable pincode blocks the journey outright and prevents lead creation, so there will be no record of the attempt in Leads.
+- **Customer App:** the customer can still answer the questions and see a price. The address step stops them when the pincode is not served, so a lead can exist without an order.
 
 Also check whether the customer account is blocked, which produces a similar dead end. See [Customer account blocking](/customer-account-blocking-feature).
