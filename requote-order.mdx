@@ -9,30 +9,27 @@ Requote lets you change the offered price after inspecting the device, when the 
 
 Use Requote when the customer still wants to sell, but the inspection shows a different age, screen, body, working or accessory condition that affects the price. You answer a short set of questions about the device, take photos of each problem, and CashKr works out the new price from your answers. The customer then has to accept the new price on their phone before you can finish the order.
 
-<Callout kind="info">
-
-This page describes the **redesigned** order screens. They are on by default in stage builds. In the production app they appear when the vendor turns on **Settings → Try the new design**; otherwise the older screens are shown. The rules (questions, photos, price approval) are the same in both.
-
-</Callout>
-
 ## When you can requote (prerequisites)
 
 The requote option appears only after the inspection has started.
 
 - The order is marked **Out for Pickup** (see [Out for Pickup or Fail](/out-for-pickup-or-fail)).
 - You have reached the customer, entered the 4-digit **inspection code** and taken your **selfie** (see [Complete](/complete#start-the-inspection)).
-- The order screen now shows **Fail**, **New price** and **Inspect device** at the bottom.
+- The order screen now shows **Fail**, **Call** and **Inspect Device** at the bottom.
 
-There are two ways into Requote:
-
-- **From the inspection:** tap **Inspect device**, finish all checks, tap **Continue to price**, choose **Send new price** and tap **Answer what is different**.
-- **Directly:** tap **New price** on the order screen.
+Requote starts from the **Final Price** screen: tap **Inspect Device**, take the 6 device photos, tap **Continue to Price**, choose **Send New Price** and tap **Answer What Is Different**. Once the photos are done, **Complete** on the order screen opens Final Price directly. There is no separate New price button on the order screen.
 
 If the device matches what the customer said, do not requote. Choose **Same as customer said** on the Final price screen and go to [Complete](/complete).
 
-## Which devices use the new requote flow
+## Which devices can be requoted
 
-The one-question-per-page requote flow covers **Mobile, Tablet, Mac, Laptop, Watch, Headphone, Console and Camera**. Other categories (TV, AC, Desktop, Drone) are not live categories and still open the older requote screen if an order ever reaches this step.
+The step-by-step requote covers **Mobile, Tablet, Mac, Laptop, Watch, Headphone, Console and Camera**. Other categories (TV, AC, Desktop, Drone) are not live categories.
+
+<Callout kind="alert">
+
+A newer version with **one question per page** and a **Check Your Answers** review is in the code but is switched off. Vendors see the step wizard described below.
+
+</Callout>
 
 ## Step-by-step: send a requote
 
@@ -40,47 +37,46 @@ The one-question-per-page requote flow covers **Mobile, Tablet, Mac, Laptop, Wat
 
 <Step title="Open the Final price screen" icon="play-circle">
 
-- On the **Final price** screen there are two tabs: **Same as customer said** and **Send new price**.
+- The **Final Price** screen asks *"Is the price the same?"* with two choices: **Same as Customer Said** and **Send New Price**. After an earlier requote it asks *"Keep this price?"* with **Keep This Price** and **Send New Price**.
 - **Send new price** shows the customer's original price (**Customer price was**) and explains: *"Answer a few questions about the device and add photos of each problem. CashKr works out the new price from your answers."*
 - Tap **Answer what is different**.
 
 </Step>
 
-<Step title="Answer one question per page" icon="edit">
+<Step title="Answer the device questions" icon="edit">
 
-Each page shows **Step X of Y · name** at the top and one question. Single-choice questions move on as soon as you tap an answer; multi-choice pages have a **Next** button. The order of questions depends on the device:
+The requote runs as a short wizard. The steps depend on the device:
 
-- **Laptop only:** two **Details** pages first — processor, generation, RAM, storage, then screen size, touch screen and graphics card.
-- **Age** — *"How old is the device?"* (count from the bill or order date). Mobile, Tablet, Watch, Headphone, Console and Camera use Under 3 months / 3 to 6 / 6 to 11 / 11 months or more. Laptop and Mac use Under 3 months / 3 to 11 months / Over 11 months.
-- **Power** — *"Does the device turn on?"* If you answer **No, it does not turn on**, all the remaining condition checks are skipped.
-- **Watch only:** dial **Size** in mm.
-- **Condition and working pages** for the category, for example:
-  - Mobile / Tablet: **Screen** (Perfect, Scratches on screen, Deep scratches or a small chip, Cracked screen, Faulty screen, Screen not usable), **Body**, and what is not working.
-  - Mac / Laptop: **Body** and what is not working.
-  - Watch: **Screen**, **Case** and what is not working.
-  - Headphone: speaker/mic, connectivity, physical damage.
-  - Console: body, drive/ports, wireless, and **Extras** (extra controllers and discs, when the model has them).
-  - Camera: body, extra **Lenses**, and whether everything works.
+- **Device age** is picked first.
+- **Laptop only:** **Select Components** — processor, RAM, storage, graphics card and so on.
+- **Watch only:** dial size in mm.
+- **Yes / No questions** — *"Does the device turn on?"*, then questions such as *"Any screen issue?"*, *"Any body issue?"* and *"Any issue in the device?"*. All questions need an answer: *"You need to answer all device questions before continuing."*
+- **Yes** on an issue question opens the list of problems for that part. Pick every problem that applies. **No** means no issue for that part.
 - **SIM** (iPhone only, see below).
-- **Accessories** is always the last question — *"What comes with the device?"* Pick everything the customer hands over, or **None of these**.
+- **Camera only:** any additional lens.
+- **Accessories** — what the customer hands over with the device.
 
-Screen questions include a **Not sure? Help me check** row with tips on how to inspect.
+Condition answers are described in plain words, so pick the one that matches what you see:
+
+| Condition | What it means |
+| --- | --- |
+| Good | Minor scratches and light wear, no dents |
+| Average | Visible scratches, maybe a small dent |
+| Below average | Deep scratches, dents or cracks |
 
 </Step>
 
 <Step title="Take a photo of each problem" icon="camera">
 
-- When you pick a problem on a screen, body or working page, the camera opens right away (in place) to capture it — *"Take a photo of the issue"* or *"Show the damage"*, with **Photo X of Y** when there are several.
+- After you pick the problems for a part, the camera opens right away to capture each one, with **Photo X of Y** when there are several.
 - Battery or service problems ask for a **Battery service photo** of the battery health screen (Apple: Settings → Battery → Battery Health) or the problem itself.
-- You cannot move on without the photos. If you cancel the camera, the answer is cleared and the page shows *"Take the photos for this answer to go on."*
-- If you change an answer later, photos for answers you removed are dropped and only the new ones are asked for.
+- You cannot move on without the photos.
 
 </Step>
 
-<Step title="Review and send" icon="check-circle">
+<Step title="Submit" icon="check-circle">
 
-- After the last question you see **Check your answers** — a list of every answer with a **Change** link. Tapping **Change** takes you back to that page and returns you to the review when done.
-- Tap **Send requote**. The app shows *Requoting..*, calculates the new price and saves it on the order.
+- After the last step tap **Submit**. The app shows *Requoting..*, calculates the new price and saves it on the order.
 - On success you see *"Lead requoted successfully !!"* and return to the order.
 
 </Step>
@@ -89,7 +85,7 @@ Screen questions include a **Not sure? Help me check** row with tips on how to i
 
 <Callout kind="warning">
 
-**Checking the SIM answer on iPhones.** The SIM question — *"Does this iPhone have a physical SIM slot?"* — only appears for iPhone models that exist both with and without a SIM tray. Answer **Yes, it has a SIM tray** or **No, eSIM only** by physically checking the side of the handset. An eSIM-only device is priced lower.
+**Checking the SIM answer on iPhones.** The SIM question — *"Does this iPhone have a physical SIM slot?"* — only appears for iPhone models that exist both with and without a SIM tray. Answer **Yes** or **No** by physically checking the side of the handset. Select **No** if it only uses eSIM. An eSIM-only device is priced lower.
 
 This catches two common cases: an **iPhone Air**, which has no tray in any market, and an **imported US iPhone 14 or later**, which is eSIM-only even though the Indian version has a tray. Customers selling an imported handset often don't know this, so check it physically rather than trusting the booking answer.
 
@@ -104,7 +100,9 @@ The starting (base) price for the device is fixed by CashKr's backend; your answ
 After a requote, the customer must accept the new price on their own phone. The app checks this for you:
 
 - When you come back to the order shortly after sending a requote, and whenever you try to finish the order, the app looks up the customer's answer.
-- While the customer has not answered, the **New price** waiting screen opens: **Waiting for the customer** — *"The new price has been sent to the customer. Ask them to accept it on their phone."* It shows the new price and an **Expires in** countdown, and checks every 5 seconds.
+- While the customer has not answered, the **New price** waiting screen opens: **Waiting for the customer** — *"The new price has been sent to the customer. Ask them to accept it on their phone."* It shows the new price and an **Expires In** countdown, and checks every 5 seconds. **What Can Happen** explains the three results: **They Agree**, **They Say No** ("The order fails, not at your fault") and **The Offer Runs Out**.
+- **Move the Pickup** on this screen moves the visit to another day. See [Reschedule](/reschedule).
+- If the server has no offer for the customer, the app shows **Customer Has Not Got the New Price**. Ask the customer in person, then use **Customer Agreed, Finish Order** if they accept.
 
 What happens next depends on the customer:
 
@@ -118,7 +116,7 @@ When the offer expires:
 
 - **Customer agreed, finish at ₹X** — continue to completion at the new price.
 - **Customer said no** — go back to the order, tap **Fail** and pick **New price not accepted** (see [Fail After Requote](/fail-after-requote)).
-- **Customer wants a different price** — go back and send the new price again with **New price**, then finish at that price.
+- **Customer wants a different price** — go back, choose **Send New Price** on the Final Price screen again, then finish at that price.
 
 If you try to submit completion while an offer is still open, the server refuses it and the app opens this same waiting screen; once the customer accepts, the completion is sent again automatically.
 
@@ -126,7 +124,7 @@ If you try to submit completion while an offer is still open, the server refuses
 
 Once the order is requoted:
 
-- The order's **Steps** jump to **Pay and finish**, and the bottom buttons change to **Fail**, **New price** and **Finish order**.
+- The order's **Steps** jump to **Pay and finish**, and the bottom buttons change to **Fail**, **Call** and **Complete**.
 - The **Cashboy** row is no longer shown on the order. Cashboy assignment is locked once the inspection has started.
 - The 6 device side photos are not required for requoted orders; the issue photos from the requote replace them.
 - Continue with [Complete](/complete) if the customer accepted, or [Fail After Requote](/fail-after-requote) if they did not.
@@ -149,12 +147,12 @@ These updates are stored against the same lead and are visible in the Admin Pane
 
 ## Common states and errors
 
-- **New price button not visible**
-  - The order must be Out for Pickup and the inspection code must be verified.
+- **Cannot find where to send a new price**
+  - The inspection code must be verified first. Then open **Inspect Device** or **Complete** and choose **Send New Price** on the Final Price screen.
 - **Couldn't load requote questions**
   - The questions or laptop specs failed to load. Tap retry; check the internet connection.
-- **"Take the photos for this answer to go on."**
-  - A photo was cancelled. Pick the answer again and complete the photos.
+- **Incomplete Questions**
+  - A Yes / No question has no answer. Answer all of them to continue.
 - **Customer disputes the revised price**
   - Show the issue photos. If they still refuse, use [Fail After Requote](/fail-after-requote).
 - **Customer says they never got the new price**
@@ -167,10 +165,10 @@ These updates are stored against the same lead and are visible in the Admin Pane
 For QA, confirm these behaviours:
 
 - Requote is reachable only after Out for Pickup and a verified inspection code.
-- Answering **No** to the power question skips all remaining condition questions.
-- Every screen/body/working problem requires its photos before the flow continues; cancelling clears the answer.
-- Accessories is always the last question; the iPhone SIM question appears only for models that have both SIM-tray and eSIM-only variants.
-- After **Send requote**, the waiting screen appears on return to the order and before completion; accepted → completion continues, declined → order cancelled with no fail needed, expired → three choices.
+- Every Yes / No question needs an answer before the wizard continues.
+- Every screen/body/working problem requires its photos before the flow continues.
+- The iPhone SIM question appears only for models that have both SIM-tray and eSIM-only variants.
+- After **Submit**, the waiting screen appears on return to the order and before completion; accepted → completion continues, declined → order cancelled with no fail needed, expired → three choices.
 - A completion attempt while the offer is pending is refused by the server and opens the waiting screen.
 
 </Callout>

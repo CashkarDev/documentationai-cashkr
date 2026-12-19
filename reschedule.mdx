@@ -18,12 +18,15 @@ Reschedule (in the app: **Move the pickup**) changes the pickup day and time slo
 
 ## Where to reschedule
 
-There are two ways in:
+There are several ways in, and all open the same **Move the Pickup** sheet:
 
-1. **From the order page** — on the pickup card, the row with the current slot (*"Slot picked by the customer"*) has a **Change** link. Tap it.
-2. **From the call result** — saving **Connected → Reschedule** on the call result sheet opens the reschedule sheet automatically. See [Call Disposition](/call-disposition).
+1. **From the pickup row** — on the order page, **Pickup Slot** has a **Change** link. It is shown except while the order is out for pickup.
+2. **From the bottom bar** — while the order is **Out for Pickup**, the order page has a **Reschedule** button.
+3. **From the call result** — saving **Connected → Reschedule Pickup** opens the sheet automatically. See [Call Disposition](/call-disposition).
+4. **From "Customer not available today?"** — this line with a **Reschedule** button appears on the Inspection Code screen and in the Fail sheet, so a pickup can be moved instead of failed.
+5. **While waiting for a new price** — the waiting screen has **Move the Pickup**. See [Requote Order](/requote-order).
 
-For orders in a **Sell together** group (one customer, several devices), the pickup row reads *"Change it on the Sell together page"*. The move is done there and applies to every device in the group.
+Rescheduling is not offered once the order is completed or failed, or when a customer payment for it is pending.
 
 ## Pickup slots
 
@@ -56,14 +59,14 @@ The sheet subtitle says it: *"Agree the new time with {name} first."*
 
 <Step title="Open Move the pickup" icon="edit">
 
-Tap **Change** on the pickup row (or save **Connected → Reschedule** as the call result).
+Use any of the ways listed above.
 
 </Step>
 
 <Step title="Pick a day and a time" icon="calendar">
 
 - **Day** — chips for each available day (Today, Tomorrow, then dates).
-- **Time** — chips for the slots on that day. If a day has none: *"No slots on this day"*.
+- **Time** — the slots on that day. If a day has none: *"No slots on this day"*.
 - Note under the slots: *"Too many moves can end as "Rescheduled many times"."*
 
 </Step>
@@ -91,7 +94,7 @@ Sometimes the visit has already started — the inspection code was verified, ph
 
 <Steps>
 
-<Step title="Tap Change on the pickup row" icon="calendar">
+<Step title="Open Move the Pickup" icon="calendar">
 
 Because the visit has already started, the app first asks **Visit again on another day?** — *"The customer gets the new date and a new code. Next time, enter the new code and the order continues from where you stopped."*
 
@@ -130,9 +133,9 @@ Saved completion steps are kept on the vendor's phone per order. If the order is
 
 ## Common states and errors
 
-- **Change link not shown / not tappable**
-  - The order is part of a Sell together group — change it on the Sell together page.
-  - The order is not in Booked or Active.
+- **Change link not shown**
+  - The order is out for pickup — use the **Reschedule** button in the bottom bar.
+  - The order is completed or failed, or a customer payment is pending.
 - **"No pickup slots right now. Try again."** — no day had a free slot. Tap **Try again**.
 - **Reschedule fails** — network issue or backend rejection; the error shows in the sheet and the old schedule stays.
 - **Customer or Admin still sees the old time** — the reschedule did not complete. Reopen the order to confirm.
@@ -144,7 +147,7 @@ Saved completion steps are kept on the vendor's phone per order. If the order is
 - Verify only the three fixed slots appear and today hides slots that have started.
 - After a reschedule, confirm the date/time matches across Vendor App, Admin Panel and Customer App/Website, and that location sharing paused and the timer reset.
 - Revisit: verify the confirmation sheet appears only after the code was verified, a new code is issued, and the order resumes completion (not inspection) when progress exists.
-- Sell together: verify the move applies to every device in the group, and partial failures show *"Some devices were not updated"*.
+- Verify **Reschedule** is not offered while a customer payment is pending.
 
 </Callout>
 

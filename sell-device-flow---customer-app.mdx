@@ -15,7 +15,7 @@ The customer picks a device, answers condition questions one at a time, sees the
 
 ```
 Category → Brand → Model → Storage / specs
-  → Does it turn on? → Condition questions (one per page) → Accessories → Check what you told us
+  → Does it turn on? → Condition questions (one per page) → Accessories → Here's what you told us
   → Price page (OTP to see exact price) → Address → Time slot → Booked
   → "How should we pay you?"
 ```
@@ -47,7 +47,7 @@ Category → Brand → Model → Storage / specs
     5. SIM tray (only for iPhone variants sold with and without one)
     6. "Anything damaged, repaired or not working?" (2 pages for most categories)
     7. Accessories page (bill, box, charger, etc.)
-    8. **Check what you told us** summary, where any answer can be changed
+    8. **Here's what you told us** summary, where any answer can be changed
 
     If the customer answers **"No, it doesn't turn on"**, the screen, body, not-working and SIM tray questions are skipped, and the backend returns its price for a dead device.
 
@@ -118,7 +118,7 @@ TV, AC, Drone and Desktop were removed from the app with the redesign (30 Nov 20
 
 - Happy path in all 8 categories on a serviceable pincode.
 - Answer "No, it doesn't turn on": only age, extras and accessories are asked, and the price is the dead-device price.
-- Change one answer on "Check what you told us" and confirm the price changes.
+- Change one answer on "Here's what you told us" and confirm the price changes.
 - Back button during questions goes one question back.
 - Logged out: price is masked until OTP; after OTP the same price appears.
 - Same device twice: duplicate-order prompt.

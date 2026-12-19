@@ -7,7 +7,7 @@ description: >-
 ---
 ## Overview
 
-Unlocking a lead means accepting a new order. In the redesigned Vendor App the vendor opens a new order and uses **Slide to accept · {credits}**. On success the order belongs to the vendor, credits are deducted, and the order moves to **Orders → Booked**.
+Unlocking a lead means accepting a new order. In the Vendor App the vendor opens a new order and uses **Slide to accept · {credits}**. On success the order belongs to the vendor, credits are deducted, and the order moves to **Orders → Booked**.
 
 New orders come from the [Available Orders](/available-orders) list (Home tab or Orders → New).
 
@@ -53,11 +53,13 @@ New orders come from the [Available Orders](/available-orders) list (Home tab or
   <Step title="Order moves to Booked" icon="arrow-right" title-type="p">
     On success:
 
-    - A success message from the server appears (default text "Lead locked successfully").
+    - **The Order Is Yours** opens: "{name}'s details are open now. Call within {minutes} minutes to confirm the slot." It shows **Credits Used**, the new **Balance** and **Orders in Hand** ("{count} of {max}").
 
-    - The credit balance and all order lists refresh.
+    - From here the vendor can tap **Call Customer**, **Assign a Cashboy** or **Open Order**.
 
-    - The app jumps to **Orders → Booked**, where the order now shows the customer details, pickup time and cashboy assignment.
+    - When this order fills the limit, the page says: "You hold {count} orders now, your limit. New orders show again when one is done."
+
+    - The credit balance and all order lists refresh, and the order is in **Orders → Booked**.
 
     - The order disappears from every other vendor's New list.
   </Step>
@@ -67,28 +69,17 @@ New orders come from the [Available Orders](/available-orders) list (Home tab or
   AC orders cannot be accepted from the app: the New order screen shows only **Not for me**. AC, TV, Desktop and Drone categories are not live for vendors.
 </Callout>
 
-## Accepting a Sell together group
-
-When a customer sells several devices in one pickup, the vendor sees one **Sell together** card. The group page uses **Slide to accept all · {credits}**, where credits are the total for all devices ("Uses {count} credits for the whole group").
-
-The app accepts each device one by one:
-
-- All accepted: **"All {count} devices accepted"**, then the app opens **Orders → Booked**.
-- Some failed: **"Some devices were not updated"** with "{ok} of {total} done. These need another try:" and the list of devices that failed.
-
-See [Same Customer Order](/same-customer-order) for group details.
-
 ## Credits
 
 ### Deduction
 
 - Each order has its own credit cost, shown on the card and on the New order screen.
 - Credits are deducted by the backend only when the accept succeeds. A failed accept does not cost credits.
-- The vendor can see every deduction in **Wallet → Statement** as **"Order taken · {device}"**.
+- The vendor can see every deduction in **Credits → History → See All** as **"Order taken · {device}"**.
 
 ### When credits come back
 
-Credits for an accepted order can come back later. **Wallet → Statement → Order** shows the full story for each order:
+Credits for an accepted order can come back later. Opening an order from **Credits → History** shows the full story for each order:
 
 | Event | What the vendor sees |
 | --- | --- |
@@ -152,6 +143,4 @@ Failures show as a red message at the bottom of the screen. The title depends on
   - Confirm credits are only deducted on success, and that the statement shows **Order taken** for the order.
 
   - Simulate a slow network to check the "check In Progress before trying again" message and confirm no double accept happens.
-
-  - For Sell together groups, make one device fail and confirm the partial-failure message lists it.
 </Callout>

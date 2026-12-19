@@ -32,10 +32,10 @@ The list is paginated with Previous, page numbers and Next. Click a row to open 
 
 ## Vendor flow overview
 
-Once the inspection has started (inspection code verified), tapping **Fail** on an order shows the **after-inspection** fail reasons. If the order has been requoted, the list also includes **New price not accepted**. These are recorded as *After Requote* failures.
+Once the inspection has started (inspection code verified), tapping **Fail** on an order shows the **after-inspection** fail reasons. If the order has been requoted, the list also includes **New price not accepted**.
 
 <Callout kind="info" collapsed="false">
-  This page describes the **redesigned** order screens, which are on by default in stage builds and in production when **Settings → Try the new design** is on. The older screens follow the same rules.
+  Since 15 December 2026 the app records only **New price not accepted**, **Finance phone**, **Wrong model** and **Clone device** as *After Requote* failures. **Not interested in selling** and **Others** are sent as *Before Requote*, even when they are picked after the inspection, because the backend accepts only the first four.
 </Callout>
 
 <Callout kind="warning" collapsed="false">
@@ -124,12 +124,13 @@ Reasons that need a photo or signature carry a **Photo needed** / **Signature ne
 The failed order opens a read-only summary showing **Reason**, **Final quote**, **Customer expected**, **Credits taken** and **Status**:
 
 - **Waiting for review** — *"What happens next"*: Fail sent for review → CashKr review → credits come back if the review agrees. *"You don't need to do anything. You'll get a notification when it's decided."*
+- **Customer Cancelled This Order** — shown when the customer cancelled. CashKr checks the order and decides on the credits.
 - **Credits returned** — the credits came back.
 - **Credits not returned** — **Fail not accepted**: *"The credits stay used. If you think this is wrong, you can raise it with support."*
 
 ## System logic and state updates
 
-- The order is marked **Failed** with an *After Requote* context (separate from before-requote failures).
+- The order is marked **Failed** with an *After Requote* or *Before Requote* context, depending on the reason (see the note in [Vendor flow overview](#vendor-flow-overview)).
 - The order no longer appears in the vendor's active orders.
 - Prices, reason, note, signature and photos are stored for review and audit.
 - The fail goes to CashKr review, which decides whether the vendor's credits are returned.

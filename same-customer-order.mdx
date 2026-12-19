@@ -1,14 +1,11 @@
 ---
 title: Same Customer Order
-description: How orders from the same customer and address stay with one vendor (auto-assignment, Max Lead bypass, reserved orders), and how Sell together pickup groups work in the Vendor App.
+description: How orders from the same customer and address stay with one vendor through auto-assignment, the Max Lead bypass and reserved orders.
 ---
 
 ## Overview
 
-When one customer has several orders, CashKr tries to give all of them to one vendor so the customer gets one visit. There are two separate mechanisms:
-
-1. **Same Customer Order (backend auto-assignment)**: once a vendor has one order for a customer, the backend auto-assigns that customer's other orders at the same address to the same vendor. Extra orders go to **Reserved** if the vendor's credits are short.
-2. **Sell together (pickup groups)**: when the customer sells several devices together in the customer app, the Vendor App shows them as one **Sell together** card and lets the vendor accept, start, inspect and pay for them as one pickup.
+When one customer has several orders, CashKr tries to give all of them to one vendor so the customer gets one visit. Once a vendor has one order for a customer, the backend auto-assigns that customer's other orders at the same address to the same vendor. Extra orders go to **Reserved** if the vendor's credits are short.
 
 <Callout kind="info">
 
@@ -16,7 +13,13 @@ Once a vendor has one order for a customer, more orders for the **same customer 
 
 </Callout>
 
-## Part 1: Same Customer Order (auto-assignment)
+<Callout kind="alert">
+
+**Sell together was removed from the Vendor App on 10 December 2026.** The group card, the group page and paying for several devices in one payment no longer exist for vendors. Each device is its own order: it is accepted, inspected, paid and finished separately.
+
+</Callout>
+
+## How auto-assignment works
 
 This logic runs on the backend. The Vendor App has no separate screen for it; the vendor simply receives the orders.
 
@@ -35,7 +38,7 @@ It runs when a vendor accepts an order in the app and when an admin assigns an o
 - **Push notification** for each auto-assigned order. Tapping it opens the order directly.
 - The order appears in **Orders → Booked**, without the vendor sliding to accept.
 - Credits are deducted for each auto-assigned order. The app suppresses the separate "credits deducted" alert that arrives right after an auto-assign alert, so the vendor gets one notification, not two.
-- If the vendor does not have enough credits, the extra orders appear in **Reserved Orders** (side menu) instead. See [Reserved Order](/reserved-order).
+- If the vendor does not have enough credits, the extra orders appear in **Account → Business → Reserved Orders** instead. See [Reserved Order](/reserved-order).
 - Vendors also receive **order assignment emails** for auto-assigned orders.
 
 ### Key rules
@@ -46,108 +49,36 @@ It runs when a vendor accepts an order in the app and when an admin assigns an o
 - **Device type or address mismatch**: the order follows normal rules and appears as a regular new order to eligible vendors.
 - **Status flow**: once assigned, each order moves through Out for Pickup, inspection, completion or failure on its own. The customer app and website show each order's status separately.
 
-## Part 2: Sell together pickup groups
+## Handling several devices in one visit
 
-<Callout kind="alert">
+Because each device is a separate order, the vendor repeats the flow for each one:
 
-Sell together groups only appear when the backend sends a **group ID** on each order. The group ID is created by the customer app when the customer sells several devices together; the backend only stores it. As of 2026-12-08 the vendor order APIs may not include it yet, and in that case every device shows as a separate order card and the flow below does not appear. Check with the backend team before telling vendors to expect group cards.
+1. Save a call result on each order.
+2. Go **Out for Pickup** on each order. Live location is shared for one order at a time. See [Pickup Map & Location Tracking](/pickup-map-location-tracking).
+3. Enter the inspection code of each order, inspect the device, pay and take the signature.
 
-</Callout>
-
-The app groups orders only when at least **two** orders with the same group ID are visible to the vendor. When the first page of new orders ends in the middle of a group, the app loads up to three more pages to complete the group.
-
-### Group card
-
-The group card replaces the separate cards in **Home**, **Orders → New**, **Booked**, **Active** and **Done**. It has a green border and shows:
-
-- **Sell together** pill and, for new groups, the device count ("3 devices"). Accepted groups show a phase pill: **Booked**, **In progress**, **Completed** or **Partly done**.
-- Customer name (after accept), area and slot. If the devices have different slots, each device row shows its own slot.
-- One row per device with its model, variant, price and (after accept) its status.
-- **Total for all {count}** with the combined price (cancelled devices are not counted).
-- For new groups: "Uses {count} credits for the whole group" (the sum of each device's credits).
-- Button: **View group** (new), **Open group** (accepted), or **Top up to accept** if the balance is lower than the group's credits.
-
-### Group page ("Sell together")
-
-Title **Sell together**, subtitle "{count} devices · one pickup". The page shows:
-
-- **Pickup card**: customer, phase pill, cashboy row, address, slot, **Total for all devices**, and for new groups **Credits for all devices** and **Your balance after**. Active groups also show "{done} of {total} devices inspected" and "{ready} of {total} saved for payment".
-- **Devices in this pickup**: numbered device cards with status. Tap a device to open its own order screen.
-- Notes: how to pay together, and "To cancel one device, open it and choose Fail order. Add the reason there. The other devices stay in this pickup."
-- **Fail all devices** (when more than one device can still be failed): one reason is saved for all devices.
-
-Device statuses: **New**, **Not started**, **Inspection pending**, **Inspection running**, **Inspection done**, **Customer checking price**, **Saved for payment**, **Payment pending**, **Completed**, **Cancelled**, **Under review**.
-
-### Group flow
-
-<Steps>
-
-<Step title="Accept all" icon="play-circle">
-
-On a new group, slide **Slide to accept all · {credits}**. Each device is accepted one by one. Success: "All {count} devices accepted" and the app opens **Orders → Booked**. Partial: "Some devices were not updated" with the devices that need another try. If credits are short, the bar shows "You need {count} more credits to accept this order." and **Top up to accept**.
-
-</Step>
-
-<Step title="Assign a cashboy and set the slot" icon="user-plus">
-
-On a booked group, the cashboy row assigns, changes or removes the same cashboy on every device ("Assigned to every device in this pickup"). If devices have different cashboys it shows "Different cashboys on these devices". The slot row has **Change** to move the pickup for all devices.
-
-</Step>
-
-<Step title="Call, then leave together" icon="phone">
-
-Until a call result is saved: "Open device 1, call the customer and save the call result. Then all devices can leave together." with an **Open** button. After that, slide **Slide when leaving · all {count}**. The app needs location permission set to allow all the time, marks every waiting device Out for Pickup ("All {count} devices are out for pickup") and opens the pickup map.
-
-</Step>
-
-<Step title="Inspect each device" icon="clipboard-list">
-
-Tap **Next device** to inspect devices one by one. On each device's payment step, tap **Save** instead of paying; the device shows **Saved for payment**. Saved payments are kept on the phone for up to 7 days.
-
-</Step>
-
-<Step title="Pay together" icon="indian-rupee">
-
-When every open device is saved or cancelled, the button becomes **Pay ₹{amount} together**. The **Pay for {count} devices** page shows each device and amount, "Customer gets in one payment", and asks for:
-
-- **How do you pay?**: Cash, UPI or Bank transfer (UPI and bank need the customer's details)
-- **One bill photo for all devices** (no bill? take a blank photo)
-- **Customer signs once for all devices**
-
-Tap **Paid ₹{amount} · finish all**. Success: "All {count} devices completed" and the app opens **Orders → Done**. Partial: "{ok} of {total} completed. Open the rest and finish them one by one."
-
-</Step>
-
-</Steps>
-
-<Callout kind="info">
-
-Gift card orders are finished on their own, not together.
-
-</Callout>
+To drop one device, fail that order only. The customer's other orders stay active.
 
 ## Connections
 
 - **Admin Panel**: when an admin assigns one order of a customer, the backend also auto-assigns that customer's other same-address orders with matching device types to the same vendor (credits, Reserved and Max Lead bypass rules apply).
-- **Customer app and website**: each order's status (for example Out for Pickup) syncs to the customer separately, even when the vendor handles them as a group.
+- **Customer app and website**: each order's status (for example Out for Pickup) syncs to the customer separately.
 
 ## Common states and errors
 
 - **Several new orders appeared directly in Booked**: same-customer auto-assignment. Expected.
 - **Some same-customer orders are in Reserved**: the vendor's credits were short. Top up and accept them from Reserved Orders.
 - **Expected auto-assignment did not happen**: address not exactly the same, device type not assigned to the vendor, or the order was already taken or reassigned.
-- **Devices from one customer show as separate cards, not a group**: the backend did not send a group ID for those orders (see the warning above), or only one of them is visible to this vendor.
-- **"This pickup has changed. Pull down to refresh."**: the group changed (device accepted elsewhere, cancelled, or reassigned). Refresh.
+- **Vendor asks where the Sell together card went**: the feature was removed. Each device now has its own card.
 
 ## Developer and tester notes
 
 <Callout kind="tip">
 
-Keep device types, pickup addresses and credits tightly controlled when testing grouping, Max Lead bypass and reserved behaviour.
+Keep device types, pickup addresses and credits tightly controlled when testing Max Lead bypass and reserved behaviour.
 
 </Callout>
 
 - **Auto-assignment**: create three or more orders for one customer at the same address and device type, with the vendor's Max Lead lower than the order count. After the first accept, the rest should auto-assign past the limit.
 - **Credit shortage**: give the vendor credits for only some orders; the rest should go to Reserved.
 - **Admin-triggered**: assign one order from the Admin Panel and confirm the others follow, with assignment emails.
-- **Sell together**: needs orders that carry a group ID. Test accept all with enough and too few credits, partial failures, leave together, Save on each payment step, and pay together.

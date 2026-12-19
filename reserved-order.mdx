@@ -32,31 +32,24 @@ If the addresses differ, or the vendor had enough credits, no reservation is cre
 
 ## Where the vendor finds it
 
-<Callout kind="alert">
-
-Reserved Orders has **not been redesigned** and has no place in the new bottom tabs. Vendors open it from the **side menu**: Home tab → menu button (top left) → **Reserved Orders**. The screen uses the older app style.
-
-</Callout>
+Open **Account → Business → Reserved Orders** ("Orders held for you until you add credits").
 
 The **Reserved Orders** screen shows:
 
-- A list of reserved cards, sorted by pickup schedule, with a divider above pickups whose time has already passed.
-- **Pull down** to refresh and **pull up** to load more (10 at a time).
-- A bottom bar (when there are reservations) with the current balance and **Add Credits**, plus a hint:
-  - "Add \{count\} more to unlock all" when the balance is below the total credits of all **Pending** reservations
-  - "Enough credits for all reserved orders" when the balance covers them
-- **Empty**: "No reserved orders" / "Orders you reserve will appear here"
-- **Error**: "Couldn't load reserved orders" with a retry option
+- A list of reserved cards. Pull down to refresh.
+- The current **Balance**, with **Buy Credits**.
+- **Empty**: **No Reserved Orders** – "Orders held for you while you add credits show up here."
+- **Error**: "Could not load. Pull down to try again." with **Try Again**
 
 ### Reserved card fields
 
 | Field | What it shows |
 | --- | --- |
-| Device | Device image and model name |
-| Price | Device price |
-| Status | **Pending** (orange), **Active** (green) or **Expired** (red) |
-| Credits | Credits needed for this order, for example "60 Credits" |
-| Expiry | "Exp: \{date and time\}" when the reservation ends |
+| Device | Model name |
+| **Customer Price** | Price the customer was offered |
+| Status | **Waiting for Credits**, **Active** or **Expired** |
+| Credits | Credits needed for this order, for example "60 credits" |
+| Expiry | "Expires \{time\}" when the reservation ends |
 
 ## Step-by-step: accept a reserved order
 
@@ -64,13 +57,13 @@ The **Reserved Orders** screen shows:
 
 <Step title="Open Reserved Orders" icon="folder">
 
-Home tab → menu (top left) → **Reserved Orders**.
+**Account → Business → Reserved Orders**.
 
 </Step>
 
 <Step title="Check credits" icon="bar-chart">
 
-Look at the bottom bar. If it says "Add \{count\} more to unlock all", tap **Add Credits** to open Buy credits, top up, then come back. The list refreshes when you return. See [Buy Credits](/buy-credits).
+Compare the **Balance** with the credits on the card. If it is short, tap **Buy Credits**, top up, then come back. See [Buy Credits](/buy-credits).
 
 </Step>
 
@@ -121,14 +114,14 @@ Reserved orders **still cost credits**. Reserving only holds the order for the v
   - Likely causes: the addresses are not exactly the same, or the vendor had enough credits so no reservation was needed.
 
 - **Vendor cannot find Reserved Orders**
-  - It is only in the side menu, not in the bottom tabs.
+  - It is under **Account → Business**. The old side menu no longer exists.
 
 ## Developer and tester notes
 
 <Callout kind="tip">
 
 - Create several orders for one customer at the same address, give the vendor credits for only one, and accept it. The others should appear in Reserved Orders for that vendor only.
-- Check the bottom bar hint with a balance below and above the total of Pending reservations.
+- Check the card status and the balance with too few and with enough credits.
 - Tap a reserved card and confirm the New order screen shows the correct device and credits before accepting.
 - Reassign a reserved order from the Admin Panel and confirm it leaves the vendor's list.
 - Let a reservation pass its expiry and confirm its status and visibility.

@@ -246,13 +246,17 @@ A dedicated device discovery section powered by Strapi, separate from the Sell f
 
 The Customer App gives individuals a mobile environment to manage the full device trade-in lifecycle. It shares authentication and backend services with the Website — the same identity works across both.
 
+This section describes the redesigned app as of 19 December 2026. For details see [Customer App Overview](/customer-app-overview).
+
 ### 4.2 Login & Registration
 
 - Phone number (10-digit Indian mobile) + OTP
 
-- **New user:** registration collects First Name (required), Last Name (required), Email (required), Birthdate (optional)
+- **New user:** registration collects name and email
 
 - **Existing user:** logged in directly after OTP
+
+- Login is not needed until the price page, where the exact price stays hidden until OTP
 
 - Session persists until explicit logout
 
@@ -260,47 +264,47 @@ The Customer App gives individuals a mobile environment to manage the full devic
 
 ### 4.3 HomeScreen & Device Selection
 
-- Device categories (Phone, Laptop, Mac, Tablet) as tappable tiles
+- 8 device categories as tappable tiles: Phone, Laptop, Tablet, Mac / iMac, Earbuds, Watch, Console, Camera
 
 - Promotional banners (from Admin Panel Banner module)
 
 - Universal search bar
 
-- Serviceability check via pincode — **blocks selling journey if not serviceable**
+- Serviceability check via pincode: on Home (Set pickup area) and again on the pickup address
 
 - Only active products with valid class & pricing shown
 
 ### 4.4 Sell Device Flow
 
-1. Enter pincode for serviceability gate
+1. Select device type → Brand → Model → Storage / specs
 
-2. Select device type → Brand → Model → Variant
+2. Answer one question per page: does it turn on, age, screen, body, what is not working, accessories (questions differ by category)
 
-3. Answer device condition Q\&A (warranty, battery, screen, physical/technical issues, accessories)
+3. Check the **Here's what you told us** summary
 
-4. View quote; optionally apply coupon
+4. Verify OTP to see the exact price, held for 3 days; optionally apply a coupon
 
 5. Select or add pickup address
 
-6. Choose pickup date & time slot
+6. Choose a time slot (10 AM–1 PM, 1–4 PM, 4–8 PM, next 7 days). Tapping a slot books the pickup
 
-7. Confirm Order → Order created with unique Order ID → lead OTP sent to WhatsApp
+7. Order created with unique Order ID → lead OTP sent to WhatsApp
 
-8. Select payment method (UPI / Bank / Cash default)
+8. Choose how to be paid (UPI, bank, cash, or Amazon Pay gift card when eligible)
+
+One pickup is for one device. See [Sell Device Flow](/sell-device-flow---customer-app).
 
 **If the customer reaches the price screen but doesn't confirm → Lead is created in Admin Panel**
 
 ### 4.5 My Profile
 
-- Editable: First Name, Last Name, Email
-
-- Non-editable: Phone Number
+- Editable: Name, Email, and Mobile number (with OTP on the new number)
 
 - Synced with Website profile and Admin Panel
 
 ### 4.6 Pickup Address
 
-- Up to 3 saved pickup addresses
+- One saved address per type (Home, Office, Other)
 
 - City auto-fetched from pincode via Area module
 
@@ -310,9 +314,7 @@ The Customer App gives individuals a mobile environment to manage the full devic
 
 ### 4.7 Reschedule Pickup
 
-- Available only when order status is `Generated` AND no vendor is assigned
-
-- Hidden once order moves to `Assigned` or later
+- Available while the order shows as **Booked** in the app
 
 - Updated schedule syncs across all systems
 
@@ -332,25 +334,25 @@ The Customer App gives individuals a mobile environment to manage the full devic
 
 ### 4.9 Payment Method
 
-- Manage UPI ID or Bank Account (Bank Name, IFSC, Account Number) at profile level
+- Asked after booking on the **How should we pay you?** page: UPI, bank account, cash, or Amazon Pay gift card when eligible
 
-- Changes apply to future orders; completed orders retain original payment mode
+- Nothing is pre-selected; for orders of ₹2 lakh or more, bank is selected and cash and gift card are turned off
 
-- Default: Cash if no method selected
+- One UPI ID and one bank account are saved under Account → Payment methods
 
 - Synced with Website Payment page
 
 ### 4.10 Order Confirmation & Tracking
 
-**Order Statuses (Active):** Generated → Assigned → Out for Pickup → In Progress
-
-**Order Statuses (History):** Completed, Failed
+**Statuses the customer sees:** Booked, On the way, Inspecting, New offer, Kept, Coming back, Paying, Paid, Cancelled
 
 **Key Rules:**
 
-- Reschedule: only in `Generated` with no vendor assigned
+- Reschedule and Cancel: while Booked
 
-- Call Agent: only after `Assigned`
+- Chat with Cashboy: after a Cashboy is assigned
+
+- Live map and New offer (accept or keep the phone) need backend routes that were missing on production on 19 December 2026. See [Order Confirmation & Tracking](/order-confirmation-tracking)
 
 - Lead OTP sent to customer's WhatsApp on order confirmation
 
@@ -400,7 +402,7 @@ The Customer App gives individuals a mobile environment to manage the full devic
 
 ### 4.14 Logout
 
-- From Profile tab → Logout button
+- From Account tab → Log out
 
 - Clears session token on device and backend
 

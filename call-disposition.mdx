@@ -17,9 +17,9 @@ Calls are placed through a **CashKr number (DID)**, so the customer sees a Cashk
 
 ## When the call result is asked for
 
-1. A new order in **Orders → Booked** shows only one button: **Call {name}**.
+1. A new order in **Orders → Booked** shows only one button: **Call Customer**.
 2. When the vendor opens the call sheet (by tapping **Call**), the app marks the order as waiting for a call result.
-3. Back on the order, the bottom button becomes **Save call result**, the Steps list shows *"Save what happened on the call"*, and the order card in Booked shows the pill **Save what happened on the call**. The order also counts in the Orders badge.
+3. Back on the order, the bottom bar shows **Call** and **Save Call Result**, the Steps list shows *"Save what happened on the call"*, and the order card in Booked shows the pill **Save what happened on the call**. The order also counts in the Orders badge.
 4. While the result is pending, **Chat** is greyed out and **Out for pickup** / **Fail** are hidden.
 
 <Callout kind="alert">
@@ -38,7 +38,7 @@ Once the order is **Out for pickup** (or later — inspection started, code veri
 
 <Step title="Call the customer" icon="phone">
 
-Open the order and tap **Call {name}** (or **Call** on the customer card). Confirm on the call sheet and talk to the customer.
+Open the order and tap **Call Customer**. Confirm on the call sheet and talk to the customer.
 
 </Step>
 
@@ -66,20 +66,29 @@ Tap **Save**. The sheet closes, the order refreshes, and the next actions (**Fai
 
 | Outcome | Reason | What happens next |
 | --- | --- | --- |
-| **Connected** | **Pickup confirmed** | Out for pickup and Fail become available. |
-| **Connected** | **Reschedule** | The **Move the pickup** sheet opens straight away. See [Reschedule](/reschedule). |
-| **Connected** | **Cancelled** | Saved as a result only. The vendor then uses **Fail** with the right reason. |
-| **Connected** | **Call back later** | Saved; Out for pickup and Fail become available. |
-| **Not connected** | **Switched off** | Saved; Out for pickup and Fail become available. |
-| **Not connected** | **Ringing, no answer** | Saved; Out for pickup and Fail become available. |
-| **Not connected** | **Not reachable** | Saved; Out for pickup and Fail become available. |
-| **Not connected** | **Busy** | Saved; Out for pickup and Fail become available. |
+| **Connected** | **Pickup Confirmed** | Out for Pickup and Fail become available. |
+| **Connected** | **Reschedule Pickup** | The **Move the Pickup** sheet opens straight away. See [Reschedule](/reschedule). |
+| **Connected** | **Wants to cancel / Not interested** | Saved as a result only. The vendor then uses **Fail** with the right reason. |
+| **Connected** | **Call Back Later**, **Customer Not at Location**, **Device Not Ready**, **Wants Higher Price**, **Already Sold Elsewhere**, **Wrong Device or Details**, **Address Issue** | Saved; Out for Pickup and Fail become available. |
+| **Not Connected** | **Ringing / No Answer**, **Switched Off**, **Not reachable / Out of coverage**, **Busy / Call Rejected**, **Wrong / Invalid Number**, **Call Disconnected** | Saved; Out for Pickup and Fail become available. |
 
-The value sent to the backend is the outcome and reason together, for example `Connected-Pickup Confirmed` or `Not Connected-Switch Off`.
+Saving a reason never fails or cancels the order by itself.
 
-### Sell together groups
+The value sent to the backend is the outcome and a short reason together. The sent value can differ from the label on screen:
 
-If the order belongs to a **Sell together** group (one customer, several devices), the saved call result is applied to every other order in the group as well.
+| Label in the app | Value sent |
+| --- | --- |
+| Pickup Confirmed | `Connected-Pickup Confirmed` |
+| Call Back Later | `Connected-Call Back` |
+| Reschedule Pickup | `Connected-Reschedule` |
+| Wants to cancel / Not interested | `Connected-Cancelled` |
+| Ringing / No Answer | `Not Connected-Ringing` |
+| Switched Off | `Not Connected-Switch Off` |
+| Not reachable / Out of coverage | `Not Connected-Not Reachable` |
+| Busy / Call Rejected | `Not Connected-Busy` |
+| Wrong / Invalid Number | `Not Connected-Wrong Number` |
+
+The other reasons are sent with the same words as the label.
 
 ## Key rules and behaviors
 
@@ -88,7 +97,7 @@ If the order belongs to a **Sell together** group (one customer, several devices
 - A call result must be saved before **Out for pickup** or **Fail** is shown.
 - Every call before Out for pickup needs a new result.
 - No result is asked for after Out for pickup.
-- **Connected → Reschedule** opens the reschedule sheet directly.
+- **Connected → Reschedule Pickup** opens the reschedule sheet directly.
 
 </Callout>
 
@@ -124,10 +133,9 @@ The record then shows in the Admin Panel order activity log and in reachability/
 
 <Callout kind="tip">
 
-- Verify each option sends the expected `Outcome-Reason` value, and that the chip text matches the value.
-- Verify **Connected → Reschedule** opens the Move the pickup sheet.
+- Verify each option sends the expected `Outcome-Reason` value, as listed in the table above.
+- Verify **Connected → Reschedule Pickup** opens the Move the Pickup sheet.
 - Verify calling after Out for pickup does not ask for a result.
-- Verify a Sell together group gets the same result on every member order.
 - Verify the result appears in Order activity and the Admin activity log.
 
 </Callout>

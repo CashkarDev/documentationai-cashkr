@@ -1,6 +1,6 @@
 ---
 title: Logout - Vendor App
-description: Log out of the Vendor App from the More tab, understand what happens to the session, and how logout affects access and testing.
+description: Log out of the Vendor App from the Account tab, understand what happens to the session, and how logout affects access and testing.
 ---
 
 ## Overview
@@ -14,8 +14,8 @@ Logout only affects this phone. It does not close the partner account. To close 
 <Tabs>
   <Tab title="Vendor" icon="store">
     <Steps>
-      <Step title="Open More" icon="menu">
-        Tap **More** in the bottom bar.
+      <Step title="Open Account" icon="menu">
+        Tap **Account** in the bottom bar.
       </Step>
       <Step title="Tap Log out" icon="log-out">
         Scroll to the bottom and tap **Log out** (shown in red, next to the app version).
@@ -50,11 +50,12 @@ Logout clears the partner's data from this phone and stops order alerts. Nothing
 
 When a partner logs out, the app:
 
-- Removes the login and the one-phone session record from the phone.
+- Tells the server to end this login, so the account is free to log in on another phone.
+- Removes the login from the phone.
 - Stops order notifications to this phone by deleting its notification token. If that fails (for example no internet), the app retries the next time the app comes to the foreground and before the next login.
 - Clears all saved app data on the phone, including cached orders, notifications, banners, stories, training lists, any account hold message, and saved In Progress filters.
-- Keeps only two things: that the welcome slides were already seen, and any OTP limit or block saved for a phone number (so logging out does not bypass an OTP block).
-- Returns to the start of the app. Because the saved language is also cleared, the partner is asked to **Choose your language** again, then sees the login screen.
+- Keeps the app language, the Light or Dark setting, and any OTP limit or block saved for a phone number (so logging out does not bypass an OTP block).
+- Returns to the login screen.
 
 <Callout kind="alert">
 Manual logout also clears any unfinished order completion saved on the phone (for example steps already filled in for an order or a pending payout screen). Ask partners to finish or submit open completions before logging out. When the app signs a partner out because the session expired, it keeps these unfinished completions so they can resume after logging back in.
@@ -66,8 +67,8 @@ A partner can also be logged out without tapping **Log out**:
 
 | Reason | What the partner sees |
 | --- | --- |
-| Logged in on another phone (one phone per account) | **Session Expired** – "You have Logged-in in another device." or **Login expired** – "Please log in again." |
-| Server rejects the session (for example token expired or revoked) | **Login expired** – "Please log in again." |
+| Logged in on another phone (one phone per account) | **You Were Logged Out** – "Your account was logged in on {device}, so this phone was logged out. Log in again to use it here." |
+| Server rejects the session (for example token expired or revoked) | **You Were Logged Out** – "Your login has expired. Log in again to continue." |
 | Daily logout at about 4:00 AM IST (if they logged in before 4:00 AM that day) | Returns to the start of the app; if the app was in the background, this happens when it is next opened |
 
 See [Vendor Registration & Login](/vendor-registration-login) for the one-phone rule.
@@ -77,7 +78,7 @@ See [Vendor Registration & Login](/vendor-registration-login) for the one-phone 
 - **Protected screens blocked** – After logout, no order, wallet or team screen opens without logging in again.
 - **Back button** – Back from the login screen does not return to old screens.
 - **Session is device-specific** – Logout affects only this phone. It does not log out the customer app, website or other systems.
-- **No server call** – Logout works offline. The notification token removal is retried later if the phone is offline.
+- **Server logout** – Logout also ends the session on the server. The notification token removal is retried later if the phone is offline.
 
 <Callout kind="alert">
 The backend's record of the phone's notification token is not cleared by logout. The phone itself stops receiving alerts because its token is deleted on the phone.
@@ -85,7 +86,7 @@ The backend's record of the phone's notification token is not cleared by logout.
 
 ## Close account
 
-Vendors can ask CashKr to close their partner account permanently from **More → Close account** ("Ask to close your partner account"). This option is not shown to cashboys.
+Vendors can ask CashKr to close their partner account permanently from **Account → Close Account** ("Ask to close your partner account"). This option is not shown to cashboys.
 
 <Steps>
   <Step title="Read the warnings" icon="alert-triangle">
@@ -134,16 +135,12 @@ While a request is open, the screen shows **Closing request received** and a **C
 
 ### Log out button missing
 
-- Vendors: **Log out** is at the very bottom of the **More** tab; scroll down.
+- Vendors: **Log out** is at the very bottom of the **Account** tab; scroll down.
 - Cashboys: use the menu or the **Profile** tab on the cashboy home.
-
-### Asked to choose language after logout
-
-This is expected. Logout clears the saved language; the partner picks it again and continues to login.
 
 ### Logged out unexpectedly
 
-- **Session Expired** or **Login expired** usually means the same account was used on another phone, or the session ended on the server. Log in again on the phone the partner wants to use.
+- **You Were Logged Out** usually means the same account was used on another phone, or the session ended on the server. Log in again on the phone the partner wants to use.
 - A logout early in the morning is the daily 4:00 AM IST logout.
 
 ### Still getting order alerts after logout
@@ -159,7 +156,7 @@ The phone's notification token is deleted at logout. If the phone was offline, d
 ## Developer and tester notes
 
 <Callout kind="tip">
-After logout, fully close and reopen the app: it should open on the language picker or login screen, never on a protected screen.
+After logout, fully close and reopen the app: it should open on the login screen in the same language, never on a protected screen.
 </Callout>
 
 - Check that an OTP block saved for a number is still shown after logout.

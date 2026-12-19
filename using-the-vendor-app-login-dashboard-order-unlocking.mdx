@@ -1,311 +1,265 @@
 ---
 title: Using the Vendor App (Login, Dashboard, Order Unlocking)
-description: Standard operating procedure for Cashkr vendors and internal ops to log in, use the dashboard, unlock orders, complete pickups, and handle payments correctly.
+description: Standard operating procedure for Cashkr vendors and internal ops to log in, use the Home screen, accept orders, complete pickups, and pay customers correctly.
 ---
 
 ## Overview
 
-Use this SOP to log in to the Cashkr Partner App, understand the dashboard, unlock orders, complete pickups, and process payments via wallet OTP.
+Use this SOP to train vendors on the CashKr Partners app: log in, read the Home screen, accept orders, complete pickups and pay the customer.
 
-End-to-end flow: **Login → Dashboard → Available Orders → Unlock → Customer Details → Pickup → Inspect → Pay (OTP) → Complete Order.**
+End-to-end flow: **Login → Home → New order → Slide to accept → Call customer → Out for Pickup → Inspection code → Inspect → Final price → Pay → Signature → Order done.**
+
+This page is the short version. Each section links to the full page in the Vendor App section.
 
 ## Key concepts
 
-Understand Wallet vs Credits before unlocking any order:
+- **Credits**: points the vendor spends to accept an order. 1 credit = ₹10 + GST. Credits are deducted when the accept succeeds.
+- **New orders**: orders near the vendor that nobody has accepted yet.
+- **Booked orders**: accepted by the vendor, pickup not started.
+- **Active orders**: pickup started.
+- **Orders in Hand**: how many open orders the vendor has against their limit. See [Max Lead](/max-lead).
 
-- **Wallet balance (₹)** — Real money used to pay customers. Maintain enough balance to cover final device price.
-- **Credits balance** — Virtual points required to unlock orders. The app deducts credits immediately when an order is unlocked.
-- **Active orders** — Orders you have already unlocked and are currently handling.
-- **Available orders** — Orders you can unlock based on your area and pincode access.
+<Callout kind="info">
 
-<Callout kind="alert">
-
-Credits get deducted from your balance immediately when you unlock an order, even if the order later fails or is cancelled.
+Credits are only for accepting orders. They are not used to pay customers. The vendor pays the customer directly by cash, UPI or bank transfer, or the order is paid by Amazon gift card.
 
 </Callout>
 
-## Dashboard overview
+<Callout kind="alert">
 
-After login, the Dashboard shows the key sections vendors and ops must monitor.
+Credits are deducted as soon as an order is accepted. If the order fails, CashKr reviews the fail and decides whether the credits come back. See [Unlock Lead](/unlock-lead#when-credits-come-back).
 
-### Main dashboard sections
+</Callout>
 
-- **Wallet balance (₹)**  
-  Shows real money available to pay customers. Keep this sufficient for expected payouts.
+## App sections
 
-- **Credits balance**  
-  Shows available credits for unlocking orders. The system deducts credits instantly when you unlock.
+The app has four tabs at the bottom:
 
-- **Active orders**  
-  Lists all orders you are currently handling.
+| Tab | What it is for |
+| --- | --- |
+| **Home** | Credit balance, urgent tasks, today's pickups, new orders near you, cashboys on duty, your week |
+| **Orders** | **New**, **Booked**, **Active**, **Done** and **Issues**, with search and filters |
+| **Credits** | Balance, buying credits, and history |
+| **Account** | Profile, team, attendance, reserved orders, training, help, settings, log out |
 
-- **Available orders**  
-  Lists orders you can unlock based on your location, pincode, and access rules.
-
-- **Completed orders**  
-  History of all successfully closed orders.
-
-- **Failed / returned orders**  
-  Orders cancelled due to:
-  - Wrong inspection
-  - Device mismatch
-  - Customer denial
-  - Vendor error
-  - Order reversal
-
-### App sections explained
-
-Use this as a quick reference for training and audits.
-
-| Section           | Meaning                              |
-| ----------------- | ------------------------------------ |
-| Dashboard         | Wallet, credits, and order overview |
-| Available Orders  | Orders ready to unlock              |
-| Active Orders     | Orders already unlocked             |
-| Completed Orders  | Successfully completed pickups      |
-| Failed Orders     | Cancelled or returned orders        |
-| Profile           | KYC, bank details, app settings     |
-| Support           | Chat/Call support for issues        |
+See [Available Orders](/available-orders) for the Home and Orders tabs, and [Account, Score & Settings](/more-and-score) for the Account tab.
 
 ## Login process
 
-Only registered and approved vendors can access the Cashkr Vendor App.
+Only registered and approved vendors can use the app.
 
 <Steps>
-  <Step title="Open the app and request OTP" icon="play-circle">
+  <Step title="Select the SIM or type the number" icon="smartphone">
 
-  - Open the Cashkr Vendor App on your phone.
-  - Enter your **registered mobile number**.
-  - Tap **Get OTP**.
-
-  </Step>
-
-  <Step title="Enter OTP and access dashboard" icon="check-circle">
-
-  - Enter the **6-digit OTP** received via SMS.
-  - The app verifies the OTP and redirects you to the **Dashboard** after successful verification.
+  - On Android, tap the SIM card that has the **registered mobile number**, or tap **Type the Number Instead**.
+  - On iPhone, type the number.
+  - After typing a number, tap **Get OTP**.
 
   </Step>
 
-  <Step title="Login rules to follow" icon="info">
+  <Step title="Enter the 6-digit code" icon="lock">
 
-  - Log in only with the **registered and approved** vendor mobile number.
-  - Ensure the OTP matches the registered phone number.
-  - If OTP is not received:
-    - Check network connectivity.
-    - Retry after 30 seconds.
-    - Contact Vendor Support if it still fails.
+  - Enter the OTP received by SMS. Many Android phones fill it in automatically.
+  - **Resend code** is available after 60 seconds.
+
+  </Step>
+
+  <Step title="Take a selfie and verify" icon="camera">
+
+  - A selfie is required at every login.
+  - Tap **Verify**. The app opens the **Home** tab.
 
   </Step>
 </Steps>
+
+### Login rules to follow
+
+- Log in only with the **registered and approved** number.
+- An account works on **one phone at a time**. Logging in on a new phone logs out the old one.
+- The app logs the vendor out at about 4:00 AM IST, so they log in again each day.
+- If a partner agreement is waiting, the vendor reads it to the end, signs and accepts it.
 
 ### When login fails
 
-Use this table to diagnose and resolve common login failures.
+| Issue | Reason | Solution |
+| --- | --- | --- |
+| OTP not coming | Network or SIM issue | Wait 60 seconds and use **Resend code**, or contact support |
+| Partner Sign-Up form opens | The number is not registered | Check the number, or complete the application |
+| Application under review | CashKr has not approved the vendor yet | Wait for approval or contact the Ops Team |
+| Incorrect code | Wrong or expired OTP | Re-enter, or resend the code |
+| Too many OTP requests | OTP limit reached for the number | Wait for the timer, or call support |
+| Update required | Old or unofficial copy of the app | Install the latest app from the Play Store |
+| Account on hold, not live or deactivated | Status set by CashKr | See [Account Hold](/account-hold) |
 
-| Issue          | Reason                    | Solution                |
-| -------------- | ------------------------- | ----------------------- |
-| OTP not coming | Network or SIM issue      | Retry / restart phone   |
-| Account not found | Vendor not approved yet | Contact Ops Team        |
-| App crash      | Old app version           | Update the app          |
-| Incorrect OTP  | Wrong OTP entered         | Re-enter and retry      |
+Full details: [Vendor Registration & Login](/vendor-registration-login).
 
-## How order unlocking works
+## Accepting an order
 
-Order unlocking controls which vendor gets customer details and the right to process the order.
-
-### Unlock flow summary
-
-1. Vendor sees an **Available Order**.
-2. Vendor checks **credits required**.
-3. System checks vendor **credits** and **wallet balance**, pincode access, hold status, and daily limits.
-4. If all checks pass, unlock is allowed and credits are deducted at once.
-5. Vendor receives full customer details.
-6. Vendor calls customer and schedules pickup.
-7. Vendor inspects the device at customer location.
-8. Vendor pays customer via wallet OTP.
-9. Vendor collects device and marks order as **Completed**.
-
-<Callout kind="alert">
-
-Unlock happens only when credits and wallet balance are sufficient and access checks pass. Credits are **deducted immediately** at unlock and are not dependent on order completion.
-
-</Callout>
-
-## Unlocking an order
-
-Use these steps every time you unlock an order from the Vendor App.
+Accepting (also called unlocking) decides which vendor gets the customer's details and handles the order.
 
 <Steps>
-  <Step title="Open Available Orders" icon="monitor">
+  <Step title="Open a new order" icon="inbox">
 
-  - Go to the **Available Orders** tab on the Dashboard.
-  - Review the list of orders shown for your area and pincode.
-
-  </Step>
-
-  <Step title="Review order details" icon="info">
-
-  For each order card, check:
-
-  - Device model
-  - Expected device condition
-  - Expected price
-  - Credits required to unlock
-  - Pickup pincode
+  Go to **Orders → New**, or use **New Orders Near You** on Home. Tap **View** on an order.
 
   </Step>
 
-  <Step title="Tap Unlock Order" icon="play-circle">
+  <Step title="Review the order" icon="info">
 
-  - Choose a suitable order.
-  - Tap **Unlock Order** to request access.
+  Check:
+
+  - Device and the customer's answers about its condition
+  - Customer price
+  - Credits to accept, and the balance after
+  - Area, distance and pickup slot
+
+  The customer's name, number and full address stay hidden until the order is accepted.
 
   </Step>
 
-  <Step title="System auto-checks before unlock" icon="settings">
+  <Step title="Slide to accept" icon="play-circle">
 
-  The system runs these checks automatically:
+  Drag **Slide to accept** to the end. If the balance is short, the app shows **Top up to accept** instead.
 
-  - Credits balance is **greater than or equal to** required credits.
-  - Wallet balance is **enough to pay** the customer.
-  - Vendor has access for the **pickup pincode**.
-  - Vendor is **not on temporary hold**.
-  - Vendor has **not exceeded daily limit** for unlocks.
+  </Step>
 
-  If all checks pass, unlock is successful and **credits are deducted immediately**.
+  <Step title="System checks" icon="settings">
+
+  The backend checks that:
+
+  - The vendor has enough credits.
+  - The vendor is within their [Max Lead](/max-lead) limit.
+  - The account is not on hold or deactivated.
+  - No other vendor has already taken the order.
+
+  Pincode, device type, vendor type and tier are checked earlier. Orders that do not match are never shown to the vendor.
 
   </Step>
 </Steps>
 
-### What vendor gets after unlocking
+### What the vendor gets after accepting
 
-Once an order is successfully unlocked, the app shows:
+**The Order Is Yours** page opens with the customer's details, credits used, new balance and orders in hand. The order moves to **Orders → Booked**.
 
-- Customer full name
-- Address and Google Map location
-- Selected condition
-- Expected price
-- Order ID
-- Device details
-
-Vendor must **call the customer within 10 minutes** of unlocking to schedule pickup.
+The app asks the vendor to **call the customer within 30 minutes** to confirm the slot. Calls go through a CashKr number, so both personal numbers stay private.
 
 <Callout kind="alert">
 
-If you delay contacting the customer after unlocking, it increases the chance of order cancellation, disputes, or SLA issues for the vendor.
+A late call increases the chance of cancellation, disputes or SLA issues. Train vendors to call as soon as they accept.
 
 </Callout>
 
 ## Pickup, inspection, and payment flow
 
-Follow this standard sequence at customer location for every unlocked order.
-
 <Steps>
-  <Step title="Call, reach, and inspect" icon="phone">
+  <Step title="Call and save the call result" icon="phone">
 
-  - Call the customer and confirm **address and time**.
-  - Reach the customer location on time.
-  - Inspect the device **physically** in front of the customer.
-
-  </Step>
-
-  <Step title="Update condition and confirm price" icon="edit">
-
-  - Update the **device condition** in the app as per actual inspection.
-  - The app calculates the **final price** based on updated condition.
-  - Confirm the final price with the customer before proceeding.
+  - Tap **Call Customer** and confirm the address and time.
+  - Tap **Save Call Result** and pick what happened. **Out for Pickup** and **Fail** appear only after this. See [Call Disposition](/call-disposition).
 
   </Step>
 
-  <Step title="Pay customer using wallet OTP" icon="wallet">
+  <Step title="Go out for pickup" icon="navigation">
 
-  - Tap **Pay to Customer** or **Pay Now** in the app.
-  - The final price appears on screen.
-  - Customer receives an **OTP on their phone**.
-  - Ask the customer to **read the OTP**.
-  - Enter the OTP in the app to complete payment.
+  - Tap **Out for Pickup** when leaving for the customer.
+  - Slide **Arrived** on reaching. The customer then gets a 4-digit inspection code.
+  - If the customer is not available, use **Reschedule**.
 
   </Step>
 
-  <Step title="Collect device and complete order" icon="check-circle">
+  <Step title="Enter the inspection code" icon="lock">
 
-  - Once OTP is verified, payment is sent from your Wallet to the customer bank account.
-  - Collect the device from the customer.
-  - Mark the order as **Completed** in the app.
+  - Ask the customer for the **4-digit inspection code**, enter it and take a selfie.
+  - The inspection timer starts.
+
+  </Step>
+
+  <Step title="Inspect and confirm the price" icon="edit">
+
+  - Inspect the device in front of the customer and take the **6 side photos**.
+  - If the device matches, continue with the same price.
+  - If it does not, choose **Send New Price** and answer the questions. The customer must accept the new price before the order can be finished. See [Requote Order](/requote-order).
+
+  </Step>
+
+  <Step title="Collect the customer's ID" icon="upload">
+
+  Take photos of the front and back of a government ID in the seller's name.
+
+  </Step>
+
+  <Step title="Pay the customer" icon="wallet">
+
+  - Choose **Cash**, **UPI**, **Bank transfer**, or **Amazon gift card** when it is offered.
+  - Enter the IMEI or serial number and add the bill photo.
+  - For UPI and bank transfer, upload the payment screenshot showing the amount, date and UTR number.
+
+  </Step>
+
+  <Step title="Signature and finish" icon="check-circle">
+
+  - The customer signs on the phone.
+  - Tap **Finish Order** and collect the device.
 
   </Step>
 </Steps>
 
-<Callout kind="alert">
+Full details: [Out for Pickup or Fail](/out-for-pickup-or-fail) and [Complete](/complete).
 
-- Use **only Wallet balance** for payments. **No cash** is allowed.  
-- OTP must **come from the customer's phone**; do not create or guess it.  
-- Never take the device **before OTP is confirmed and payment is successful**.
+## Payment rules
 
-</Callout>
+- Pay the amount shown in the app. It cannot be lower than the customer price.
+- For UPI, wait for the success screen before uploading the screenshot. If it shows pending, **do not pay twice**.
+- The customer signs only after they have received the money.
+- The 4-digit code is the **inspection code**. It starts the inspection; it is not a payment OTP.
+- Never ask for the customer's UPI PIN, card PIN or bank password.
+- Never collect extra charges from the customer.
 
-## Wallet payment rules
+## Common issues when accepting orders
 
-Keep these points in mind whenever you pay a customer via the Vendor App:
-
-- Payment uses only **Wallet balance**, not cash.
-- Customer receives an OTP on their mobile number.
-- Vendor enters OTP in the app to trigger payment from Wallet to customer bank account.
-- Vendor must **never ask for customer PIN or banking credentials**.
-- Vendor must not collect extra charges from the customer outside the app.
-
-## Common issues during order unlocking
-
-Use this table to troubleshoot unlock failures and guide vendors.
-
-| Issue                        | Cause                         | Solution                        |
-| --------------------------- | ----------------------------- | ------------------------------- |
-| Cannot unlock order         | Low credits                   | Add credits or contact support  |
-| Cannot unlock order         | Low wallet balance            | Refill wallet                   |
-| Order already unlocked      | Another vendor was faster     | Move to the next available order |
-| You are on hold message     | SLA issues or manual hold     | Contact Ops                     |
-| Pickup pincode blocked      | No coverage for that vendor   | Request new coverage approval   |
+| What the vendor sees | Cause | Solution |
+| --- | --- | --- |
+| **Top up to accept** | Not enough credits | [Buy credits](/buy-credits) |
+| **Limit Reached** | Too many open orders | Finish current orders, or ask an admin to raise Max Lead |
+| **Lead Unavailable** | Another vendor was faster | Pull down to refresh and pick another order |
+| Account hold panel | Account on hold or deactivated | Contact CashKr. Orders already taken can still be finished while on hold |
+| An expected order is not in the list | Pincode, device type, vendor type or tier does not match | Check the vendor's setup in the Admin Panel |
 
 ## Vendor best practices
 
-Use these as training checkpoints for vendors and as review criteria for internal ops.
-
 <Callout kind="tip">
 
-- Call customers quickly after unlock (within 10 minutes).  
-- Maintain polite, professional communication at all times.  
-- Reach pickup location on time.  
-- Pay instantly via wallet once inspection is done.  
-- Upload correct, honest inspection results in the app.  
-- Avoid any fraud such as IMEI mismatch or price manipulation.
+- Call the customer soon after accepting.
+- Stay polite and professional.
+- Reach the pickup on time, or reschedule early.
+- Record honest inspection answers and clear photos.
+- Pay as soon as the price is agreed.
 
 </Callout>
 
 <Callout kind="alert">
 
-- Do not collect extra charges from customers.  
-- Do not delay payment after agreeing on the final price.  
-- Do not force customers to accept a price.  
-- Do not take the device before OTP confirmation and successful payment.
+- Do not collect extra charges from customers.
+- Do not force customers to accept a price.
+- Do not take the device before the customer has been paid.
+- Do not share a personal number. Use **Call** or **Chat** on the order.
+- Do not enter a wrong IMEI or change prices outside the app.
 
 </Callout>
 
 ## Internal team responsibility
 
-Use this section for internal training and assigning ownership.
-
 - **Vendor Management Team**
-  - Monitor unlock issues and vendor performance.
+  - Monitor accept issues and vendor performance.
   - Manage pincode access and coverage.
   - Take action on SLA breaches and vendor errors.
 
 - **Vendor Support**
-  - Train vendors on wallet and credits usage.
-  - Solve unlock errors and login issues.
+  - Train vendors on credits and the pickup flow.
+  - Solve accept errors and login issues.
   - Guide vendors on inspection rules and correct app usage.
 
 - **CX Team**
   - Handle customer complaints and disputes.
   - Resolve payment-related doubts.
-  - Educate customers about OTP and payment flow to reduce confusion.
+  - Explain the inspection code and the new-price approval to customers.

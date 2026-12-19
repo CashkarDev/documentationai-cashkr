@@ -1,38 +1,38 @@
 ---
 title: Vendor & Cashboy Attendance
-description: How vendor and cashboy attendance is captured through selfie login, how punch-out differs between the two, and where attendance records are visible.
+description: How vendor and cashboy attendance is captured with a selfie punch-in, how punch-out differs between the two, and where attendance records are visible.
 ---
 
 ## Overview
 
-Cashkr records attendance for vendors and their cashboys through the Vendor App. Attendance is tied to **login with a selfie** rather than a separate punch-in screen — logging in is the punch-in.
+Cashkr records attendance for vendors and their cashboys through the Vendor App. Attendance is a separate **punch in** with a selfie and the phone's location. Logging in also needs a selfie, but the login itself is not the app's punch-in.
 
 Punch-out works differently for the two roles, and that difference determines what the data can and cannot tell you.
 
 <Callout kind="info">
-**Cashboy** is the internal name for a vendor's field agent. The Vendor App calls them agents; the backend calls them cashboys. See [Add Agents](/add-agents) for how they are created.
+A **Cashboy** is a vendor's field agent. The Vendor App now uses the name Cashboy too. See [Team & Cashboys](/add-agents) for how they are added.
 </Callout>
 
 ## How punch-in and punch-out work
 
 | | Vendor | Cashboy |
 | --- | --- | --- |
-| **Punch-in** | Logs into the Vendor App with a selfie | Logs in with a selfie — same as vendor |
-| **Punch-out** | **Automatic** at 12:00 AM daily via auto-logout | **Manual**, with a selfie |
+| **Punch-in** | **Account → Attendance → Punch in with selfie** | **Punch in with selfie** on the cashboy home. Pickups open only after this |
+| **Location needed** | Yes, GPS on and permission allowed | Yes, same as vendor |
+| **Punch-out** | No button in the app. The backend decides how the day is closed | **Manual**, with a selfie and location |
 | **Selfie on exit** | No | Yes |
 | **Controls their own end time** | No | Yes |
 
 ```mermaid
 flowchart TB
     subgraph V["Vendor"]
-        V1["Login with selfie"] --> V2["Punch-in recorded"]
+        V1["Login"] --> V2["Punch in with selfie and location"]
         V2 --> V3["Works through the day"]
-        V3 --> V4["12:00 AM auto-logout"]
-        V4 --> V5["Punch-out recorded automatically"]
+        V3 --> V4["Day closed by the backend"]
     end
 
     subgraph C["Cashboy"]
-        C1["Login with selfie"] --> C2["Punch-in recorded"]
+        C1["Login"] --> C2["Punch in with selfie and location"]
         C2 --> C3["Works through the day"]
         C3 --> C4["Punch-out with selfie"]
         C4 --> C5["Punch-out recorded"]
@@ -40,16 +40,22 @@ flowchart TB
 ```
 
 <Callout kind="alert">
-**A vendor's punch-out time is not when they stopped working.** Every vendor day is closed by the midnight auto-logout regardless of when they actually finished.
+**A vendor's end time is not when they stopped working.** Vendors have no punch-out button, so any end time on their record is not something they entered.
 
-This means vendor attendance answers "did they show up today" and nothing more. Any report presenting vendor hours worked, shift length, or end-of-day time is measuring the auto-logout, not the vendor. Do not build SLA or productivity metrics on vendor session duration.
+This means vendor attendance answers "did they show up today" and nothing more. Do not build SLA or productivity metrics on vendor hours worked, shift length or end-of-day time.
 
 Cashboy punch-out is explicit, so cashboy durations are meaningful in a way vendor durations are not.
 </Callout>
 
+## Daily logout
+
+The app logs vendors and cashboys out at about **4:00 AM IST** if they logged in before 4:00 AM that day. If the app is in the background at that time, the logout happens when it is next opened. The app does not send a punch-out when this happens.
+
 ## Selfies
 
-Selfies are captured at vendor login, cashboy login, and cashboy punch-out. They exist so attendance reflects a real person present at that moment rather than a session someone else could open.
+Selfies are captured at punch-in, at cashboy punch-out, and separately at every login. They exist so attendance reflects a real person present at that moment rather than a session someone else could open.
+
+The app has an automatic face check (blink, single face, light and blur), but it is switched off. Any photo is accepted.
 
 <Callout kind="alert">
 Selfies are photographs of identifiable people captured on a recurring basis. Retention period, who can view them, and whether they are verified against anything or only stored are **not documented** — see the open questions below. These should be settled explicitly rather than left to implementation default.
@@ -82,17 +88,14 @@ The following are **not yet confirmed**. Several relate to endpoints that exist 
 </Callout>
 
 <Expandable title="Is location tracked during a shift?" default-open="false">
-**Unconfirmed and important.** The backend exposes `POST /attendance/heartbeat` (summarised as "Locationheartbeat") and `GET /attendance/live-map` ("live map marker"). Together these suggest position is reported on an interval and rendered on a live map.
+**Not by the current app.** The app records location at punch-in and at cashboy punch-out. The code that would send location regularly during a shift (`POST /attendance/heartbeat`) is switched off, as of December 2026.
 
-None of this was part of the attendance description above, and none of it is documented. If location is being collected, the following need answering before this page can be considered complete:
+Location is shared during a pickup, which is a separate feature. See [Pickup Map & Location Tracking](/pickup-map-location-tracking).
 
-- How often the heartbeat fires
-- Whether tracking is bounded by the shift or runs while the app is open
-- How long location history is retained
-- Who can view the live map
-- Whether vendors and cashboys are told they are tracked, and whether they consent
+Still not confirmed:
 
-Until confirmed, do not assume either that tracking happens or that it does not.
+- What `GET /attendance/live-map` shows while no heartbeat is sent
+- How long punch locations are kept, and who can view them
 </Expandable>
 
 <Expandable title="What does the admin override do?" default-open="false">
@@ -102,19 +105,19 @@ An unaudited ability to edit attendance is worth pinning down, since attendance 
 </Expandable>
 
 <Expandable title="What happens if a cashboy never punches out?" default-open="false">
-Unknown. Cashboy punch-out is manual, so a forgotten punch-out leaves the record open. It is not documented whether the midnight auto-logout closes cashboy sessions too, whether the record stays open indefinitely, or whether an admin has to intervene.
+Unknown. Cashboy punch-out is manual, and the 4:00 AM logout does not send one. Whether the backend closes the record, leaves it open, or needs an admin to step in is not documented.
 </Expandable>
 
-<Expandable title="Which timezone is midnight?" default-open="false">
-Unknown. The auto-logout is described as 12:00 AM. Whether that is IST, server time, or device local time is not documented. It determines which calendar day a late-evening session is attributed to.
+<Expandable title="How is a vendor's day closed?" default-open="false">
+Unknown. The app has no punch-out for vendors. When the backend closes the day, and in which timezone, is not documented. It determines the hours shown and which calendar day a late shift belongs to.
 </Expandable>
 
 <Expandable title="What happens to a vendor working past midnight?" default-open="false">
-Unknown. The auto-logout presumably interrupts an active session. It is not documented whether an in-progress order, inspection, or call is affected, or whether the vendor simply logs back in and starts a new attendance day.
+The app does not log anyone out at midnight. The logout comes at about 4:00 AM IST. The vendor logs in again and can continue their orders. How the backend assigns work done after midnight to an attendance day is not documented.
 </Expandable>
 
 <Expandable title="Are selfies verified or only stored?" default-open="false">
-Unknown. It is not documented whether the selfie is matched against a reference photo, reviewed by anyone, or simply captured and stored. This determines whether the selfie is a real control or a formality.
+The app does not check the selfie, because its face check is switched off. Whether the backend matches it against a reference photo, or anyone reviews it, is not documented.
 </Expandable>
 
 <Expandable title="How long are attendance records and selfies retained?" default-open="false">
@@ -130,7 +133,7 @@ Attendance is served by the endpoints below. All currently carry **no request or
 | `POST /attendance/punch-in` | Punch in | Field |
 | `POST /attendance/punch-out` | Punch out | Field |
 | `GET /attendance/status` | Today's attendance status | Field |
-| `POST /attendance/heartbeat` | Location heartbeat | Field |
+| `POST /attendance/heartbeat` | Location heartbeat (not used by the current app) | Field |
 | `GET /attendance/roster` | Paginated roster table | Admin |
 | `GET /attendance/summary` | Attendance KPI summary | Admin |
 | `GET /attendance/live-map` | Live map markers | Admin |
@@ -157,7 +160,7 @@ Where admins review vendor and cashboy attendance inside the vendor detail panel
 
 </Card>
 
-<Card title="Add Agents" href="/add-agents" icon="user-plus" cta="Manage cashboys">
+<Card title="Team & Cashboys" href="/add-agents" icon="user-plus" cta="Manage cashboys">
 
 How cashboys are registered under a vendor, including the internal-vendor rule for rejected applicant numbers.
 
@@ -165,7 +168,7 @@ How cashboys are registered under a vendor, including the internal-vendor rule f
 
 <Card title="Vendor Registration & Login" href="/vendor-registration-login" icon="log-in" cta="See login flow">
 
-The login that doubles as the attendance punch-in.
+The daily login, which comes before the attendance punch-in.
 
 </Card>
 

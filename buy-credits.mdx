@@ -1,11 +1,11 @@
 ---
 title: Buy Credits
-description: How vendors add prepaid credits from the Wallet tab, by online payment (credited instantly) or direct bank transfer with a payment screenshot (credited after CashKr approval), and how to read purchases, transactions and fines.
+description: How vendors add prepaid credits from the Credits tab, by online payment (credited instantly) or direct bank transfer with a payment screenshot (credited after CashKr approval), and how to read purchases, transactions and fines.
 ---
 
 ## Overview
 
-Vendors need credits to accept new orders. Credits are bought from the **Wallet** tab in the Vendor App in one of two ways:
+Vendors need credits to accept new orders. Credits are bought from the **Credits** tab in the Vendor App in one of two ways. One credit costs **₹10 + GST**.
 
 - **UPI, card or netbanking (online)**: paid through the payment gateway inside the app. Credits are added **instantly** once the payment is confirmed. A convenience fee is shown before paying.
 - **Direct UPI or bank transfer**: the vendor transfers money to CashKr's bank account and uploads a screenshot. Credits are added **after CashKr checks the payment** (up to 24 hours). Only allowed for packs of **₹20,000 and above**.
@@ -18,15 +18,20 @@ Vendors need credits to accept new orders. Credits are bought from the **Wallet*
 
 </Callout>
 
-## Wallet tab
+<Callout kind="alert">
 
-The **Wallet** tab (bottom navigation) shows:
+**Credits cannot be bought in the iPhone app.** Buy and top-up buttons are hidden on iPhone, because of Apple's App Store rules. The vendor can still see the balance, statement, purchases and fines there. Credits bought on an Android phone with the same account work on iPhone too.
 
-- **Credits balance** card: the current balance, an estimate ("Enough for about {orders} orders at {perOrder} credits each", based on this month's average), and the buttons **Buy credits** and **Statement**.
-- **This month**: tiles for **Used** (credits spent on orders), **Came back** (credits refunded on failed or reassigned orders) and **Fines**. If numbers cannot load: "Could not load this month's numbers. Pull down to try again."
-- **Recent**: the latest credit transactions, with **See all** (opens Statement).
-- **More**: **Purchases and invoices** ("GST invoice for every purchase") and **Fines** ("{count} this month · tap to see why").
-- **Rupee wallet**: marked **Coming soon**; not usable yet.
+</Callout>
+
+## Credits tab
+
+The **Credits** tab (bottom navigation, page title **Wallet**) shows:
+
+- **Balance** card: the current balance, an estimate ("Enough for about {count} orders", based on this month's average), and **Buy Credits**.
+- **This Month**: tiles for **Used** (credits spent on orders), **Came back** (credits refunded on failed or reassigned orders) and **Fines**. If numbers cannot load: "Could not load this month's numbers. Pull down to try again."
+- **Purchases and Invoices** and **Fines** (with this month's count).
+- **History**: the latest credit transactions, with **See All** (opens all transactions).
 
 Pull down to refresh the balance and the month figures.
 
@@ -36,7 +41,8 @@ The **Buy credits** screen shows the balance at the top, **Pick a pack**, the pa
 
 | Pack (₹) | Credits | Bonus shown | Tag | Direct transfer allowed |
 | --- | --- | --- | --- | --- |
-| 1,00,000 | 8,570 | +100 | Best value | Yes |
+| 5,00,000 | 42,850 | +600 | Best Value | Yes |
+| 1,00,000 | 8,570 | +100 | – | Yes |
 | 75,000 | 6,428 | +75 | Recommended | Yes |
 | 50,000 | 4,285 | +50 | Popular | Yes |
 | 25,000 | 2,118 | – | – | Yes |
@@ -56,7 +62,7 @@ The pack list (amounts, credits and bonus) is fixed in the app. For online payme
 
 <Step title="Open Buy credits" icon="play-circle">
 
-Wallet tab → **Buy credits** (or **Top up to accept** on any order).
+Credits tab → **Buy Credits** (or **Top up to accept** on any order).
 
 </Step>
 
@@ -72,6 +78,8 @@ The **How do you want to pay?** sheet ("Paying ₹{amount} for {credits} credits
 
 - **UPI, card or netbanking**: "Credits added instantly · Fee shown before you pay"
 - **Direct UPI or bank transfer**: "Credits are added after CashKr checks your payment" (locked with "Only for ₹20,000 and above" on smaller packs)
+
+For packs **above ₹1,00,000**, UPI is not offered: "UPI is not available above ₹1,00,000. Pay by card, netbanking or bank transfer." The two choices then read **Card or Netbanking** and **Bank Transfer (NEFT / RTGS / IMPS)**.
 
 </Step>
 
@@ -162,7 +170,7 @@ The **Checking your payment** sheet shows the steps: Payment sent → Screenshot
 
 </Steps>
 
-If the vendor already has a direct transfer waiting, the backend refuses a new one and the app shows **Payment waiting for approval** with the number of pending payments, their total and each payment's ID, amount and date.
+If the vendor already has a direct transfer waiting, a new one is refused. The app shows **Payment Waiting for Approval** with the pending payments: "CashKr adds the credits once this payment is approved. You can send another direct transfer after that." Online payment still works in the meantime.
 
 If the screenshot cannot be read: "Could not read the screenshot. Please add it again."
 
@@ -170,15 +178,15 @@ If the screenshot cannot be read: "Could not read the screenshot. Please add it 
 
 ### Purchases and invoices
 
-Opened from Wallet → **Purchases and invoices**, or from the Buy credits screen. Lists every credit purchase with filters **This month**, **Last month**, **Last 3 months** (and a **Custom** date range from Buy credits). Each purchase is **Approved** or **Checking** and has **Download invoice** (GST invoice). Direct transfers show the note: "Direct transfers are checked by CashKr. Credits show up within 24 hours. Need it faster? Use Razorpay or PhonePe."
+Opened from Credits → **Purchases and Invoices**, or from the Buy credits screen. Lists every credit purchase with filters **This month**, **Last month**, **Last 3 months** (and a **Custom** date range from Buy credits). Each purchase is **Approved** or **Checking** and has **Download invoice** (GST invoice). Direct transfers show the note: "Direct transfers are checked by CashKr. Credits show up within 24 hours. Need it faster? Use Razorpay or PhonePe."
 
-### Statement (transactions)
+### Transactions
 
-Wallet → **Statement**: "Every credit change, with the reason". Filters: **All**, **Completed**, **Came back**, **Not refunded**, **Fines**, **Added**, plus **Filter by date** (From / To). Rows include "Bought credits · {gateway}", "Order taken · {device}", "Came back · {device}", "Not refunded · {device}", "Under review · {device}", fines and credits added by CashKr. Tapping an order opens **Credits for this order** with **Taken**, **Came back**, **Net** and a **What happened** timeline.
+Credits → **History → See All** opens **Transactions**: "Every credit change, with the reason". Filters: **All**, **Completed**, **Came back**, **Not refunded**, **Fines**, **Added**, plus **Filter by date** (From / To). Rows include "Bought credits · {gateway}", "Order taken · {device}", "Came back · {device}", "Not refunded · {device}", "Under review · {device}", fines and credits added by CashKr. Tapping an order opens **Credits for this order** with **Taken**, **Came back**, **Net** and a **What happened** timeline.
 
 ### Fines
 
-Wallet → **Fines**: "Credit changes made by CashKr". Each fine shows who added it and how the balance moved. Opening a fine shows **Why you got this** and **Raise a dispute**; the dispute goes to CashKr support ("Support reads this and replies in Help").
+Credits → **Fines**: "Credit changes made by CashKr". Each fine shows who added it and how the balance moved. Opening a fine shows **Why you got this** and **Raise a dispute**; the dispute goes to CashKr support ("Support reads this and replies in Help").
 
 ## Approval behaviour (direct transfers)
 
@@ -189,7 +197,7 @@ Wallet → **Fines**: "Credit changes made by CashKr". Each fine shows who added
 ## How credits are used
 
 - Each new order shows its credit cost. Accepting it deducts those credits ([Unlock Lead](/unlock-lead)).
-- When the balance is below **150 credits**, Home and Orders → New show "Balance is low: {count} credits. Top up to accept new orders."
+- When the balance does not cover a typical order nearby, Home shows "{credits} credits left. Most orders need {need}." A low-balance note also appears below **150 credits**.
 - Credits come back when a fail is accepted by CashKr or the order is reassigned.
 
 ## Connections
@@ -216,4 +224,6 @@ Use these checks when validating Buy Credits on stage.
 - Confirm the Confirm payment sheet shows the server's fee and credits, and that the gateway matches what the server chose.
 - Close the gateway without paying: expect **Payment cancelled** and no credits.
 - Submit a direct transfer while one is pending: expect **Payment waiting for approval**.
-- After approval or an online success, the Wallet balance, Statement and Purchases must all update.
+- After approval or an online success, the balance, Transactions and Purchases must all update.
+- Pick the ₹5,00,000 pack and confirm UPI is not offered.
+- On iPhone, confirm no buy or top-up button appears anywhere.

@@ -16,7 +16,7 @@ In Progress only contains orders that are being handled by the vendor or their a
 
 <Callout kind="info">
 
-This page describes the **new design** (Home, Orders, Wallet, Score and More in the bottom bar). It is on by default on stage and test builds. On production builds a vendor turns it on from **Settings → Try the new design** ("New home, orders and bottom bar"). The same switch turns it off again. With the new design on, the old In Progress screen opens the **Orders → Booked** tab instead.
+The bottom bar has four tabs: **Home**, **Orders**, **Credits** and **Account**. Since 12 December 2026 every vendor has this design. The **Try the new design** switch and the old In Progress screen were removed.
 
 </Callout>
 
@@ -48,6 +48,8 @@ The **Orders** tab has five sub-tabs. Each shows a count, and **Issues** turns r
 
 Pull down on any list to refresh it. The list also refreshes when you come back to it from an order.
 
+Use **Search** to find an order by order number, name, device or IMEI, and **Filter Orders** to narrow the list by day, time, Cashboy or device.
+
 ### Booked cards
 
 Each Booked card shows the device, price, pickup time, area and the assigned Cashboy (or **Not assigned**). It can also carry these pills:
@@ -61,7 +63,7 @@ The button on the card is **Assign** when no Cashboy is assigned, otherwise **Op
 
 ### Active cards
 
-Each Active card shows the device, the customer name and area, the slot, and one status pill:
+Each Active card shows the device, the customer name and area, the slot, a **Track** button and one status pill:
 
 | Pill | Meaning |
 | --- | --- |
@@ -72,18 +74,12 @@ Each Active card shows the device, the customer name and area, the slot, and one
 
 ### Done and Issues
 
-- **Done** has filter chips **This week**, **Completed** and **Failed**, plus two tiles: completed count (with the total amount paid) and failed count. Completed rows open the order; failed rows are view-only.
-- **Issues** lists failed orders that are **Under review**, with the failure reason. The note at the bottom reads: *"Failed before the visit and not your fault? Credits come back by themselves. After the visit, our team checks the proof."* See [To Be Failed](/to-be-failed).
+- **Done** has filter chips **This week**, **Completed** and **Failed**, plus tiles for completed orders, failed orders and **Paid Out** (the total paid to customers). Completed rows open the order; failed rows are view-only.
+- **Issues** lists "Orders where Cashkr is deciding something, or where you can act." These are mainly failed orders that are **Under Review**, with the failure reason. The note at the bottom reads: *"Failed before the visit and not your fault? Credits come back by themselves. After the visit, our team checks the proof."* See [To Be Failed](/to-be-failed).
 
 ### Orders badge
 
 The **Orders** icon in the bottom bar shows a badge with the number of orders that need you. An order counts when it has a pending payment, a call due, a customer checking a new price, an unsaved call result, a missed pickup slot, or a pickup **today** with no Cashboy assigned.
-
-<Callout kind="tip">
-
-Orders that belong to a **Sell together** group (one customer selling several devices) appear as a single group card in these lists. Changes like moving the pickup or failing are then done for the whole group from the Sell together page.
-
-</Callout>
 
 ## The order page
 
@@ -94,17 +90,16 @@ Tapping an order opens the order page, titled **Order #{id}** with the device an
 <Step title="Customer card" icon="user">
 
 - Customer name and area. Before Out for pickup it reads *"{area} · full address shows after Out for pickup"*. After Out for pickup the full address is shown.
-- Three buttons: **Call**, **Chat** and **Directions**.
+- Three buttons: **Chat**, **App Map** and **Google Maps**. The call button is in the bottom bar.
   - **Chat** is greyed out while a call result is waiting to be saved.
-  - **Directions** only works once the order is out for pickup. It opens Google Maps.
+  - **App Map** and **Google Maps** only work once the order is out for pickup. The choice decides where the **Arrived** slider appears. See [Pickup Map & Location Tracking](/pickup-map-location-tracking#app-map-or-google-maps).
 - Note: *"Calls go through your CashKr number, so both numbers stay private."* See [Calling the Customer](/vendor-app-calling).
 
 </Step>
 
 <Step title="Pickup card" icon="calendar">
 
-- The pickup day and time, marked *"Slot picked by the customer"*. Tap **Change** to move the pickup. See [Reschedule](/reschedule).
-- For a Sell together group the row reads *"Change it on the Sell together page"* and cannot be changed here.
+- **Pickup Slot** with the day and time. Tap **Change** to move the pickup. While the order is out for pickup, use the **Reschedule** button in the bottom bar instead. See [Reschedule](/reschedule).
 - Vendors also see the **Cashboy row** (see below).
 
 </Step>
@@ -144,14 +139,18 @@ The bottom bar changes as the order moves forward:
 
 | Order stage | Buttons |
 | --- | --- |
-| Not called yet | **Call {name}** |
-| Call made, result not saved | **Save call result** |
-| Call result saved | **Fail** and **Out for pickup** |
-| Out for pickup | **Fail** and **Enter inspection code** |
-| Code verified | **Fail**, **New price** and **Inspect device** |
-| Code verified and a new price already given | **Fail**, **New price** and **Finish order** |
+| Not called yet | **Call Customer** |
+| Call made, result not saved | **Call** and **Save Call Result** |
+| Call result saved | **Fail**, **Call** and **Out for Pickup** |
+| Out for pickup, using the App Map | **Fail**, **Reschedule**, **Call** and **App Map** (the **Arrived** slider is on the map) |
+| Out for pickup, using Google Maps | **Fail**, **Reschedule**, **Call** and the **Arrived** slider |
+| Arrived, code not entered yet | **Fail**, **Reschedule**, **Call** and **Enter Inspection Code** |
+| Code verified | **Fail**, **Call** and **Inspect Device** |
+| Device photos done, or a new price given | **Fail**, **Call** and **Complete** |
 
 <Callout kind="info">
+
+There is no separate **New price** button. A new price is sent from the **Final Price** screen after **Inspect Device** or **Complete**. See [Requote Order](/requote-order).
 
 **Fail** does not appear until a call result has been saved. Before that, the only way forward is to call the customer and save what happened. See [Call Disposition](/call-disposition) and [Out for Pickup or Fail](/out-for-pickup-or-fail).
 
@@ -188,8 +187,8 @@ While a Cashboy is assigned and the order is still unlocked, the app keeps check
 
 - Only orders **accepted by the vendor** appear under **Booked** or **Active**.
 - Every order must have a **saved call result** before **Out for pickup** or **Fail** is offered.
-- Customer address, **Directions** and live location only turn on **after Out for pickup**.
-- Out for pickup needs location set to **Allow all the time** on Android.
+- The full customer address, the maps and live location only turn on **after Out for pickup**.
+- Out for pickup needs location set to **Allow all the time** on Android, and **While Using the App** with Precise Location on iPhone.
 - Cashboy visibility depends on vendor assignment; unassigned orders do not appear in a Cashboy's list.
 - The Cashboy cannot be changed after inspection starts.
 
@@ -226,14 +225,6 @@ When the inspection code is verified, the **inspection timer** starts with a cou
 
 The call result has not been saved. Tap **Save call result** (or call again and save the result).
 
-## Older screens
-
-<Expandable title="Classic In Progress screen (new design switched off)" default-open="false">
-
-With the new design off, vendors see the classic **In Progress** list instead of the Orders tab. It has an **[All] / [Filter]** toggle. A filter set there stays applied while the vendor moves through order screens and comes back, and is cleared by **Clear**, by logging out, or by opening another top-level page from the menu (Available, Completed, Failed, Wallet and so on). If the filtered list has no orders on the current page, the app moves on to the next page automatically. The new-design Orders tab does not have this filter.
-
-</Expandable>
-
 ## Developer and tester notes
 
 <Callout kind="tip">
@@ -257,7 +248,7 @@ Use the Orders tab to validate end-to-end state: **New → Booked → Active →
 A customer sells an **iPhone 12**.
 
 - Vendor A accepts it from **New**. It appears under **Booked → TODAY** with the pill **Save what happened on the call** after the first call attempt.
-- Vendor A taps **Save call result**, picks **Connected → Pickup confirmed**, and assigns Cashboy Riya.
+- Vendor A taps **Save call result**, picks **Connected → Pickup Confirmed**, and assigns Cashboy Riya.
 - Riya opens the order, taps **Out for pickup**, allows location all the time, and slides to leave. The order moves to **Active** with **Riya on the way**.
 - Riya reaches, slides **Arrived**, enters the inspection code and inspects the phone. Once inspection starts, Vendor A can no longer change the Cashboy.
 - The order is finished and shows in **Done** with a **Done** pill.

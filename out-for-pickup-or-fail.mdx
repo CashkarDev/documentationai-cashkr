@@ -5,7 +5,7 @@ description: Decide whether to move an In Progress order to pickup or fail it, i
 
 ## Overview
 
-After the call result is saved, the order page shows two choices at the bottom: **Fail** and **Out for pickup**.
+After the call result is saved, the order page shows **Fail**, **Call** and **Out for Pickup** at the bottom.
 
 - **Out for pickup** — the vendor (or Cashboy) is leaving for the customer. The full address, directions and live location sharing turn on, and the order moves to **Orders → Active**.
 - **Fail** — the order cannot continue. The vendor picks a reason, takes a selfie (and a photo or signature for some reasons), and the order closes as failed.
@@ -42,15 +42,19 @@ On Android the app checks three things before letting the vendor continue: **GPS
 - Tip shown: *"Settings not opening the right page? Go to Settings → Apps → Cashkr Partners → Permissions → Location → Allow all the time."*
 - **Cancel** closes the sheet and the order stays where it was.
 
+On **iPhone** the app asks for **While Using the App** and **Precise Location** instead.
+
+On Android the app can then ask to **Set Battery to Unrestricted**: *"Battery saver can stop your live location when the screen is off. The customer then cannot see you."* Tap **Allow**, or **Continue Without This** to skip it.
+
 </Step>
 
 <Step title="Check the Out for pickup page" icon="map">
 
 The page shows:
 
-- A map pin of the customer's location (if the address has one).
-- **Pickup area** (or *"Area not shared yet"*).
-- **When you tap Out for pickup**: *"The full address and flat number show here"*, *"Directions open in Google Maps"*, *"You can share your location with the customer in chat"*.
+- **Leaving for pickup?** — *"Slide when you leave. {name} gets a message that you're on the way."*
+- **Opens When You Slide**: *"The full address and flat number show here"*, *"Directions Open in Google Maps"*, *"You can share your location with the customer in chat"*.
+- *"Location is shared only while you travel. It stops when you arrive or the order ends."*
 - The **Cashboy row** — vendors can still assign or change the Cashboy here.
 
 </Step>
@@ -63,7 +67,7 @@ Slide **Slide when you leave for pickup**. The status changes to **Out for picku
 
 <Step title="Ride to the customer and slide Arrived" icon="navigation">
 
-On the pickup map, use **Start navigation** to open Google Maps, and slide **Arrived** at the building. The customer is then sent the inspection code. See [Pickup Map & Location Tracking](/pickup-map-location-tracking).
+Ride with the **App Map** and slide **Arrived** on it, or switch to **Google Maps** and slide **Arrived** on the order page. The customer is then sent the inspection code. See [Pickup Map & Location Tracking](/pickup-map-location-tracking).
 
 </Step>
 
@@ -71,13 +75,13 @@ On the pickup map, use **Start navigation** to open Google Maps, and slide **Arr
 
 The **Inspection code** screen opens: *"Ask {name} for the 4-digit inspection code"*. The customer gets it on email or WhatsApp. A selfie is needed to start. After **Verify code**, the inspection timer starts and the app moves on to **Inspect device**. See [Inspection](/inspection).
 
-If the vendor taps **Enter inspection code** on the order page before sliding **Arrived**, the pickup map opens first.
+**Enter Inspection Code** appears on the order page only after **Arrived**. If the customer is not available, use **Reschedule** on this screen. See [Reschedule](/reschedule).
 
 </Step>
 
 <Step title="Finish or give a new price" icon="check-circle">
 
-After the code is verified, the order page shows **Fail**, **New price** and **Inspect device** (or **Finish order** once a new price was given). See [Requote Order](/requote-order) and [Fail After Requote](/fail-after-requote).
+After the code is verified, the order page shows **Fail**, **Call** and **Inspect Device** (or **Complete** once the device photos are done or a new price was given). See [Requote Order](/requote-order) and [Fail After Requote](/fail-after-requote).
 
 </Step>
 
@@ -95,7 +99,7 @@ After the code is verified, the order page shows **Fail**, **New price** and **I
 
 <Step title="Tap Fail" icon="x-circle">
 
-On the order page tap **Fail**. A sheet opens: **Why are you failing this order?** — *"Pick the closest reason. Some need a photo or a signature."*
+On the order page tap **Fail**. A sheet opens: **Why are you failing this order?** — *"Pick the closest reason. Some need a photo or a signature."* When the pickup can still be moved, the sheet first offers *"Customer not available today?"* with **Reschedule**.
 
 </Step>
 
@@ -162,9 +166,11 @@ Shown once the inspection code is verified or a new price was given (heading **A
 
 <Callout kind="info">
 
-For **Sell together** groups, failing from the Sell together page fails every device in the group with one reason. Only reasons that need no photo or signature are offered there.
+Since 15 December 2026, **Not interested in selling** and **Others** are sent to the backend as *before requote* failures even when they are picked after the device was checked, because the backend accepts only New price not accepted, Finance phone, Wrong model and Clone device as *after requote* failures. Keep this in mind when reading failed-order reports.
 
 </Callout>
+
+After a fail the app can ask the vendor to **Rate This Pickup**. A low rating asks for a short reason. Closing the sheet always leaves the order page.
 
 Failing is **final** for this order. Orders failed before the visit can come back as credits automatically; orders failed after the visit go to **Orders → Issues** as **Under review** while the team checks the proof. See [To Be Failed](/to-be-failed).
 
@@ -207,8 +213,8 @@ Delay reasons:
 
 - **Out for pickup**
   - Order status becomes **Out for Pickup**; the order moves to **Orders → Active** with the pill **{name} on the way**.
-  - The full address, **Directions** and chat location sharing turn on.
-  - Live location is shared with the customer until **Arrived**.
+  - The full address, **App Map**, **Google Maps** and chat location sharing turn on.
+  - Live location is shared with the customer until **Arrived**, as long as the vendor uses the App Map.
   - The customer is notified, and the Customer App and website show the new status.
 - **Arrived**
   - Location sharing stops and the inspection code is sent to the customer.
@@ -227,7 +233,8 @@ Delay reasons:
 ### Wrong or expired inspection code
 
 - *"That code is not right. Check it with the customer and try again."*
-- If the customer did not get it, use **Customer did not get it? Send it again**.
+- If the customer did not get it, use **Customer did not get it? Send it again**. There is a 60-second gap between tries.
+- *"Resend limit reached. Ask the customer to open the order in the CashKr app to see the code."* — no more resends for this order.
 - The code is only sent after **Arrived**.
 
 ### Fail button missing

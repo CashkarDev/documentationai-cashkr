@@ -8,19 +8,13 @@ description: Start the inspection with the customer's code and a selfie, inspect
 Complete is the successful end of the vendor In Progress workflow. It runs from the moment you meet the customer to the **Order done** screen:
 
 1. Enter the customer's **inspection code** and take a **selfie**.
-2. **Inspect the device** — 6 side photos plus the category checklist.
+2. **Inspect the device** — 6 side photos, with an optional device checklist.
 3. Confirm the **Final price** (same price, or [Requote](/requote-order)).
 4. **Customer ID** — front and back photos of a government ID *(Step 1 of 3 to finish)*.
 5. **Pay customer** — amount, payment method, IMEI and bill photo *(Step 2 of 3)*.
 6. **Signature and finish** — the customer signs and you tap **Finish order** *(Step 3 of 3)*.
 
 When you finish, the order moves to Completed across the Vendor App, Customer App/Website and Admin Panel, and payout processing starts.
-
-<Callout kind="info">
-
-This page describes the **redesigned** order screens. They are on by default in stage builds. In the production app they appear when the vendor turns on **Settings → Try the new design**; otherwise the older Complete screens (Step 1 signature, Step 2 ID, Step 3 amount/IMEI/bill) are shown. The data collected is the same.
-
-</Callout>
 
 <Callout kind="info">
 
@@ -34,10 +28,11 @@ The bottom bar of an In Progress order changes with its stage:
 
 | Stage | Buttons |
 | --- | --- |
-| Ready for pickup | **Fail**, **Out for pickup** |
-| Out for pickup | **Fail**, **Enter inspection code** |
-| Inspection started, not requoted | **Fail**, **New price**, **Inspect device** |
-| Requoted | **Fail**, **New price**, **Finish order** |
+| Ready for pickup | **Fail**, **Call**, **Out for Pickup** |
+| Out for pickup | **Fail**, **Reschedule**, **Call**, then **App Map** or the **Arrived** slider |
+| Arrived | **Fail**, **Reschedule**, **Call**, **Enter Inspection Code** |
+| Inspection started | **Fail**, **Call**, **Inspect Device** |
+| Device photos done, or requoted | **Fail**, **Call**, **Complete** |
 
 The **Steps** card on the order shows the same journey: Call customer → Out for pickup → Reach and enter inspection code → Selfie, 6 photos, inspection → Final price → Pay and finish.
 
@@ -47,9 +42,10 @@ The **Steps** card on the order shows the same journey: Call customer → Out fo
 
 <Step title="Enter the inspection code" icon="lock">
 
-- Tap **Enter inspection code**. The code is sent to the customer automatically (by email or WhatsApp) when the screen opens.
+- Slide **Arrived**. This sends the code to the customer by email or WhatsApp and opens the **Inspection Code** screen. Opening the screen again with **Enter Inspection Code** does not send a new code.
 - Ask the customer for the **4-digit inspection code**. Enter it only after you see them and the device.
-- If sending fails, you see *"Could not send the code. Try sending it again."* — use the resend link (available again after 30 seconds).
+- If sending fails, you see *"Could not send the code. Try sending it again."* — use **Customer did not get it? Send it again**. It sends the same code on WhatsApp and is available again after 60 seconds.
+- *"Resend limit reached. Ask the customer to open the order in the CashKr app to see the code."* means no more resends for this order.
 - Tap **Verify code**.
 
 </Step>
@@ -57,8 +53,8 @@ The **Steps** card on the order shows the same journey: Call customer → Out fo
 <Step title="Take a quick selfie" icon="camera">
 
 - Before the code is checked, the **Quick selfie** screen opens: *"Show your face clearly. This confirms you are the partner on this order."*
-- Tap **Take selfie**. The in-app camera looks for one face and asks you to **Blink once** to prove it is a live face, then shows **Live face confirmed**. It also warns if the photo is too dark, too bright, blurry, too far, or if more than one face is in the frame.
-- If the face check cannot run on the phone, the selfie is still accepted. **Use phone camera** is available as a fallback.
+- Tap **Take Selfie** and take a clear photo in the in-app camera. **Use Phone Camera** is available as a fallback.
+- The automatic face check (blink, single face, light and blur) is built but switched off, so the app does not check the photo itself. See [Attendance](/vendor-app-attendance).
 - Without a selfie the code is not checked: *"A selfie is needed to start the inspection."*
 
 </Step>
@@ -67,7 +63,8 @@ The **Steps** card on the order shows the same journey: Call customer → Out fo
 
 - If the code is wrong you see *"That code is not right. Check it with the customer and try again."*; on network problems, *"Could not verify right now. Check your internet and try again."*
 - When the code is accepted, the inspection starts and the **inspection timer** begins. *"Need more time? Ask for an extension with a reason."* See [Inspection Timer](/inspection-timer).
-- The app goes straight to **Inspect device**.
+- The device checklist may be offered: **Check the device now?** with **Open checklist**, **Skip for now** and **Do not show this again**. It is optional and mainly shown to vendors who have not completed an order yet. Turn it on or off from **Account → Device Checking Guide → Checklist Popup**.
+- The app then goes to **Inspect Device**.
 
 </Step>
 
@@ -81,25 +78,26 @@ Once the inspection has started, the order's cashboy can no longer be changed �
 
 ## Inspect the device
 
-The **Inspect device** screen shows a progress bar (**X of Y checks**) and a list of items to finish:
+The **Inspect Device** screen asks for one thing:
 
 - **Device photos (6 sides)** — Front, back, top, bottom, left and right. Tapping it opens one camera session that captures the sides one after another; after each shot you save and move to the next side. If you leave part-way, it resumes from the next side that is still missing. *"Photos are saved with the order. They protect you if the customer later says the device was different."*
-- **Checklist sections** for the device category (for example damage, functional tests, accessories, age/warranty). Tap a section to tick each item, or tap **All checked**. **Full checklist** opens the complete checklist. In Hindi the checklist is shown in Hindi.
 
-**Continue to price** stays disabled until every check is done (*"Finish all N checks to continue"*).
+**Continue to Price** stays disabled until all 6 photos are added.
 
 <Callout kind="info">
 
-In the redesigned screens the inspection checklist is part of **Inspect device**. The separate checklist popup after the code (Checklist / Skip / Never) belongs to the older screens only.
+The inspection checklist is a guide and does not block the order. It opens from the popup after the code, or any time from **Account → Device Checking Guide**.
 
 </Callout>
 
 ## Confirm the final price
 
-The **Final price** screen has two tabs:
+The **Final Price** screen asks *"Is the price the same?"* and offers two choices:
 
 - **Same as customer said** — shows the customer price: *"The device matches what the customer told us. You pay this after the customer's ID and signature."* Tap **Continue with ₹X** to start finishing the order.
 - **Send new price** — tap **Answer what is different** to start a [Requote](/requote-order).
+
+After a requote the question becomes *"Keep this price?"* with **Keep This Price** and **Send New Price**.
 
 If the order was requoted, the customer must accept the new price first. When you start finishing, the app checks the customer's answer and shows the waiting screen if it is still open (see [Requote Order](/requote-order#customer-approval-of-the-new-price)).
 
@@ -178,7 +176,7 @@ If the order is paid by Amazon gift card, after **Finish order** the app waits f
 ## Inputs captured
 
 - **Vendor selfie** (taken at the inspection code).
-- **6 device side photos** (not needed for requoted orders) and checklist ticks.
+- **6 device side photos** (not needed for requoted orders).
 - **ID card front and back photos**.
 - **Closing amount** and **payment method** (Cash, UPI, Bank, Amazon gift card), plus UPI/bank details where used.
 - **Payment screenshot** for UPI and bank payouts.
@@ -217,7 +215,6 @@ Key business rules on completion:
 | --- | --- |
 | *A selfie is needed to start the inspection.* | Take the selfie; the code is not checked without it. |
 | *That code is not right.* | Re-check the 4-digit code with the customer. |
-| *Finish all N checks to continue* | Complete the 6 photos and every checklist section. |
 | *Add the front / back photo to continue* | Add both ID photos. |
 | *Add the 6 device photos to continue* | Finish the device photos (not required after requote). |
 | *Enter the amount* / *Choose how you pay* / *Enter the IMEI or serial number* / *Add the bill photo* | Fill the missing field on Pay customer. |
@@ -232,8 +229,8 @@ If errors persist, keep the order In Progress and escalate to support with full 
 
 <Callout kind="tip">
 
-- Inspection code → selfie (blink liveness; fails open if face detection is unavailable) → inspection timer starts → Inspect device.
-- Continue to price is blocked until 6 photos (non-requoted orders) and all checklist sections are done.
+- Inspection code → selfie (no face check; it is switched off in the code) → inspection timer starts → Inspect device.
+- Continue to Price is blocked until the 6 photos are done (non-requoted orders). The checklist never blocks it.
 - Same price → Customer ID → Pay customer → (UPI/Bank payout + screenshot) → Signature → Finish order → Order done.
 - Requoted orders: completion is gated by the customer's offer status; a 409 on submit opens the waiting screen and resubmits after acceptance.
 - App restart mid-completion shows the resume popup once per session; Start over keeps already-uploaded device photos.

@@ -16,7 +16,7 @@ Reserved Order Feature keeps multiple related orders from the same customer with
 This feature sits at the platform level and works together with:
 
 - Same Customer Order grouping and auto-assignment
-- Vendor App Reserved Order screen
+- Vendor App **Reserved Orders** screen (**Account → Business → Reserved Orders**)
 - Credit-based gating and Buy Credits flow
 - Admin Panel manual reassignment
 
@@ -38,14 +38,14 @@ Orders become reserved when all of these apply:
 
 - **Vendor has already unlocked or is in progress on one order**  
   - The vendor has:
-    - Just unlocked one order from Available Orders for this customer, or  
-    - An existing order for this customer in InProgress Orders.
+    - Just accepted one order from **Orders → New** for this customer, or  
+    - An existing order for this customer in **Orders → Booked** or **Active**.
 
 - **Insufficient credits to unlock remaining related orders**  
   - The system checks how many Same Customer Orders exist for that customer and address.  
   - If the vendor does not have enough credits to unlock all of them right now:
-    - The first unlocked order moves to InProgress.  
-    - Remaining related orders move to **Reserved** instead of staying in Available Orders.
+    - The first accepted order moves to **Orders → Booked**.  
+    - Remaining related orders move to **Reserved** instead of staying in **New**.
 
 - **Vendor eligibility filters still apply**  
   - Only orders that already match the vendor’s:
@@ -62,11 +62,11 @@ Once the system marks orders as reserved for a vendor, their behavior changes fo
   - Only that vendor (or an admin) can act on that order while it remains reserved.
 
 - **Hides orders from other vendors**  
-  - Reserved orders do not appear in the Available Orders list for other vendors.  
+  - Reserved orders do not appear in **Orders → New** for other vendors.  
   - Other vendors cannot unlock or spend credits on those orders while they are in reserved state.
 
 - **Shows orders under Reserved in Vendor App**  
-  - On the Vendor App, these orders appear in the **Reserved Order** section.  
+  - On the Vendor App, these orders appear in **Account → Business → Reserved Orders**.  
   - From there, the vendor can:
     - View that they have reserved leads from the same customer and address.  
     - Unlock them later after adding enough credits.
@@ -86,8 +86,8 @@ The following flow ties together customer behavior, vendor actions, credit check
 
 <Step title="Vendor unlocks one order" icon="unlock">
 
-- A vendor sees one of these orders in Available Orders and unlocks it using credits.
-- The unlocked order moves to InProgress Orders for that vendor.
+- A vendor sees one of these orders in **Orders → New** and uses **Slide to accept**, which spends credits.
+- The accepted order moves to **Orders → Booked** for that vendor.
 
 </Step>
 
@@ -102,7 +102,7 @@ The following flow ties together customer behavior, vendor actions, credit check
 
 - If the vendor has insufficient credits to unlock all remaining related orders:
   - The system **reserves** those related orders for the same vendor.  
-  - These orders move to the **Reserved Order** section in the Vendor App.  
+  - These orders move to **Reserved Orders** in the Vendor App.  
   - Other vendors no longer see or can unlock these orders.
 
 </Step>
@@ -118,11 +118,11 @@ The following flow ties together customer behavior, vendor actions, credit check
 
 <Step title="Vendor buys credits and unlocks reserved orders" icon="credit-card">
 
-- The vendor navigates to **Buy Credits** and adds enough credits.
-- After purchase, the vendor goes to the **Reserved Order** screen.
-- The vendor unlocks one or more reserved orders:
-  - Credits are deducted per unlock.
-  - Each unlocked order moves into InProgress Orders for that vendor.
+- The vendor taps **Buy Credits** on the **Reserved Orders** screen, or opens the **Credits** tab, and adds enough credits.
+- The vendor goes back to **Account → Business → Reserved Orders** and taps an order.
+- The vendor uses **Slide to accept** on each order:
+  - Credits are deducted for each accept.
+  - Each accepted order moves to **Orders → Booked**.
 
 </Step>
 
@@ -161,16 +161,17 @@ The rules below are important for product behavior, engineering logic, and QA ex
   - Ineligible orders remain available for other vendors or for admin routing.
 
 - **Reservation duration and cleanup**  
-  - Reserved status persists until:
-    - The vendor unlocks the order, or  
-    - An admin manually intervenes.  
-  - If product introduces expiry behavior later, document duration and automatic release rules here.
+  - Reserved status lasts until:
+    - The vendor accepts the order,  
+    - The reservation expires, or  
+    - An admin reassigns the order.  
+  - Each reservation has an expiry time set by the backend. The app shows it on the card as "Expires {time}", and the status changes to **Expired**. How long a reservation lasts is not documented.
 
 <Callout kind="tip">
 
 For QA, verify that:  
 - The same customer and pickup address condition is required.  
-- Orders disappear from other vendors’ Available Orders once reserved.  
+- Orders disappear from other vendors’ **New** list once reserved.  
 - Credits are still deducted when unlocking from Reserved, identical to a regular unlock.
 
 </Callout>
@@ -183,8 +184,8 @@ Reserved Order Feature interacts closely with several other parts of the system.
   - Reservation uses the Same Customer Order grouping to identify which orders from the same customer and address should stay with one vendor.  
   - See [Same Customer Order](/same-customer-order) for grouping and auto-assignment logic.
 
-- **Reserved Order screen (Vendor App)**  
-  - Vendors manage reserved leads from the **Reserved Order** screen.  
+- **Reserved Orders screen (Vendor App)**  
+  - Vendors manage reserved leads from **Account → Business → Reserved Orders**.  
   - See [Reserved Order](/reserved-order) for Vendor App UI and actions.
 
 - **Buy Credits**  

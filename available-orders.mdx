@@ -5,7 +5,7 @@ description: Understand how new (available) orders appear in the Vendor App, wha
 
 ## Overview
 
-Available orders are new pickups near the vendor that nobody has accepted yet. In the redesigned Vendor App they appear in two places:
+Available orders are new pickups near the vendor that nobody has accepted yet. In the Vendor App they appear in two places:
 
 - **Home tab → "New orders near you"**: the first two new orders, with a **See all {count}** link.
 - **Orders tab → New**: the full list, with the count on the tab.
@@ -39,19 +39,25 @@ The account must also be active. If the account is on hold or deactivated, the b
 
 The Home tab is the vendor's landing screen. From top to bottom it shows:
 
-- **Header**: greeting with the vendor's first name ("Good morning / afternoon / evening"), shop name and city, a menu button (opens the side menu) and a bell with the unread notification count.
-- **Notes**: a hold note if the account is on hold, and a red **"Balance is low: {count} credits. Top up to accept new orders."** note when the balance is below **150 credits**.
-- **Level / rank card**: opens the Score tab.
-- **Needs you now**: up to five urgent items (payment to finish, call due, customer checking price, call result to save, missed slot, no cashboy for today's pickup, cashboy on the way). If nothing is pending it shows **"Nothing needs you right now."**
-- **Stat tiles**: **Pickups today**, **New near you** (count of new orders plus a device mix such as "3 Mobile, 1 Laptop") and **Balance** (credits; red when low). Tapping a tile jumps to the matching tab.
-- **New orders near you**: the first two new orders and a **See all {count}** link to Orders → New.
-- **Team**: who is on duty today, with **Manage**.
+- **Header**: greeting with the vendor's first name, a picture with the vendor's initials (opens **Account**), a pill that reads **Getting Orders** or **Orders Paused**, and a bell with the unread notification count. There is no side menu.
+- **Notes and strips**: a hold note if the account is on hold, **Sign the New Agreement** when a partner agreement needs a signature, and **"{credits} credits left. Most orders need {need}."** with **Buy** when the balance does not cover a typical order.
+- **Credits card**: the balance, "Enough for about {orders} orders", and **Buy** (not on iPhone, see [Buy Credits](/buy-credits)).
+- **Needs You Now**: up to five urgent items (payment to finish, call due, customer checking price, call result to save, missed slot, no cashboy for today's pickup, cashboy on the way). It is hidden when nothing is pending.
+- **Stat tiles**: **Pickups Today**, **New Near You** and **Orders in Hand** ("{count} of {max}", see [Max Lead](/max-lead)).
+- **New Orders Near You**: the first two new orders and a **See All {count}** link to Orders → New.
+- **Cashboys on Duty**: who has punched in today, and who has not.
+- **Your Week**: **Completion** against the target, and **On Time**, with a verdict of **Good** or **Needs Work**.
 
-On first load the Home tab shows a skeleton (grey placeholder blocks) until data arrives. Pull down to refresh; the skeleton shows again while everything reloads.
+On first load the Home tab shows a skeleton (grey placeholder blocks) until data arrives. Pull down to refresh; the skeleton shows again while everything reloads. On tablets the Home tab uses two columns and the tabs move to a side rail.
 
 ## Orders tab → New
 
 The **Orders** tab has five segments: **New**, **Booked**, **Active**, **Done**, **Issues**. The **New** segment lists available orders.
+
+Two tools at the top work across the tab:
+
+- **Search**: find an order by order number, customer name, device or IMEI. Chips narrow the search to **Order no.**, **Customer** or **Device**, and recent searches are remembered.
+- **Filter Orders**: by **Day** (Today, Tomorrow, All), **Time**, **Cashboy** and **Device**. The button shows how many orders match, and **Clear** removes the filter.
 
 At the top of the list the vendor always sees:
 
@@ -78,7 +84,7 @@ The card button depends on the balance:
 - **View**: opens the New order screen.
 - **Top up to accept**: shown when the vendor's balance is lower than the order's credits; opens Buy credits.
 
-Orders from the same customer that are being sold together appear as one **Sell together** group card instead of separate cards. See [Same Customer Order](/same-customer-order).
+Each order has its own card, even when one customer is selling several devices. See [Same Customer Order](/same-customer-order).
 
 ### Refresh, paging and empty states
 
@@ -88,7 +94,7 @@ Orders from the same customer that are being sold together appear as one **Sell 
 - **Load failed**: **"Could not load. Pull down to try again."**
 - **Account on hold / deactivated**: the list is replaced by the account hold panel, with options to contact support and to finish orders already in progress.
 
-There are no filters or sort controls on the New list; the backend decides the order.
+The backend decides the sort order. If a filter hides everything, the list shows **"No orders in this filter. Try a different one."** with **Show All**.
 
 ## New order screen
 
@@ -96,10 +102,12 @@ Tapping a new order opens the **New order** screen. The title bar shows the orde
 
 The screen shows:
 
-- **Summary card**: device, variant, **Customer price**, **Credits to accept** and **Your balance after**.
+- **Summary card**: device, variant, **Customer Price**, **Credits to Accept**, **Balance** and **Your Balance After**.
+- A Buyback Days note when a bonus applies: "Includes {amount} Buyback Days bonus. You pay it to the customer at pickup."
 - If the balance is short: **"You need {count} more credits to accept this order."**
 - **What the customer told us**: the device answers the customer gave (condition, accessories and so on).
-- **Where and when**: area and pincode, distance ("{km} km from your shop") and the pickup slot.
+- **Pickup**: area, distance ("{km} km from Your Shop") and the pickup slot.
+- Notes: "Name, number and exact address open after you accept." and "1 credit = ₹10 + GST. Credits come back if Cashkr cancels the order."
 
 At the bottom:
 
@@ -129,7 +137,7 @@ A Type 1 vendor in Pune handles phones.
 1. A customer books an iPhone 12 pickup in Pune. The backend checks device type, pincode, vendor type and tier, and sends the order to this vendor.
 2. The order appears on Home under **New orders near you** with the **New** pill, the price, "60 credits" and the slot.
 3. The vendor taps **View**, checks the customer's answers and slides **Slide to accept · 60 credits**.
-4. The order moves to **Orders → Booked**, and the balance drops by 60 credits.
+4. **The Order Is Yours** opens with the customer's details. The order is now in **Orders → Booked**, and the balance drops by 60 credits.
 
 ## Common states and errors
 
@@ -156,7 +164,7 @@ Use clearly different test vendors (device type, pincode, vendor type, tier) to 
 
 </Callout>
 
-- Low-balance note threshold is 150 credits.
+- The credits strip on Home compares the balance with the middle credit cost of the orders near the vendor. Without that, the app falls back to the low-balance note below 150 credits.
 - **New** pill: posted under 6 hours ago. **High value** pill: price of ₹30,000 or more.
 - Page size is 10; paging triggers near the end of the list.
 - After a successful accept the order must disappear from New for all vendors and appear under **Booked** for the accepting vendor only.

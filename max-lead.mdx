@@ -9,14 +9,14 @@ Max Lead is a per-vendor limit on how many leads a vendor can take on. It stops 
 
 <Callout kind="info">
 
-Max Lead is **enforced by the backend only**. The Vendor App does not show the limit, does not count against it, and does not hide the accept slider when the limit is near. The vendor only finds out when an accept is rejected with a **Limit Reached** message.
+Max Lead is **enforced by the backend**. The Vendor App shows it as **Orders in Hand**, "{count} of {max}", on Home and after every accept. The app does not block the accept slider itself. At the limit, the backend rejects the accept with a **Limit Reached** message.
 
 </Callout>
 
 ## What Max Lead means
 
 - Admins set a **Max Lead** value for each vendor in the Admin Panel.
-- The backend sends this value to the app with the vendor's profile. The app stores it but does not display it anywhere.
+- The backend sends this value to the app with the vendor's profile. The app shows it on the **Orders in Hand** tile on Home, and on **The Order Is Yours** page after an accept.
 - Each order the vendor accepts counts toward the limit while it is open (Booked or Active). When the count reaches the limit, the backend rejects new accepts.
 
 <Callout kind="alert">
@@ -28,7 +28,6 @@ Whether the limit counts open orders at the same time or orders taken per day is
 ## Where Max Lead applies
 
 - **Vendor accepting from New orders**: when the vendor slides **Slide to accept**, the backend checks the limit. If the vendor is over it, the accept fails.
-- **Sell together groups**: each device in a group is accepted one by one, so the limit can be hit part-way through. The vendor then sees **"Some devices were not updated"** with the devices that were not accepted.
 - **Admin assigning an order**: the backend applies the same check when an admin assigns an order to the vendor, except for same-customer orders (below).
 
 ## What the vendor sees
@@ -49,7 +48,7 @@ The backend compares the vendor's current leads with their Max Lead value.
 
 <Step title="Under the limit: accept succeeds" icon="check-circle">
 
-Credits are deducted and the order moves to **Orders → Booked**.
+Credits are deducted and the order moves to **Orders → Booked**. If this order fills the limit, the vendor sees: "You hold {count} orders now, your limit. New orders show again when one is done."
 
 </Step>
 
@@ -100,9 +99,9 @@ See [Buy Credits](/buy-credits) and [Unlock Lead](/unlock-lead).
 - Cause: same-customer orders were auto-assigned past the limit, or an admin lowered the limit after the vendor already had orders.
 - Behaviour: existing orders stay with the vendor; new accepts are blocked until the count drops below the limit.
 
-### Vendor says the app never showed their limit
+### Vendor asks where to see their limit
 
-This is expected. The app does not display Max Lead. Support can read the value in the Admin Panel vendor details.
+The **Orders in Hand** tile on Home shows "{count} of {max}". If no maximum is shown, the backend did not send one. Support can read the value in the Admin Panel vendor details.
 
 ## Developer and tester notes
 
@@ -114,6 +113,6 @@ Test Max Lead by setting a low value on a test vendor in the Admin Panel and acc
 
 - Confirm the rejection shows the title **Limit Reached** (the app picks this title when the server message mentions "limit" or "quota").
 - Confirm no credits are deducted on a rejected accept.
-- Test a Sell together group where the limit is hit part-way: the partial-failure message must list the devices not accepted.
+- Confirm **Orders in Hand** on Home and on **The Order Is Yours** matches the Admin Panel value.
 - Test admin assignment at the limit, with and without a same-customer order.
 - Lower Max Lead below the vendor's current count and confirm existing orders stay assigned while new accepts fail.

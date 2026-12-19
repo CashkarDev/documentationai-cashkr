@@ -5,13 +5,11 @@ description: How the Vendor App shares the vendor's or Cashboy's live location w
 
 ## Overview
 
-When an order goes **Out for pickup**, the Vendor App starts sharing the rider's live location with the customer, for **every order**. The rider (vendor or Cashboy) sees a **pickup map** with the route, distance and time left, and slides **Arrived** when they reach the building. Arriving stops the sharing and sends the customer the inspection code.
+When an order goes **Out for pickup**, the Vendor App starts sharing the rider's live location with the customer and opens the **App Map**. The rider (vendor or Cashboy) sees the route, distance and time left, and slides **Arrived** when they reach the building. Arriving stops the sharing and sends the customer the inspection code.
 
-<Callout kind="info">
+The rider can also choose **Google Maps** for the trip. Live sharing then stops. See [App Map or Google Maps](#app-map-or-google-maps).
 
-This is the new-design flow (on by default on stage/test builds; on production builds via **Settings → Try the new design**). See [Out for Pickup or Fail](/out-for-pickup-or-fail) for the steps before and after the map.
-
-</Callout>
+See [Out for Pickup or Fail](/out-for-pickup-or-fail) for the steps before and after the map.
 
 ## Before tracking can start: location "Allow all the time"
 
@@ -23,13 +21,31 @@ Going **Out for pickup** on Android requires:
 
 If any is missing, the **Allow location all the time** sheet blocks the vendor until it is fixed: *"The customer sees your live location while you are on the way. You can go Out for Pickup only after this is allowed."* There is no skip. Manual path: **Settings → Apps → Cashkr Partners → Permissions → Location → Allow all the time**.
 
+On **iPhone** the app needs **While Using the App** and **Precise Location**.
+
+On Android the app can also ask to **Set Battery to Unrestricted**, because a battery saver can stop live location when the screen is off. This one can be skipped with **Continue Without This**.
+
+## App Map or Google Maps
+
+The order page has two buttons once the order is out for pickup. The choice is saved for each order.
+
+| | **App Map** | **Google Maps** |
+| --- | --- | --- |
+| Opens | By itself after Out for Pickup, or from the order page | From the order page or from the App Map |
+| Customer sees live location | Yes | No |
+| Tracking notification on the phone | Yes | No |
+| Where to slide **Arrived** | On the map | On the order page |
+
+Opening **App Map** again switches the order back and starts sharing again.
+
 ## The pickup map
 
-The map opens automatically right after sliding **Slide when you leave for pickup**. It can be opened again any time before arriving by tapping **Enter inspection code** on the order page.
+The map opens automatically right after sliding **Slide when you leave for pickup**. It can be opened again any time before arriving with **App Map** on the order page.
 
 What the rider sees:
 
-- **The map** with the rider's bike, the customer pin and the road route. Buttons: **Show full route** and **Follow my ride**.
+- **The map** with the rider's bike, the customer pin and the road route. The route changes by itself when the rider leaves it, and traffic is shown in colour. Buttons: **Show Full Route**, **Follow My Ride**, **Zoom In** and **Zoom Out**.
+- **A small floating map** when the rider leaves the app, with a reminder to come back and slide **Arrived** on reaching.
 - **A status pill** at the top:
 
 | Pill | When |
@@ -38,11 +54,12 @@ What the rider sees:
 | **Arriving · {distance}** | Within 500 m of the pin. |
 | **At the address · {distance}** | Within 100 m of the pin. |
 | **Location is off** | GPS or location permission is off. |
+| **Fake GPS Detected** | A fake location app or Mock location is on. Nothing is shared until it is turned off. |
 | **Sharing for another order** | Location is being shared for a different order. |
 | **Not out for pickup** | The order is no longer out for pickup. |
 
 - **A bottom card** with the distance and ETA (or **Almost there** / **You are at the address**), the pickup address or customer name, and:
-  - **Start navigation** (far away) or **Directions** (close by) — opens Google Maps with directions to the pin, or a search for the address if there is no pin. If the address has no pin: *"Map pin not available for this address"*.
+  - **Start navigation** (far away) or **Directions** (close by) — opens Google Maps with directions to the pin, or a search for the address if there is no pin. This switches the order to Google Maps, so live sharing stops. If the address has no pin: *"Map pin not available for this address"*.
   - The **Arrived** slider, with the hint *"Slide when you reach the building."* or, when at the address, *"Slide, then ask the customer for the inspection code."*
 
 ### Alerts on the map
@@ -51,6 +68,7 @@ What the rider sees:
 | --- | --- | --- |
 | No permission | *"So the customer sees you coming and you can mark that you arrived."* | **Allow location** |
 | Location off | *"Turn on location to share your ride. The customer can't see you right now."* | **Turn on** |
+| Fake GPS | *"Turn off fake location apps and Mock location in Developer options. Your location is not shared until then."* | — |
 | Other order | *"Your location is shared for a different order right now."* | **Share for this order** |
 | Order closed | **This order is no longer out for pickup** — *"Your location is not shared for this order."* | — |
 
@@ -60,7 +78,17 @@ Location is shared for **one order at a time**. If a Cashboy is out for pickup o
 
 </Callout>
 
+### When location is turned off on the way
+
+If GPS or the location permission is turned off during a trip, the app shows **You Are Out for Pickup**: *"The customer is waiting and can't see you on the map. Keep location on until you reach them."* On Android an alarm rings if location stays off for about 30 seconds.
+
+### Near the address
+
+On Android the phone alerts the rider within about **150 m** of the customer's pin, so they remember to slide **Arrived**.
+
 ## The Arrived slider
+
+The slider is on the App Map, or on the order page when the rider uses Google Maps. With a fake location app on, **Arrived** is refused.
 
 <Steps>
 
@@ -88,7 +116,7 @@ If the server refuses: **Could Not Mark Arrived** with the reason. If the vendor
 
 ## How tracking runs in the background
 
-- Tracking runs as an Android foreground service, so it keeps going when the app is in the background or the screen is off. The phone shows a notification: **Out for pickup** — *"Sharing your location with the customer"*.
+- On Android, tracking runs as a foreground service, so it keeps going when the app is in the background or the screen is off. The phone shows a notification: **Out for pickup** — *"Sharing your location with the customer"*.
 - Location is read about every 3 seconds and sent about every 3.5 seconds while moving, and about every 20 seconds while standing still.
 - A sharing session stops by itself after **3 hours**.
 - If sharing has stopped (for example the phone was restarted) and the rider opens the order again while it is still out for pickup and not yet arrived, sharing resumes automatically.
@@ -96,6 +124,7 @@ If the server refuses: **Could Not Mark Arrived** with the reason. If the vendor
 Sharing stops when:
 
 - The rider slides **Arrived**.
+- The rider switches to **Google Maps** for the trip.
 - The inspection code is verified, or the order is completed or failed.
 - The pickup is **rescheduled** (by the vendor or the customer). Sharing for that order stays paused until the rider goes out for pickup again.
 
@@ -110,8 +139,9 @@ Location is not set to **Allow all the time**, or GPS is off. Walk the vendor th
 <Expandable title="Customer says they cannot see the rider" default-open="false">
 
 - Check the map pill on the rider's phone: **Location is off** or **Sharing for another order** explain it.
+- The rider may be using **Google Maps**. Sharing is off in that case. Ask them to open **App Map** on the order.
 - The rider may already have slid **Arrived** — sharing stops at that point.
-- Battery savers on some phones stop background services; ask the rider to keep the app open or remove battery restrictions for Cashkr Partners.
+- Battery savers on some phones stop background services. Go to **Settings → Apps → Cashkr Partners → Battery → Unrestricted**.
 
 </Expandable>
 
@@ -125,7 +155,7 @@ Location is not set to **Allow all the time**, or GPS is off. Walk the vendor th
 
 <Expandable title="Customer did not get the inspection code" default-open="false">
 
-The code is only sent after **Arrived**. On the Inspection code screen, use **Customer did not get it? Send it again**.
+The code is only sent after **Arrived**. On the Inspection Code screen, use **Customer did not get it? Send it again**. It can be used again after 60 seconds. When the resend limit is reached, the customer can see the code by opening the order in the CashKr app.
 
 </Expandable>
 
