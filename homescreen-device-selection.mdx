@@ -1,17 +1,17 @@
 ---
 title: HomeScreen & Device Selection
-description: What the redesigned Home tab shows, where each section's data comes from, search, and the "On this phone" price card.
+description: What the redesigned Home tab shows, where each section's data comes from, search, and the "On this device" price card.
 ---
 
 <Callout kind="info">
 
-Updated December 2026 for the redesigned Customer App.
+Updated 19 December 2026 for the redesigned Customer App. The "On this phone" card is now called **On this device**.
 
 </Callout>
 
 ## Overview
 
-Home is the first tab. It works without login and is where most sells start: by tapping a category, searching, tapping a banner, or using the **On this phone** card.
+Home is the first tab. It works without login and is where most sells start: by tapping a category, searching, tapping a banner, or using the **On this device** card.
 
 ## Sections from top to bottom
 
@@ -20,13 +20,13 @@ Home is the first tab. It works without login and is where most sells start: by 
 | **Top row** | Profile picture, refer ticker, search, bell with unread count | `customer/notifications/unread-count` |
 | **Greeting + Set pickup area** | Pincode sheet. Opens by itself once per launch if no pincode is saved | `search/pincode` |
 | **Banner carousel** | Auto-scrolls every 3.5 s. A banner's link can open an app screen, a web page, or the sell flow (default) | `GET banner?platform=App`, placement **top** |
-| **On this phone** | Shows the price of the phone the app is running on, with **Check price** | `device/identify` |
+| **On this device** | First card of the carousel: the "up to" price of the phone or tablet the app is running on, with **Check price** | `device/identify` |
 | **Sell anything** | 8 categories: Phone, Laptop, Tablet, Watch, Earbuds, Mac, Console, Camera | Catalogue |
 | **Today's best prices** | Rail of top models + See all page | `analytics/top-models` |
 | **How it works** | 3-step explainer | Built-in |
-| **More from Cashkr** | Tiles for Sell together and My devices | Built-in |
 | **Offers for you** | Offer banners; a coupon opens the Offers & codes sheet | `banner`, placement **offers** |
-| **Saved price strip** | Above the tab bar: the newest saved offer, tap to continue | `customer/cart` |
+| **Rating line** | Cashboy ID check, price held 3 days, invoice, store rating | Built-in |
+| **Saved price strip** | Above the tab bar: the newest saved offer. **Sell now** goes straight to booking; ✕ hides that offer | `customer/cart` |
 
 <Callout kind="tip">
 
@@ -34,7 +34,7 @@ Banner sizes: top carousel **1920 × 1200** (16:10), offer cards **720 × 900** 
 
 </Callout>
 
-## On this phone (model detection)
+## On this device (model detection)
 
 1. The app reads the phone's model and asks `device/identify` for the matching catalogue model.
 2. If there is no exact match, it falls back to a catalogue name search.
@@ -47,21 +47,21 @@ The card hides when the phone cannot be matched.
 
 - Search by brand or model name across all categories.
 - Shows the last 10 searches and fixes small typos.
-- When nothing is found, the customer can **Request a model**; requests are listed under Account › My model requests.
+- When nothing is found, the customer can **Request a model**; the page after sending a request links to My model requests.
 
 ## Notifications inbox
 
-The bell opens an inbox of the last 90 days of notifications (`customer/notifications`) with mark-as-read.
+The bell opens an inbox of the last 90 days of notifications (`customer/notifications`) with mark-as-read. This route is on stage only for now (404 on production, checked 19 Dec 2026).
 
 ## Not shown yet
 
-Some Home cards are designed but hidden in store builds because their backend is not ready: area name, alert cards, quote/pickup/Cashboy status cards, "in my devices" card. The festive band and price alerts tile are behind feature switches (off).
+Some Home cards are designed but hidden in store builds because their backend is not ready, such as alert cards and the "in my devices" card. The **More from Cashkr** tiles (Sell together, My devices) were removed. The festive band and price alerts tile are behind feature switches (off).
 
 ## Tester checklist
 
 - Fresh install with no pincode: the pincode sheet opens once.
 - Banner taps open the right place (app screen, web page, sell flow).
-- On this phone shows the correct model on a few Android phones and an iPhone; Check price lands on storage.
+- On this device shows the correct model on a few Android phones and an iPhone; Check price lands on storage.
 - Search a misspelt model, then a model that does not exist and send a request.
 - Bell count drops after opening the inbox.
 

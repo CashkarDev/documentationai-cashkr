@@ -5,14 +5,14 @@ description: Choosing, adding and managing pickup addresses in the redesigned Cu
 
 <Callout kind="info">
 
-Updated December 2026 for the redesigned Customer App.
+Updated 19 December 2026 for the redesigned Customer App.
 
 </Callout>
 
 ## Where addresses are used
 
 - **During booking** (after the price page): pick a saved address or add a new one.
-- **Account → Addresses**: add, set a default, delete.
+- **Account → Addresses**: add, edit, set a default, delete. Saving returns to the list.
 - **Home → Set pickup area**: saves a pincode used to check service before selling.
 - **Open order**: the address of an order that is not yet picked up can be changed, but **the pincode cannot change**.
 
@@ -22,7 +22,9 @@ Updated December 2026 for the redesigned Customer App.
 
 <Step title="Use my location (optional)" icon="map-pin">
 
-The app first explains why it needs location in its own dialog, then shows the phone's permission prompt. The location fills the address fields.
+The app first explains why it needs location in its own dialog, then shows the phone's permission prompt. The location fills the pincode, building and road/area. The customer types the flat number and landmark.
+
+If permission is denied, location is off, or only a rough position is available, the old pincode is cleared, the app says why, and the customer types the pincode.
 
 </Step>
 
@@ -50,12 +52,19 @@ Saved with `user/address`. The first address becomes the default.
 
 - Saved addresses are shared with the Website.
 - An order keeps a copy of the address used at booking; editing a saved address later does not change old orders.
-- The add-address page shows a map picture, not a live map.
+- A customer can save **one address per type** (Home, Office, Other). A second one of the same type is refused by the server with "Address type already exists".
 - "Tell me when you start here" for unserved pincodes is designed but not built yet.
+
+<Callout kind="warning">
+
+**Known issue in released versions:** up to Android 3.2.77 and iOS 3.2.78, when the location could not be read, the form kept the old pincode from Home (for example 400077), so a wrong pincode could be saved. Fixed in code on 19 Dec 2026; customers get it with the next release. Until then, ask the customer to check the pincode.
+
+</Callout>
 
 ## Tester checklist
 
 - Add an address with Use my location and with typing.
+- Set a pincode on Home, deny location permission, then tap Use my current location: the pincode must be empty, not the Home one.
 - Enter an unserved pincode: booking is blocked with a clear message.
 - Set default and delete addresses from Account → Addresses.
 - Change the address on an open order; try changing the pincode (should not be allowed).

@@ -5,7 +5,7 @@ description: How the customer chooses how to be paid in the redesigned Customer 
 
 <Callout kind="info">
 
-Updated December 2026 for the redesigned Customer App.
+Updated 19 December 2026 for the redesigned Customer App. A new UPI ID or bank account can now be saved directly on the payout page.
 
 </Callout>
 
@@ -20,7 +20,7 @@ The payout method is now asked **after the pickup is booked**, on the **"How sho
 | **UPI** | Must be in the customer's own name |
 | **Bank account** | Must be in the customer's own name |
 | **Cash** | Paid by the Cashboy at pickup |
-| **Amazon Pay gift card** | Shown when gift cards are available for the order |
+| **Amazon Pay gift card** | Shown only when the server says the amount is eligible (`giftcard/options`). The server limit was ₹10,000 in December 2026. Shows the extra % and the final gift card value |
 
 Orders of **₹2 lakh or more** open a separate sheet where **bank is selected by default** and cash and gift card are turned off.
 
@@ -29,14 +29,14 @@ Orders of **₹2 lakh or more** open a separate sheet where **bank is selected b
 | Choice | Status |
 | --- | --- |
 | Cash | Live (`PATCH lead/{id}/payment`) |
-| Amazon Pay gift card | Live |
+| Amazon Pay gift card | Live (`PATCH lead/{id}/payment` with `GiftCard`) |
 | Bank account already saved in Account → Payment methods | Live |
-| New UPI ID or new bank account typed on this page | **Not built yet**: needs backend `PUT orders/{id}/payout` with a name check |
+| New UPI ID or new bank account typed on this page | Works: saved on the profile (`user/payment`), then set on the order. There is **no name check** |
 | Other gift card brands | Behind switch `g7_gift_card_payout` (off) |
 
-<Callout kind="warning">
+<Callout kind="info">
 
-Until the backend endpoint is ready, a customer who wants UPI or a new bank account should first save it under **Account → Payment methods**, or the team can update it from the Admin Panel.
+The server keeps **one** payment record per customer (one UPI ID and one bank account). Typing a new UPI ID or account on the payout page also replaces the saved one under **Account → Payment methods**. The payout cannot be changed once the order is paid or cancelled.
 
 </Callout>
 
@@ -51,7 +51,9 @@ Until the backend endpoint is ready, a customer who wants UPI or a new bank acco
 - Book an order and choose Cash: Admin shows Cash.
 - Book and choose the saved bank account: Admin shows Bank with the right account.
 - Book a ₹2 lakh+ order: bank is pre-selected, cash/gift card disabled.
-- Choose Amazon Pay: Admin shows AmazonPay.
+- Type a new UPI ID on the payout page: Admin shows UPI, and it appears in Account → Payment methods.
+- Order above the gift card limit: Amazon Pay is not shown.
+- Choose Amazon Pay: Admin shows the gift card as payment type.
 
 ## Screenshot
 

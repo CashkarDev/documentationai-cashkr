@@ -6,7 +6,7 @@ description: >-
 ---
 
 <Callout kind="info" collapsed="false">
-  Updated December 2026 for the redesigned Customer App. The questions are new on screen, but the **answer codes and the request sent to the backend are the same as before**, so pricing and Admin Panel views are unchanged.
+  Updated 19 December 2026 for the redesigned Customer App. The questions are new on screen, but the **answer codes sent to the backend are the same as before**. The one real change: `isDeviceTurnedOn` now carries the customer's answer (it was always "yes" before).
 </Callout>
 
 ## Overview
@@ -15,7 +15,7 @@ The customer picks a device, answers condition questions one at a time, sees the
 
 ```
 Category → Brand → Model → Storage / specs
-  → Condition questions (one per page) → Accessories → Check what you told us
+  → Does it turn on? → Condition questions (one per page) → Accessories → Check what you told us
   → Price page (OTP to see exact price) → Address → Time slot → Booked
   → "How should we pay you?"
 ```
@@ -24,7 +24,7 @@ Category → Brand → Model → Storage / specs
 
 - Tap a category in **Sell anything** on Home (8 categories: Phone, Laptop, Tablet, Watch, Earbuds/Headphones, Mac, Console, Camera).
 - **Search** a model.
-- **On this phone** card → Check price (jumps to storage).
+- **On this device** card → Check price (jumps to storage).
 - A banner, a deep link such as `cashkr.com/sell-old-mobile-phones/apple/iphone-13`, or a notification.
 - **Book for sell** from [My devices](/my-devices), or **Sell again** on a failed order.
 
@@ -40,26 +40,31 @@ Category → Brand → Model → Storage / specs
   <Step title="Answer condition questions" icon="list-ordered" title-type="p">
     **One question per page**, with a progress bar. Usual order:
 
-    1. Age of the device
-    2. Screen condition
-    3. Back and sides
-    4. "What's not working?" (2 pages)
-    5. Accessories page (box, charger, etc.)
-    6. **Check what you told us** summary, where any answer can be changed
+    1. **Does it turn on?** (all 8 categories, always first)
+    2. Age of the device
+    3. Screen condition
+    4. Back and sides
+    5. SIM tray (only for iPhone variants sold with and without one)
+    6. "Anything damaged, repaired or not working?" (2 pages for most categories)
+    7. Accessories page (bill, box, charger, etc.)
+    8. **Check what you told us** summary, where any answer can be changed
+
+    If the customer answers **"No, it doesn't turn on"**, the screen, body, not-working and SIM tray questions are skipped, and the backend returns its price for a dead device.
 
     Options show example photos. A **"Not sure? Help me check"** guide explains each condition. Back returns to the previous question, not out of the flow. Questions differ by category (see table below).
   </Step>
 
   <Step title="See the price" icon="badge-indian-rupee" title-type="p">
-    The app calls `evaluateDevice` and then creates a **lead** (`lead`). The price is **held for 7 days**.
+    The app calls `evaluateDevice` and then creates a **lead** (`lead`). The price is **held for 3 days** (it was 7 days before December 2026).
 
     - Logged out: the exact price is hidden (₹••,•••) until OTP verification.
     - Coupons, creator codes and link codes can be applied here. See [Apply Coupon](/apply-coupon).
+    - **See how this is calculated** opens "Your device report": the customer's own answers, with Edit answers.
     - Bonuses only ever increase the price.
     - If an order for the same device already exists (409), the app asks before placing a duplicate.
     - If the server's daily order limit is reached, its message is shown.
 
-    From here the customer can **Sell now**, **Add another device** ([Sell together](/sell-together)), or **Save for later** ([My offers](/my-offers)).
+    From here the customer can **book a free pickup** or **save the price for later** ([My offers](/my-offers)). "Add another device" was removed on 10 Dec 2026: one pickup is one device.
   </Step>
 
   <Step title="Choose address" icon="map-pin" title-type="p">
@@ -69,11 +74,13 @@ Category → Brand → Model → Storage / specs
   <Step title="Choose a time slot" icon="calendar" title-type="p">
     Three fixed slots per day for the **next 7 days**: **10 AM–1 PM, 1–4 PM, 4–8 PM**. Slots that have already started today are hidden.
 
+    **Cancellation policy** on this page opens the policy message. Tapping a slot books the pickup.
+
     Instant pickup was removed on 1 Dec 2026. Slots are fixed in the app; the `lead/pickup-slots` API is not used.
   </Step>
 
   <Step title="Book" icon="check-circle" title-type="p">
-    The app calls `POST lead/{leadId}` (once per device for Sell together). The **Booked** page asks "Get updates?" before the phone's notification permission prompt.
+    The app calls `POST lead/{leadId}`. The **Booked** page asks "Get updates?" before the phone's notification permission prompt.
   </Step>
 
   <Step title="How should we pay you?" icon="credit-card" title-type="p">
@@ -85,15 +92,18 @@ Category → Brand → Model → Storage / specs
 
 | Question | Phone | Laptop | Tablet | Mac | Camera | Earbuds | Watch | Console |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Does it turn on? | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Age | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Body | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ |
-| Screen | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ |
+| Screen | ✅ | ❌ | ✅ | ❌ | With body | ❌ | ✅ | ❌ |
 | Not working (functional) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Accessories | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ |
-| Extras | ❌ | ✅ | ❌ | ✅ | ✅ lenses | ❌ | ❌ | ✅ games/controllers |
+| Accessories | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Extras | SIM tray (some iPhones) | Screen size, touch screen (on the details page) | ❌ | ❌ | Extra lenses | ❌ | ❌ | Extra controllers, CDs |
+
+On laptops and Macs, display problems are picked on the "not working" page.
 
 <Callout kind="info" collapsed="false">
-  Screen option **S6 – deep scratches** exists for phones, tablets and watches. Until the pricing team prices those classes, the backend returns a 400 "not priced" error and the app shows the server's message.
+  Screen option **S6 – Deep scratches or a small chip** exists for phones, tablets and watches. The app shows it only where the backend offers it. On 9 Dec 2026 that was stage only, so production customers did not see it.
 </Callout>
 
 <Callout kind="alert" collapsed="false">
@@ -107,6 +117,7 @@ TV, AC, Drone and Desktop were removed from the app with the redesign (30 Nov 20
 ## Tester checklist
 
 - Happy path in all 8 categories on a serviceable pincode.
+- Answer "No, it doesn't turn on": only age, extras and accessories are asked, and the price is the dead-device price.
 - Change one answer on "Check what you told us" and confirm the price changes.
 - Back button during questions goes one question back.
 - Logged out: price is masked until OTP; after OTP the same price appears.

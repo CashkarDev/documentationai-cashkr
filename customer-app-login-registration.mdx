@@ -5,7 +5,7 @@ description: How customers log in or register in the Customer App with mobile nu
 
 <Callout kind="info">
 
-Updated December 2026 for the redesigned Customer App.
+Updated 19 December 2026 for the redesigned Customer App.
 
 </Callout>
 
@@ -55,7 +55,9 @@ New numbers see a short form: **name** and **email**. The email is checked for i
 ## Security
 
 - **Firebase App Check** protects the send-OTP call: Play Integrity on Android, App Attest (with DeviceCheck fallback) on iOS. Modified or fake apps get a 403 and cannot request OTPs.
-- The session token is kept in secure storage and survives app restarts until logout.
+- The session token is kept in the phone's secure storage and survives app restarts until logout. Since 15 Dec 2026 customers who were already logged in are moved to it without logging in again.
+- On Android, screenshots and screen recording are blocked on the OTP, UPI, bank and delete-account pages.
+- App data is left out of Android cloud backup and phone-to-phone transfer, so a new phone asks for login.
 - On log out, the push notification token is also changed so the old device stops getting this account's notifications.
 
 ## Error states

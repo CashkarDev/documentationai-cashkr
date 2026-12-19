@@ -5,7 +5,7 @@ description: How coupons, creator (influencer) codes and link codes work on the 
 
 <Callout kind="info">
 
-Updated December 2026 for the redesigned Customer App.
+Updated 19 December 2026 for the redesigned Customer App.
 
 </Callout>
 
@@ -20,6 +20,7 @@ On the price page the customer can add a **coupon** or a **creator code**. Both 
 | **Typed by the customer** | "Offers & codes" sheet on the price page |
 | **Offer banner on Home** | Tapping a coupon offer opens the Offers & codes sheet |
 | **Shared link** | `cashkr.com/r/<CODE>` or any link with `?ref=<CODE>` is captured when the app opens and applied automatically on the price page |
+| **Website checkout link** | A bonus in the link (`cp_t`) is added to that saved offer in [My offers](/my-offers) |
 
 ## APIs
 
@@ -29,6 +30,8 @@ On the price page the customer can add a **coupon** or a **creator code**. Both 
 | Remove coupon | `DELETE coupon/{leadId}` |
 | Apply creator code | `influencer/apply` |
 | Remove creator code | `influencer/remove` |
+
+While a code is being applied or removed, only the coupon card shows a loading state. Booking and Save for later wait until the server answers.
 
 The coupon is attached to the **lead**, so it stays when the customer comes back from [My offers](/my-offers), even after the app was closed.
 

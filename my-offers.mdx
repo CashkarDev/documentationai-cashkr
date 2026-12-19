@@ -5,13 +5,13 @@ description: Saved prices (Save for later) in the Customer App and how customers
 
 <Callout kind="info">
 
-New in the redesigned Customer App (December 2026).
+New in the redesigned Customer App. Updated 19 December 2026.
 
 </Callout>
 
 ## Overview
 
-When a customer sees a price but is not ready to sell, they can tap **Save for later**. The lead itself becomes a **saved offer**. Saved offers are listed in **Account → My offers**, and the newest one shows as a strip above the tab bar and a card on Home.
+When a customer sees a price but is not ready to sell, they can tap **Save for later**. The lead itself becomes a **saved offer**. Saved offers are listed in **Account → My offers**, and the newest one shows as a strip above the tab bar on Home. A customer who leaves the price page without booking also finds the price here.
 
 ## API
 
@@ -25,14 +25,21 @@ When a customer sees a price but is not ready to sell, they can tap **Save for l
 
 | Button | When |
 | --- | --- |
-| **Sell now** | Price still held (within 7 days) |
+| **Sell now** | Price still held (within 3 days). Goes straight to the address step |
 | **Get today's price** | Price expired; the app re-prices it |
 | **Get a fresh offer** | Re-pricing not possible (e.g. laptops answer 422), so the customer answers the questions again |
 
 Coupons stay attached to the saved lead, even after the app is closed.
 
+## Other ways to open a saved offer
+
+- **Website checkout link** (`.../checkout?lead=<id>`, from email, SMS or WhatsApp): opens My offers with that offer first. A bonus in the link (`cp_t`) is added. Logged-out customers log in first.
+- **Quote expiry reminder**: the app is ready to open the offer from a `QUOTE_EXPIRY_REMINDER` push (24 hours and 2 hours before expiry). Confirm with the backend team that these pushes are being sent.
+- If the offer is already booked, the app opens that order instead.
+
 ## Tester checklist
 
 - Save for later from the price page; it shows in My offers and on Home.
 - Remove with ✕; Home card updates when returning to Home.
-- Wait past 7 days (or use an old lead): Get today's price works; laptop asks questions again.
+- Sell now opens the address step, not the questions.
+- Wait past 3 days (or use an old lead): Get today's price works; laptop asks questions again.

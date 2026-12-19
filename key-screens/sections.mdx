@@ -5,7 +5,7 @@ description: Map of the redesigned Customer App screens, grouped by tab and jour
 
 <Callout kind="info">
 
-Updated December 2026 for the redesigned Customer App.
+Updated 19 December 2026 for the redesigned Customer App.
 
 </Callout>
 
@@ -13,24 +13,25 @@ Updated December 2026 for the redesigned Customer App.
 
 | Screen | What happens |
 | --- | --- |
-| **Logo opening** | Animated Cashkr logo on every launch. |
-| **First run** (once per install) | Splash → choose language → 3 intro pages. "Skip" goes to Home; the last intro button starts selling a phone. Skipped if the app was opened from a link or notification. |
+| **Logo opening** | Animated Cashkr logo (about 3 seconds) on every launch, light and dark. Then Home. |
+| **First run** | Switched off since 14 Dec 2026. A new install goes from the logo straight to Home in English; the language is changed in Account → Language. |
+| **Loading** | Pages show grey placeholder shapes while data and photos load. If it is slow, a "Taking longer than usual" message with Try again appears. |
 | **Covers** | Offline screen, "our servers are busy" screen (any 5xx error), crash fallback and maintenance screen. They cover the app, so the customer returns to the same screen when the problem clears. |
 
 ## Home tab
 
 - Top row: profile picture, refer ticker, search, bell with unread count.
 - Greeting and **Set pickup area** (pincode sheet, opens by itself once per launch when no pincode is saved).
-- Banner carousel, **On this phone** price card, **Sell anything** grid (8 categories), **Today's best prices**, How it works, More from Cashkr (Sell together, My devices), **Offers for you**, saved-price strip above the tab bar.
+- Banner carousel with the **On this device** price card, **Sell anything** grid (8 categories), **Today's best prices**, How it works, **Offers for you**, saved-price strip above the tab bar.
 - From here: **Search** and **Notifications inbox**.
 
 Details: [HomeScreen & Device Selection](/homescreen-device-selection).
 
 ## Sell flow
 
-Category → brand → model → storage (or laptop specs) → condition questions (one per page) → accessories → "Check what you told us" → **price page** → login/OTP if needed → address → time slot → booked → "How should we pay you?".
+Category → brand → model → storage (or laptop specs) → "Does it turn on?" → condition questions (one per page) → accessories → "Check what you told us" → **price page** → login/OTP if needed → address → time slot → booked → "How should we pay you?".
 
-Details: [Sell Device Flow](/sell-device-flow---customer-app), [Sell Together](/sell-together), [Apply Coupon](/apply-coupon), [Pickup Address](/pickup-address), [Payment Method](/payment-method).
+Details: [Sell Device Flow](/sell-device-flow---customer-app), [Apply Coupon](/apply-coupon), [Pickup Address](/pickup-address), [Payment Method](/payment-method).
 
 ## My devices tab
 
@@ -38,7 +39,7 @@ List of devices the customer owns, add a device, scan a bill, "Book for sell". N
 
 ## Orders tab
 
-Orders list (newest 50) → order page with live tracking, Cashboy chat, PIN, reschedule, cancel, instructions, change address, invoice, help. Sell together pickups open a group page. Details: [Order Confirmation & Tracking](/order-confirmation-tracking), [Reschedule Pickup](/reschedule-pickup).
+Orders list (newest 50) → order page with live tracking, Cashboy chat, PIN, reschedule, cancel, instructions, change address, new offer, rate your pickup, invoice, help. Details: [Order Confirmation & Tracking](/order-confirmation-tracking), [Reschedule Pickup](/reschedule-pickup).
 
 ## Account tab
 
@@ -48,7 +49,6 @@ Orders list (newest 50) → order page with live tracking, Cashboy chat, PIN, re
 | Wallet | [Cashkr Wallet](/cashkr-wallet) |
 | My sales | Completed sales history |
 | My offers | [My Offers](/my-offers) |
-| My model requests | Models the customer asked us to add |
 | Payment methods | [Payment Method](/payment-method) |
 | Addresses | [Pickup Address](/pickup-address) |
 | Refer & earn | [Refer & Earn](/refer-earn---customer-app) |
@@ -56,3 +56,5 @@ Orders list (newest 50) → order page with live tracking, Cashboy chat, PIN, re
 | Help | [Support & Ria Chat](/support-ria-chat) |
 | Privacy & data | [Delete Account](/delete-account), data export, all invoices, notification quiet hours |
 | About, Log out | [Logout](/logout) |
+
+**My model requests** has no row in Account. It opens from the page shown after the customer requests a model.

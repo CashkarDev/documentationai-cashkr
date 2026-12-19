@@ -5,7 +5,7 @@ description: Every feature of the redesigned Customer App, with a short descript
 
 <Callout kind="info">
 
-Updated December 2026 for the redesigned Customer App.
+Updated 19 December 2026 for the redesigned Customer App. Some features still wait for backend routes on production, see [What production does not have yet](/customer-app-overview#what-production-does-not-have-yet).
 
 </Callout>
 
@@ -23,7 +23,7 @@ Mobile number + OTP on one screen, protected by Firebase App Check. New users ad
 
 <Card title="Language, Appearance & App Settings" href="/app-settings-language-appearance" icon="settings">
 
-10 languages including Hinglish, dark/light/system mode, notifications inbox, update prompts, tablet layout.
+10 languages including Hinglish, dark/light/system mode, notifications, update prompts, loading screens, tablet layout.
 
 </Card>
 
@@ -41,13 +41,13 @@ Which website links and notification taps open which screen in the app.
 
 <Card title="HomeScreen & Device Selection" href="/homescreen-device-selection" icon="home">
 
-Banners, search, "On this phone" price card, 8 categories, today's best prices, offers.
+Banners, search, "On this device" price card, 8 categories, today's best prices, offers.
 
 </Card>
 
 <Card title="Sell Device Flow" href="/sell-device-flow---customer-app" icon="smartphone">
 
-Category → brand → model → storage → one question per page → price.
+Category → brand → model → storage → "Does it turn on?" → one question per page → price.
 
 </Card>
 
@@ -57,15 +57,9 @@ When and how a price check becomes a lead in the Admin Panel.
 
 </Card>
 
-<Card title="Sell Together" href="/sell-together" icon="layers">
-
-Add several devices and sell them in one pickup.
-
-</Card>
-
 <Card title="My Offers" href="/my-offers" icon="bookmark">
 
-Saved prices the customer can come back to.
+Saved prices (held 3 days) the customer can come back to.
 
 </Card>
 
@@ -95,13 +89,13 @@ Saved addresses, pincode check, use my location.
 
 <Card title="Order Confirmation & Tracking" href="/order-confirmation-tracking" icon="package">
 
-Orders list, statuses, live map tracking, lock-screen updates, chat, new offer at the door, invoices.
+Orders list, statuses, live map inside the app, chat, new offer at the door, rate your pickup, invoices.
 
 </Card>
 
 <Card title="Reschedule Pickup" href="/reschedule-pickup" icon="calendar">
 
-Move a pickup (single order or a whole Sell together group).
+Move a pickup to another day or slot.
 
 </Card>
 
@@ -149,11 +143,22 @@ End the session from Account.
 
 <Card title="Delete Account" href="/delete-account" icon="trash">
 
-Delete the account inside the app with an OTP code.
+Delete the account inside the app with an OTP code. Blocked while an order is open.
 
 </Card>
 
 </Columns>
+
+## Removed or hidden in December 2026
+
+| Feature | State |
+| --- | --- |
+| [Sell together](/sell-together) | Removed from the app on 10 Dec. One pickup = one device |
+| Lock-screen tracking (Android notification, iPhone Live Activity) | Off since 11 Dec. Tracking shows only inside the app |
+| Language page and intro slides on first open | Off since 14 Dec |
+| Automatic festival app icon | Off since 14 Dec |
+| Tip for the Cashboy | Hidden until the backend can save it |
+| Apple Watch app | Built on 18 Dec, not packed into the iPhone app yet |
 
 ## Features that are built but switched off
 

@@ -6,7 +6,7 @@ description: >-
 ---
 
 <Callout kind="info" collapsed="false">
-  Updated December 2026 for the redesigned Customer App.
+  Updated 19 December 2026 for the redesigned Customer App.
 </Callout>
 
 ## Overview
@@ -24,19 +24,19 @@ In the redesigned app, the **lead is created the moment the price is calculated*
 | Price page opens | `lead` creates the lead with device, answers and price |
 | Customer books | `POST lead/{leadId}` turns it into an order |
 
-The price on a lead is **held for 7 days**.
+The price on a lead is **held for 3 days** (it was 7 days before December 2026). The app uses the expiry date the server sends and falls back to 3 days when there is none.
 
 ## Lead source
 
 The lead records where the sell started, for example:
 
 - normal category/search flow
-- `model_detection` (from the **On this phone** card on Home)
+- `model_detection` (from the **On this device** card on Home)
 - deep links and banners (with UTM/referral attribution captured by the app)
 
-## Sell together
+## One lead, one pickup
 
-Each device added to [Sell together](/sell-together) gets its own lead. When the customer books, all of them are booked into one pickup.
+Each booking is for one device. [Sell together](/sell-together), which booked several leads into one pickup, was removed from the app on 10 Dec 2026.
 
 ## Admin Panel
 
@@ -48,7 +48,7 @@ Each device added to [Sell together](/sell-together) gets its own lead. When the
 
 - Reach the price page and check Admin → Leads for a new lead with the exact answers.
 - Book it: the same lead becomes an order (no second lead).
-- Use On this phone → Check price: lead source is `model_detection`.
+- Use On this device → Check price: lead source is `model_detection`.
 - Leave from the price page: lead stays and appears in My offers.
 
 ## Snapshot

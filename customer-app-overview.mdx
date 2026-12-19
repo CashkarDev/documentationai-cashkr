@@ -5,7 +5,7 @@ description: What the redesigned Cashkr Customer App does, how it is organised i
 
 <Callout kind="info">
 
-Updated December 2026 for the **redesigned Customer App** (the new "CRED-style" UI). The old app screens were removed on 30 Nov 2026. Store versions released before the redesign may still look different.
+Updated **19 December 2026** for the **redesigned Customer App** (the new "CRED-style" UI). The old app screens were removed on 30 Nov 2026. Store versions released before the redesign may still look different.
 
 </Callout>
 
@@ -17,11 +17,11 @@ The app is available on **Android and iOS** in **10 languages** (English, Hingli
 
 ## How the app is organised
 
-After the opening logo (and a short first-run intro the first time), the app opens on a shell with **four tabs**:
+After the opening logo, the app opens straight on a shell with **four tabs** (new installs too; the language page and intro slides are switched off since 14 Dec 2026):
 
 | Tab | What it holds |
 | --- | --- |
-| **Home** | Search, banners, "On this phone" price card, the 8 sell categories, today's best prices, offers |
+| **Home** | Search, banners, "On this device" price card, the 8 sell categories, today's best prices, offers |
 | **My devices** | The customer's own saved devices, with bill scan (login needed) |
 | **Orders** | All pickups, live tracking, reschedule, cancel, chat, invoices |
 | **Account** | Profile, wallet, My sales, My offers, payment methods, addresses, refer, language, appearance, help, privacy, log out |
@@ -31,11 +31,12 @@ Tabs keep their state when you switch between them. Pressing back goes to Home f
 ## What a customer can do
 
 - **Sell a device** in 8 categories: Phone, Laptop, Tablet, Watch, Earbuds/Headphones, Mac, Console, Camera.
-- **Check the price of the phone in hand** with one tap ("On this phone").
-- **Sell several devices in one pickup** with [Sell together](/sell-together).
+- **Check the price of the phone in hand** with one tap ("On this device").
+- **Sell a device that does not turn on**: the app asks this first and gives a price for it.
 - **Save a price for later** and come back to it from [My offers](/my-offers).
 - **Book a pickup** with address, time slot and payout method.
-- **Track the pickup live** on a map and on the lock screen, chat with the Cashboy, reschedule or cancel.
+- **Track the pickup live** on a map inside the app, chat with the Cashboy, reschedule or cancel.
+- **Rate the pickup** after it is completed.
 - **Keep a list of owned devices** with bill scan in [My devices](/my-devices).
 - **Get help** from Ria (chat assistant), request a call-back, and see past requests. See [Support & Ria chat](/support-ria-chat).
 - **Manage the account**: profile, change mobile number, addresses, payment methods, wallet, referrals, language, dark mode, delete account.
@@ -48,6 +49,44 @@ All surfaces share the same backend for login, device catalogue, pricing, leads,
 - A booked pickup becomes an **order**, which appears in Admin Panel → Orders and in the Vendor App once assigned.
 - Status changes made by the Cashboy (Vendor App) or by the team (Admin Panel) show in the app's Orders tab and live tracking.
 - Banners, offers, coupons and the catalogue all come from the Admin Panel, so they change without an app release.
+
+## Current versions
+
+| Platform | Version | Notes |
+| --- | --- | --- |
+| **Android** | 3.2.77 (139) | Built 17 Dec 2026 on the production API |
+| **iOS** | 3.2.78 (125) | Prepared 19 Dec 2026 for App Review on the production API |
+
+Check Play Console and App Store Connect for what is live in the stores.
+
+**Differences between builds:**
+
+- The new screen/body descriptions and the question title "Anything damaged, repaired or not working?" (18 Dec), and the latest tablet and foldable fixes, are in iOS 3.2.78 but not in Android 3.2.77.
+- The fix that clears an old pincode when the location is not found (19 Dec) is in **neither** build yet. It needs the next release.
+
+## What production does not have yet
+
+Some screens need backend routes that exist on **stage** but answered **404 on production** when checked on 19 Dec 2026:
+
+| Feature in the app | Route missing on production |
+| --- | --- |
+| My devices (list and add) | `customer/devices` |
+| Live tracking and route on the map | `orders/{id}/tracking`, `orders/{id}/tracking/route` |
+| New offer: accept or decline in the app | `customer/lead/{id}/offer` |
+| Device report of an order | `customer/lead/{id}/report` |
+| Notifications inbox and settings | `customer/notifications`, `customer/notification-settings` |
+| Your requests (support) | `customer/requests` |
+| Cancel reasons from the server | `customer/cancel-reasons` |
+| Data export and all invoices | `user/data-export`, `customer/invoices` |
+| Soft update and maintenance settings | `customer/app-config` |
+
+Orders, My offers and gift card routes are present on production.
+
+<Callout kind="warning">
+
+Do not promise the features in this table to customers until the backend team has put these routes on production and they have been tested there.
+
+</Callout>
 
 ## Feature switches
 

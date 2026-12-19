@@ -382,7 +382,8 @@
               {
                 "title": "Sell Together",
                 "path": "sell-together",
-                "icon": "layers"
+                "icon": "layers",
+                "badge": "Removed"
               },
               {
                 "title": "My Offers",
