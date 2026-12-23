@@ -1,0 +1,117 @@
+---
+title: Customer App Functions
+description: Reference of the sell flow, booking flow, repositories, tracking and services in the Customer App code.
+---
+
+This page lists the main functions behind the customer screens. For what the customer sees, start with [Sell Device Flow](/sell-device-flow---customer-app) and [Order Confirmation & Tracking](/order-confirmation-tracking).
+
+## Sell flow: `CkSellFlow`
+
+File: `lib/cred/logic/ck_sell_flow.dart`. The steps are category, brand, model, storage, questions, verify and price.
+
+```mermaid
+flowchart LR
+  A[startDevice] --> B[pickCategory]
+  B --> C[pickBrand]
+  C --> D[pickModel]
+  D --> E[pickVariant]
+  E --> F[Questions]
+  F --> G[Review answers]
+  G --> H[setVerified]
+  H --> I[setQuote]
+  I --> J[addToCart]
+```
+
+| Function | What it does |
+| --- | --- |
+| `startDevice` | Starts a new device. Without a category it opens the category picker |
+| `pickCategory`, `pickBrand`, `pickModel`, `pickVariant` | Save the choice and move on |
+| `setQuestions` | Sets the questions for this device |
+| `answerSingle` | Saves a one-choice answer and moves on. Returns `true` on the last question |
+| `toggle`, `selectNone` | Change a multiple-choice answer |
+| `nextFromMulti` | Next on a multiple-choice step. Works only when something is chosen |
+| `setCount`, `nextFromCounters` | Number questions. An untouched counter is sent as 0 |
+| `openReview` | Opens "Here's what you told us" with all answers filled in |
+| `changeAnswer` | Opens one question again from the review page |
+| `back` | Goes one step back |
+| `setVerified` | Marks the phone number as verified |
+| `setQuote` | Stores the price. An exact price is ignored until the number is verified |
+| `addCode`, `removeCode` | Apply or remove a coupon |
+| `addToCart`, `editCartItem` | Add a device, or open it again for editing |
+| `restore`, `resetForLogout` | Bring back a saved flow, or clear it on logout |
+
+`CkSellEvents` sends the analytics event for each step, for example `app_device_selected`, `app_price_view`, `generate_lead`, `begin_checkout` and `create_order`.
+
+## Booking flow: `CkBookFlow`
+
+File: `lib/cred/logic/ck_book_flow.dart`.
+
+| Function | What it does |
+| --- | --- |
+| `setArea` | Saves the pickup area |
+| `pickAddress` | Selects the pickup address |
+| `setSlots` | Loads new slots. The chosen day stays if it is still open |
+| `pickDay` | Selects a day |
+| `book` | Books the slot. Returns `false` when the slot is already full, and marks it full |
+| `choosePayout`, `chooseGiftCard` | Select how the customer gets paid |
+| `markPayoutSaved` | Marks the payment details as saved |
+| `reset`, `resetForLogout` | Clear the flow after a booking or on logout |
+
+Payout limits are in `lib/cred/data/book/ck_book_models.dart`. `ckPayoutAllowed` decides which methods can be used for an amount. See [Payment Method](/payment-method) for the limits.
+
+## Repositories
+
+Every function returns a `CkResult`. See [Customer App Architecture](/mobile-apps-code/customer-app-architecture#data-sources).
+
+| Repository | Main functions |
+| --- | --- |
+| `CkCatalogRepository` | `brands` |
+| `CkSellRepository` | `models`, `variants`, `questions`, `laptopSpecs`, `estimate`, `quote`, `sendOtp`, `verifyOtp`, `requestModel`, `modelRequests` |
+| `CkBookRepository` | `addresses`, `addAddress`, `checkPincode`, `slots`, `book`, `saveUpi`, `saveBank`, `savePayout`, `payoutLocked`, `upiHolder`, `ifscBranch` |
+| `CkPickupRepository` | `order`, `live`, `slots`, `reschedule`, `rescheduleGroup`, `cancel`, `cancelReasons`, `receipt`, `updateAddress`, `saveInstructions` |
+| `CkTabsRepository` | `devices`, `orders`, `hasActiveOrder`, `account`, `inbox`, `unreadCount`, `markRead`, `markAllRead`, `search`, `recentSearches` |
+| `CkOffersRepository` | `list`, `one`, `fromLink`, `applyLinkBonus`, `reprice`, `remove` |
+| `CkWalletRepository` | `wallet`, `payout`, `referral`, `withdraw` |
+| `CkSupportRepository` | `requestCallback`, `requests`, `chats`, `startChat`, `chatInfo` |
+| `CkHomeRepository` | `load` |
+| `CkSystemRepository` | `appSwitches`, `notifyMeInArea` |
+
+`estimate` gives the "up to" price before login. `quote` gives the exact price after the OTP.
+
+## Ria and support chat
+
+| Class | Main functions |
+| --- | --- |
+| `CkRiaChat` | `start`, `send`, `retry`, `retryConnection`, `newChat`, `continueArchived`, `resume` |
+| `CkSupportChat` | `start`, `sendText`, `choose`, `attach`, `retry`, `confirmSlot`, `endChat`, `submitRating` |
+| `CkSupportHours` | `isOpen` tells whether a person is available now. `slots` lists the next callback times |
+
+## Live pickup tracking
+
+Files are in `lib/live_tracking`.
+
+| Part | Job |
+| --- | --- |
+| `TrackingApi` | Reads the tracking state and route |
+| `TrackingSocket` | Receives live location updates |
+| `PickupLiveActivity` | iPhone Live Activity. Switched off since 11 December 2026 |
+| `PickupTrackingNotification` | Tracking notification on the lock screen. Switched off since 11 December 2026 |
+| `CkWatchSync.pushOrders` | Sends active orders to the watch |
+
+## Shared services
+
+| Service | Job |
+| --- | --- |
+| `AuthToken` | Loads, saves and clears the login token |
+| `PrefsService` | Saved preferences, ready before the first screen |
+| `PushNotificationService` | Notification taps and routing |
+| `FcmTokenService` | Gets the push token and keeps trying if it fails. Changes it on logout |
+| `CkDeepLinks`, `handleDeepLink` | Open the right page from a link |
+| `UpdateService` | Remote Config update check: none, optional or required |
+| `PlayImmediateUpdateService` | Google Play update on Android |
+| `MaintenanceService` | Decides when to show the maintenance screen |
+| `LeadAttributionService` | Campaign data that goes with a lead |
+| `CreatorAttributionService` | Creator installs, logins, quotes and orders |
+| `CrashReportingService` | Crash reports, screen names and notes |
+| `AnalyticsService` | Analytics events |
+| `MapsReady.ensure()` | Must finish before a map is shown |

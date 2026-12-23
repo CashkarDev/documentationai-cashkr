@@ -1,0 +1,118 @@
+---
+title: Vendor App Architecture
+description: Folder structure, startup steps, network rules, stored data and native code of the Cashkr Vendor App.
+---
+
+The Vendor App is a Flutter app that uses GetX for state and navigation. Cashboys use the same app with fewer features.
+
+## Folders in `lib`
+
+| Folder | What it holds |
+| --- | --- |
+| `ui` | Screens. The main groups are `order_flow`, `vendor_shell`, `more`, `wallet`, `team`, `cashboy`, `chat`, `merchandise`, `attendance` and `score` |
+| `controllers` | GetX controllers that load data and keep screen state |
+| `services` | Logic without a screen: order flow, notifications, tracking, storage, sessions |
+| `apiendpoints` | `BaseApiService`, the endpoint list and request interceptors |
+| `podo` | Response models |
+| `design` | The design system: colours, text styles and `Ck` components |
+| `modules/defect_lens` | Guided device photo capture |
+| `utility` | Small helpers: safe navigation, parsing, camera, dates |
+| `widgets` | Shared and older widgets |
+| `l10n` | Text in 11 languages |
+| `Routes`, `bindings` | Route table and GetX bindings |
+
+Some plugins are kept as patched copies in `packages/`: `camera_android_camerax`, `get`, `get_storage`, `google_maps_flutter_android`, `phonepe_payment_sdk` and `scaled_app`. Re-apply the patches when you upgrade one of them.
+
+## Startup
+
+`main()` in `lib/main.dart` must always reach `runApp`, even if a step fails. Each early step runs inside `_bootStep`, which limits how long it can take.
+
+<Steps>
+
+<Step title="Before the first frame">
+
+Loads `.env`, local storage and the device key. Registers the connectivity controller, app controllers and attendance service.
+
+</Step>
+
+<Step title="Firebase starts in parallel">
+
+`ensureFirebaseReady()` runs without blocking the app. Errors that happen earlier are queued and sent to Crashlytics once it is ready.
+
+</Step>
+
+<Step title="runApp">
+
+The app is drawn. Less important plugins are registered little by little after this.
+
+</Step>
+
+<Step title="After the first frame">
+
+`_warmUpAfterFirstFrame()` starts attendance, prepares the request headers, retries Firebase if needed, asks for notification permission and, about 3 seconds later, prepares the camera.
+
+</Step>
+
+</Steps>
+
+`firebaseMessagingBackgroundHandler` handles pushes when the app is in the background. It shows order, chat and other notifications.
+
+## Network rules
+
+All normal API calls go through `BaseApiService` in `lib/apiendpoints/base_api_service.dart`. It has `get`, `post`, `put`, `patch` and `delete`.
+
+| Rule | Value |
+| --- | --- |
+| Connect and receive timeout | 30 seconds |
+| Send timeout | 60 seconds |
+| Retry | GET only, up to 2 more times, after 0.5 and 1.5 seconds |
+| Offline | The request waits up to 60 seconds for internet, then fails with "No Internet Connection" |
+
+POST, PUT, PATCH and DELETE are never retried automatically, because that could repeat an order action.
+
+| Interceptor | Job |
+| --- | --- |
+| `OnlineGateInterceptor` | Holds requests while the phone is offline and updates the online status |
+| `PerfHttpInterceptor`, `ApiPerfInterceptor` | Measure request time |
+| `_TransientRetryInterceptor` | Applies the retry rule above |
+| `ApiTraceInterceptor` | Traces requests |
+
+When the server ends the session, `SessionExpiryHandler` logs the vendor out.
+
+## Data kept on the phone
+
+| Store | What it keeps | Why |
+| --- | --- | --- |
+| `AuthStorage` | Login session | Read by headers and role checks |
+| `CompletionDraftStore` | Signature, ID photos, device photos, amount, IMEI and bill photo of an unfinished order | The vendor can resume after the app closes |
+| `PendingPayoutStore` | A UPI or bank payout that was started but not finished | The payment screen can open again. Entries go stale after 30 days |
+| `DeviceImagesStore` | Orders whose 6 device photos are uploaded | Photos are not asked again |
+| `RequoteCount` | Number of requotes sent, for the last 50 orders | Shown on the order |
+| `LastTabStore` | Whether the vendor left the app on booked or active orders | Reopens that tab within 3 hours |
+| `TrainingProgressStore` | Training video progress | Removed when the app is uninstalled |
+
+`TempFileSweeper` runs about 20 seconds after startup and removes old temporary files. It deletes only known file names, so proof photos of open orders are safe.
+
+## Native code
+
+**Android** (`android/app/src/main/kotlin`)
+
+| File | Job |
+| --- | --- |
+| `PickupTrackingService.kt` | Shares the vendor's location during a pickup |
+| `PickupArrival.kt`, `PickupPip.kt` | Arrived action and the small floating map window |
+| `CashKrMessagingService.kt` | Receives pushes |
+| `FrameEncoder.kt` | Turns camera frames into photos |
+| `SelfieFaceCheck.kt` | Face check for selfies. Not used for the inspection selfie now |
+| `PhoneNumberHint.kt`, `SmsUserConsent.kt` | Help with the phone number and the OTP |
+| `StagedPluginRegistrar.kt` | Registers plugins in stages for a faster start |
+| `CrashReporter.kt` | Reports native errors |
+
+**iOS** (`ios/Runner`): `AppDelegate.swift` and `NativeChannels.swift`.
+
+## Errors and crash reports
+
+- `CrashContext.note` adds a step to the crash log.
+- `CrashContext.reportCaught` reports an error that the app handled.
+- Offline, TLS and similar phone problems are noted but not reported as crashes.
+- `userSafeMessage` turns a technical error into text that is safe to show.

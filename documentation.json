@@ -1589,6 +1589,41 @@
                 "title": "Tech Team Standup",
                 "path": "tech-team---standup-meet",
                 "icon": "users"
+              },
+              {
+                "title": "Mobile Apps Code Overview",
+                "path": "mobile-apps-code/overview",
+                "icon": "code"
+              },
+              {
+                "title": "Vendor App Architecture",
+                "path": "mobile-apps-code/vendor-app-architecture",
+                "icon": "layers"
+              },
+              {
+                "title": "Vendor App Functions",
+                "path": "mobile-apps-code/vendor-app-functions",
+                "icon": "list"
+              },
+              {
+                "title": "Customer App Architecture",
+                "path": "mobile-apps-code/customer-app-architecture",
+                "icon": "layers"
+              },
+              {
+                "title": "Customer App Functions",
+                "path": "mobile-apps-code/customer-app-functions",
+                "icon": "list"
+              },
+              {
+                "title": "API Paths Used by the Apps",
+                "path": "mobile-apps-code/app-api-paths",
+                "icon": "link"
+              },
+              {
+                "title": "Build and Release Scripts",
+                "path": "mobile-apps-code/build-and-release-scripts",
+                "icon": "package"
               }
             ]
           },

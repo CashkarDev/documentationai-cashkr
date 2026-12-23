@@ -1,0 +1,74 @@
+---
+title: Build and Release Scripts
+description: Scripts used to build, check and debug releases of the Vendor App and Customer App.
+---
+
+Always make release builds with the script of that app. A plain `flutter build` does not keep the files needed to read crash reports. For the release process itself, see [App Release Management](/app-release-management).
+
+## Vendor App
+
+Run these from the project root.
+
+| Command | What it does |
+| --- | --- |
+| `tools/build_release.sh` | Builds the Android App Bundle for Google Play |
+| `tools/build_release.sh apk` | Builds an APK instead |
+| `tools/check_env_secrets.sh` | Stops the build if a server secret is in `.env`. The release script runs it first |
+| `tools/symbolize.sh` | Turns a scrambled crash trace into file names and lines |
+| `tools/measure_startup.sh`, `tools/perfetto_startup.sh` | Measure app start time |
+| `tools/add_l10n.py` | Adds text to the language files |
+| `testlab/run_robo.sh` | Runs a robot test on Firebase Test Lab |
+
+## Customer App
+
+| Command | What it does |
+| --- | --- |
+| `scripts/build_release.sh` | Builds the Android App Bundle and the iOS IPA |
+| `scripts/build_release.sh android` | Android only |
+| `scripts/build_release.sh ios` | iOS only |
+| `scripts/build_wear.sh` | Builds the Wear OS app |
+| `scripts/check_env_secrets.sh` | Checks `.env` for server secrets |
+| `scripts/check_getx_lookups.sh` | Checks GetX lookups in the code |
+| `scripts/verify_ios_archive.sh` | Checks the iOS archive |
+| `scripts/set_ios_app_icon.sh` | Sets the iOS app icon |
+| `scripts/measure_startup.sh` | Measures app start time |
+
+## Before a release build
+
+<Steps>
+
+<Step title="Set the version">
+
+Raise the version and build number in `pubspec.yaml`. The Customer App keeps its iOS build number separately in the Xcode project.
+
+</Step>
+
+<Step title="Check the API address">
+
+The app must point to the production API.
+
+</Step>
+
+<Step title="Run the release script">
+
+Use the script above, not `flutter build`.
+
+</Step>
+
+<Step title="Back up the symbols">
+
+Both scripts save the crash symbols in `~/CashKrSymbols`, in a folder named after the version. Back up that folder. Crash reports of that version cannot be read without it.
+
+</Step>
+
+</Steps>
+
+<Callout kind="alert">
+
+Upload the App Bundle to Google Play, not an APK. Never commit signing keys or passwords.
+
+</Callout>
+
+## Wear OS version numbers
+
+The Customer App's watch app uses the phone app's build number plus 1,000,000. This keeps the two builds separate in Google Play.

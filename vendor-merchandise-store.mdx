@@ -52,7 +52,6 @@ Opening a product shows:
 - Stock status: *In stock · ships from CashKr warehouse*, *Only N left, order soon*, or *This variation is currently out of stock*.
 - **Color** and **Size** choices when the product has variations.
 - A **Quantity** stepper. Some products are sold in packs or have a minimum quantity. The stepper moves in pack steps and shows `Packs N · Q pcs`. The quantity cannot go above stock or the per-product maximum (*Max N per product*).
-- **Check delivery**: enter a pincode to see if CashKr delivers there and the expected delivery time.
 - Trust notes: secure online payment, free delivery to your shop, CashKr quality assured.
 - **Description** with **Read more** / **Show less**.
 
@@ -75,7 +74,7 @@ Store orders ship to a **saved address**. In checkout, tap **Change** to open **
 
 - Pick an address with **Deliver here**, or **Set as default**, **Edit** or **Remove** one.
 - **Add new address**: mobile number, pincode, house or shop number, area and street, nearby landmark, city, state. Save it as **Home**, **Shop**, **Warehouse** or **Other**, and optionally make it the default. **Use my current location** fills the form from GPS.
-- The pincode is checked for delivery: *Delivery available* with an estimate, or *We don't deliver to {pincode} yet.*
+- The courier pincode check is switched off for now (since 19 December 2026), so the app does not say in advance whether a pincode is deliverable.
 
 ## Checkout and payment
 
@@ -83,13 +82,13 @@ Store orders ship to a **saved address**. In checkout, tap **Change** to open **
 
 <Step title="Review the order" icon="clipboard-list">
 
-**Pay for your order** shows the **Deliver to** address (with delivery availability), the **Items** (quantity can still be changed), and the **Order summary**: Subtotal, Discount, Delivery (currently **Free**) and **You pay**. **Invoice and contact info** shows the billing address and lets the vendor set the contact email used for the invoice and payment.
+**Pay for your order** shows the **Deliver to** address, the **Items** (quantity can still be changed), and the **Order summary**: Subtotal, Discount, Delivery (currently **Free**) and **You pay**. **Invoice and contact info** shows the billing address and lets the vendor set the contact email used for the invoice and payment.
 
 </Step>
 
 <Step title="Pay" icon="credit-card">
 
-Tap **Pay ₹amount**. The button is disabled when the cart is empty, no address is chosen, or the address is not deliverable. All amounts are calculated on the server.
+Tap **Pay ₹amount**. The button is disabled when the cart is empty or no address is chosen. All amounts are calculated on the server.
 
 PhonePe is the default payment method. The backend can switch an order to **Razorpay**, for example when PhonePe fails. The app then shows a **Pay with another method** dialog with the order total, any convenience fee and the amount payable. The vendor can accept it or cancel and keep the cart.
 
@@ -113,7 +112,7 @@ If payment fails or is cancelled, the order is **not placed** and the cart stays
 
 <Callout kind="info">
 
-If the app closes during payment, check **My orders**. The server settles the final status.
+If the server has a problem right after the payment, the app says the payment is **still being confirmed** and does not show it as failed. Do not pay again. If the app closes during payment, check **My orders**. The server settles the final status.
 
 </Callout>
 
@@ -129,9 +128,13 @@ If the app closes during payment, check **My orders**. The server settles the fi
 | **Delivered** | Delivered. |
 | **Cancelled** | Cancelled. |
 
-**Order detail** shows the order number (copy), placed date and expected arrival, the items with quantities, the price summary, the payment mode and the delivery address. It also has an **Invoice** download (not for cancelled orders) and **Track shipment**.
+The courier status is shown separately on the order: for example **Returning to Sender**, **Shipment Cancelled**, **Delivery Failed** or **Lost or Damaged**.
 
-**Track shipment** shows the tracking ID (tap to copy), the courier, the expected or actual delivery date, a timeline (Order placed → Packed → Shipped → Out for delivery → Delivered), **Courier updates**, and **Open courier tracking**. Before pickup it says *We're packing your order. Tracking starts once the courier picks it up.* It also shows when a parcel is being returned to the sender or the shipment was cancelled.
+**Order detail** shows the order number (copy), placed date and expected arrival, the items with quantities, the price summary, the payment mode and the delivery address. It also has an **Invoice** download (not for cancelled orders).
+
+A shipment card on the order shows the courier status, the courier name and the tracking ID (tap to copy). Before pickup it says *We're packing your order. Tracking starts once the courier picks it up.* A note explains what to do when a delivery fails, a parcel is lost or damaged, or it is being returned.
+
+**Track** opens the courier's own tracking page in the browser. It is hidden on cancelled orders. The in-app tracking page with a timeline is in the code but switched off.
 
 <Callout kind="alert">
 
@@ -150,7 +153,8 @@ Vendors **cannot cancel** a store order from the app. The cancel button is hidde
 | Merchandise not in Account | Store feature is off in app config | Ask the admin team whether the store is enabled |
 | Add button missing / Out of stock | Product or variation has no stock | Pick another variation or wait for restock |
 | Quantity won't increase | Stock, pack size or per-product maximum reached | Stay within the limit shown |
-| Pay button disabled | No address chosen, or the pincode is not deliverable | Add or choose a deliverable address |
+| Pay button disabled | Cart is empty or no address chosen | Add or choose an address |
+| Payment "still being confirmed" | The server had a problem after the payment | Do not pay again. Check **My orders** in a few minutes |
 | "Pay with another method" dialog | Backend switched the order to Razorpay | Review the total and fee, then continue or cancel |
 | Payment failed | Payment cancelled or declined | **Try again**. Any debited amount is refunded automatically |
 | Need to cancel | Not possible in the app | Contact support |

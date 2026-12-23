@@ -336,7 +336,7 @@ One pickup is for one device. See [Sell Device Flow](/sell-device-flow---custome
 
 - Asked after booking on the **How should we pay you?** page: UPI, bank account, cash, or Amazon Pay gift card when eligible
 
-- Nothing is pre-selected; for orders of ₹2 lakh or more, bank is selected and cash and gift card are turned off
+- Nothing is pre-selected; for orders of ₹2 lakh or more, bank is selected and gift card is turned off. Cash is turned off from ₹3 lakh
 
 - One UPI ID and one bank account are saved under Account → Payment methods
 
@@ -344,7 +344,7 @@ One pickup is for one device. See [Sell Device Flow](/sell-device-flow---custome
 
 ### 4.10 Order Confirmation & Tracking
 
-**Statuses the customer sees:** Booked, On the way, Inspecting, New offer, Kept, Coming back, Paying, Paid, Cancelled
+**Statuses the customer sees:** Booked, On the way, Inspecting, Coming back, Paying, Paid, Cancelled
 
 **Key Rules:**
 
@@ -352,7 +352,9 @@ One pickup is for one device. See [Sell Device Flow](/sell-device-flow---custome
 
 - Chat with Cashboy: after a Cashboy is assigned
 
-- Live map and New offer (accept or keep the phone) need backend routes that were missing on production on 19 December 2026. See [Order Confirmation & Tracking](/order-confirmation-tracking)
+- If the price changes at the door, the partner asks the customer in person. Accepting or declining a new price in the app is switched off since 23 December 2026
+
+- Live map needs backend routes that were missing on production on 19 December 2026. See [Order Confirmation & Tracking](/order-confirmation-tracking)
 
 - Lead OTP sent to customer's WhatsApp on order confirmation
 

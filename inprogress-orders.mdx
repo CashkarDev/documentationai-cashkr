@@ -10,7 +10,7 @@ In Progress orders are pickup orders the vendor has accepted (unlocked) and is s
 In the current Vendor App these orders live in the **Orders** tab of the bottom bar, split into two lists:
 
 - **Booked** — accepted orders that are not yet out for pickup.
-- **Active** — orders that are out for pickup, being inspected, waiting on a new price, or waiting on payment.
+- **Active** — orders that are out for pickup, being inspected, or waiting on payment.
 
 In Progress only contains orders that are being handled by the vendor or their assigned Cashboys (agents), not new leads or finished history.
 
@@ -42,7 +42,7 @@ The **Orders** tab has five sub-tabs. Each shows a count, and **Issues** turns r
 | --- | --- |
 | **New** | Orders you can accept. |
 | **Booked** | Accepted orders not yet out for pickup, grouped by pickup day (for example TODAY, TOMORROW). |
-| **Active** | Orders that are out for pickup, under inspection, waiting for the customer to check a new price, or waiting on payment. |
+| **Active** | Orders that are out for pickup, under inspection, requoted, or waiting on payment. |
 | **Done** | Orders completed or failed in the last 7 days. |
 | **Issues** | Failed orders that are **Under review**. |
 
@@ -99,7 +99,7 @@ Tapping an order opens the order page, titled **Order #{id}** with the device an
 
 <Step title="Pickup card" icon="calendar">
 
-- **Pickup Slot** with the day and time. Tap **Change** to move the pickup. While the order is out for pickup, use the **Reschedule** button in the bottom bar instead. See [Reschedule](/reschedule).
+- **Pickup Slot** with the day and time. Tap **Reschedule** on the row to move the pickup. While the order is out for pickup, use the **Reschedule** button in the bottom bar instead. See [Reschedule](/reschedule).
 - Vendors also see the **Cashboy row** (see below).
 
 </Step>
@@ -112,20 +112,17 @@ A checklist that shows where the order is:
 2. **Out for pickup** — *"Address and live location turn on"*
 3. **Reach and enter inspection code**
 4. **Selfie, 6 photos, inspection**
-5. **Final price**
-6. **Pay and finish**
+5. **Final price** — *"Same price, or a new one the customer agrees to"*
+6. **Pay and finish** — *"ID, payment, signature"*
 
 </Step>
 
 <Step title="Price card" icon="indian-rupee">
 
-**Customer price**, **Credits paid**, and the link **See what the customer told us**, which opens the customer's answers about the device.
-
-</Step>
-
-<Step title="Order activity" icon="history">
-
-**Order activity** — *"Everything that happened on this order"*. See [Order activity](#order-activity).
+- **Customer price**, the BuyBack bonus when there is one, and **Credits paid**.
+- **Requotes Sent** — how many times this order was requoted. Shown only after a requote.
+- **See what the customer told us** opens the customer's answers about the device.
+- **Order activity** opens the full history of the order. See [Order activity](#order-activity).
 
 </Step>
 
@@ -139,18 +136,18 @@ The bottom bar changes as the order moves forward:
 
 | Order stage | Buttons |
 | --- | --- |
-| Not called yet | **Call Customer** |
+| Not called yet | **Call Customer**, plus **Fail** once any call result has been saved |
 | Call made, result not saved | **Call** and **Save Call Result** |
-| Call result saved | **Fail**, **Call** and **Out for Pickup** |
+| Call result is **Pickup Confirmed** | **Fail**, **Call** and **Out for Pickup** |
 | Out for pickup, using the App Map | **Fail**, **Reschedule**, **Call** and **App Map** (the **Arrived** slider is on the map) |
 | Out for pickup, using Google Maps | **Fail**, **Reschedule**, **Call** and the **Arrived** slider |
 | Arrived, code not entered yet | **Fail**, **Reschedule**, **Call** and **Enter Inspection Code** |
-| Code verified | **Fail**, **Call** and **Inspect Device** |
-| Device photos done, or a new price given | **Fail**, **Call** and **Complete** |
+| Code verified | **Fail**, **Requote**, **Call** and **Complete** |
+| Requoted | **Fail**, **Requote Again**, **Call** and **Complete** |
 
 <Callout kind="info">
 
-There is no separate **New price** button. A new price is sent from the **Final Price** screen after **Inspect Device** or **Complete**. See [Requote Order](/requote-order).
+**Requote** changes the price from your inspection answers. **Complete** starts finishing the order: customer ID, final price, payment, signature. See [Requote Order](/requote-order) and [Complete](/complete).
 
 **Fail** does not appear until a call result has been saved. Before that, the only way forward is to call the customer and save what happened. See [Call Disposition](/call-disposition) and [Out for Pickup or Fail](/out-for-pickup-or-fail).
 
@@ -186,7 +183,7 @@ While a Cashboy is assigned and the order is still unlocked, the app keeps check
 <Callout kind="info">
 
 - Only orders **accepted by the vendor** appear under **Booked** or **Active**.
-- Every order must have a **saved call result** before **Out for pickup** or **Fail** is offered.
+- Every order must have a **saved call result** before **Fail** is offered. **Out for pickup** needs the result **Pickup Confirmed**.
 - The full customer address, the maps and live location only turn on **after Out for pickup**.
 - Out for pickup needs location set to **Allow all the time** on Android, and **While Using the App** with Precise Location on iPhone.
 - Cashboy visibility depends on vendor assignment; unassigned orders do not appear in a Cashboy's list.

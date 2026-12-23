@@ -1,0 +1,95 @@
+---
+title: Mobile Apps Code Overview
+description: How the Vendor App and Customer App code is organised, what they share, and which features are switched on or off in code.
+---
+
+This section is for developers. It explains how the code of both apps is organised and what the main functions do. For screens and business rules, use the [Vendor App](/using-the-vendor-app-login-dashboard-order-unlocking) and [Customer App](/customer-app-overview) sections.
+
+<Callout kind="info">
+
+These pages match Vendor App **2.6.18 (113)** and Customer App **3.2.79 (140)**, as of 23 December 2026. If a page and the code disagree, the code is right. Please update the page.
+
+</Callout>
+
+## The two apps
+
+| | Vendor App | Customer App |
+| --- | --- | --- |
+| Framework | Flutter | Flutter |
+| State and routing | GetX | GetX, plus an own layer in `lib/cred` |
+| Design system | `lib/design`, classes start with `Ck` | `lib/cred/design`, classes start with `Ck` |
+| Languages | 11 | 10 |
+| Platforms | Android, iOS | Android, iOS. Wear OS and Apple Watch apps are in the code |
+| Network client | Dio, through `BaseApiService` | Dio, through `BaseApiService` |
+
+## Pages in this section
+
+<Columns cols={2}>
+
+<Card title="Vendor app architecture" href="/mobile-apps-code/vendor-app-architecture">
+
+Folders, startup, network rules and stored data.
+
+</Card>
+
+<Card title="Vendor app functions" href="/mobile-apps-code/vendor-app-functions">
+
+Order flow, services, helpers and what each function does.
+
+</Card>
+
+<Card title="Customer app architecture" href="/mobile-apps-code/customer-app-architecture">
+
+Folders, startup, network rules and data sources.
+
+</Card>
+
+<Card title="Customer app functions" href="/mobile-apps-code/customer-app-functions">
+
+Sell flow, booking flow, repositories and services.
+
+</Card>
+
+<Card title="API paths used by the apps" href="/mobile-apps-code/app-api-paths">
+
+Which backend paths each app calls.
+
+</Card>
+
+<Card title="Build and release scripts" href="/mobile-apps-code/build-and-release-scripts">
+
+Release builds, crash symbols and helper tools.
+
+</Card>
+
+</Columns>
+
+## Feature switches
+
+Some features are written in the code but turned off. Check this table before you describe a feature as live.
+
+### Vendor App
+
+| Switch | Value | Effect |
+| --- | --- | --- |
+| `RequoteOfferGate.customerApproval` | off | The vendor does not wait for the customer to accept a new price in their app |
+| `_questionFlowOn` in `lib/ui/requote.dart` | off | Requote uses the step-by-step screens, not one question per page |
+| `CompletionCode.enabled` | off | No second customer code at completion |
+| `ShiprocketService.pincodeCheckEnabled` | off | The merchandise store does not check the PIN code with the courier |
+| `AppIconService.scheduleEnabled` | off | The app icon does not change on a schedule |
+| `CashboyPhoneVerify` | on | A new Cashboy's number is verified by OTP |
+
+### Customer App
+
+| Switch | Value | Effect |
+| --- | --- | --- |
+| `ckRequoteApproval` | off | The customer is not asked to accept a new price in the app |
+| `CkFlag` list in `lib/cred/ck_flags.dart` | off by default | Growth features, each controlled by a Remote Config key |
+
+The `CkFlag` keys are `g1_drawer_cleanout`, `g2_refer_earn_v2`, `g3_trust_pack`, `g4_rewards`, `g5_price_watch`, `g6_society_day`, `g7_gift_card_payout`, `g8_festive`, `g9_upgrade_hub`, `g11_stores` and `g13_voice_quote`. A flag is off when Remote Config has no value for it.
+
+## Rules for both apps
+
+- Never put server secrets in the app or in its `.env` file. The release scripts check this.
+- Every new text goes into all language files, not only English.
+- Build a shared service or widget once and reuse it. Do not copy it per page.

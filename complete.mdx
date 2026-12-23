@@ -8,13 +8,19 @@ description: Start the inspection with the customer's code and a selfie, inspect
 Complete is the successful end of the vendor In Progress workflow. It runs from the moment you meet the customer to the **Order done** screen:
 
 1. Enter the customer's **inspection code** and take a **selfie**.
-2. **Inspect the device** — 6 side photos, with an optional device checklist.
-3. Confirm the **Final price** (same price, or [Requote](/requote-order)).
-4. **Customer ID** — front and back photos of a government ID *(Step 1 of 3 to finish)*.
+2. **Inspect the device** — 6 side photos, with an optional device checklist. If the device is different, [Requote](/requote-order).
+3. Tap **Complete** and add the **Customer ID** — front and back photos of a government ID *(Step 1 of 3 to finish)*.
+4. Check the **Final Price**, or enter a higher price you agreed with the customer.
 5. **Pay customer** — amount, payment method, IMEI and bill photo *(Step 2 of 3)*.
 6. **Signature and finish** — the customer signs and you tap **Finish order** *(Step 3 of 3)*.
 
 When you finish, the order moves to Completed across the Vendor App, Customer App/Website and Admin Panel, and payout processing starts.
+
+<Callout kind="info">
+
+Updated 23 December 2026. New order of steps: the photo camera opens right after the code, **Requote** and **Complete** are on the order screen, and Final Price comes after Customer ID.
+
+</Callout>
 
 <Callout kind="info">
 
@@ -31,8 +37,8 @@ The bottom bar of an In Progress order changes with its stage:
 | Ready for pickup | **Fail**, **Call**, **Out for Pickup** |
 | Out for pickup | **Fail**, **Reschedule**, **Call**, then **App Map** or the **Arrived** slider |
 | Arrived | **Fail**, **Reschedule**, **Call**, **Enter Inspection Code** |
-| Inspection started | **Fail**, **Call**, **Inspect Device** |
-| Device photos done, or requoted | **Fail**, **Call**, **Complete** |
+| Inspection started | **Fail**, **Requote**, **Call**, **Complete** |
+| Requoted | **Fail**, **Requote Again**, **Call**, **Complete** |
 
 The **Steps** card on the order shows the same journey: Call customer → Out for pickup → Reach and enter inspection code → Selfie, 6 photos, inspection → Final price → Pay and finish.
 
@@ -63,8 +69,9 @@ The **Steps** card on the order shows the same journey: Call customer → Out fo
 
 - If the code is wrong you see *"That code is not right. Check it with the customer and try again."*; on network problems, *"Could not verify right now. Check your internet and try again."*
 - When the code is accepted, the inspection starts and the **inspection timer** begins. *"Need more time? Ask for an extension with a reason."* See [Inspection Timer](/inspection-timer).
-- The device checklist may be offered: **Check the device now?** with **Open checklist**, **Skip for now** and **Do not show this again**. It is optional and mainly shown to vendors who have not completed an order yet. Turn it on or off from **Account → Device Checking Guide → Checklist Popup**.
-- The app then goes to **Inspect Device**.
+- The camera then opens for the **6 device photos**. See [Inspect the device](#inspect-the-device).
+- After the photos you are back on the order. The device checklist may be offered: **Check the device now?** with **Open checklist**, **Skip for now** and **Do not show this again**. It is optional and mainly shown to vendors who have not completed an order yet. Turn it on or off from **Account → Device Checking Guide → Checklist Popup**.
+- The checklist is not offered again when you come back to an inspection you already started.
 
 </Step>
 
@@ -78,11 +85,17 @@ Once the inspection has started, the order's cashboy can no longer be changed �
 
 ## Inspect the device
 
-The **Inspect Device** screen asks for one thing:
+**Device photos (6 sides)** — front, back, top, bottom, left and right. One camera session takes the sides one after another; after each shot you save and move to the next side. If you leave part-way, it resumes from the next side that is still missing.
 
-- **Device photos (6 sides)** — Front, back, top, bottom, left and right. Tapping it opens one camera session that captures the sides one after another; after each shot you save and move to the next side. If you leave part-way, it resumes from the next side that is still missing. *"Photos are saved with the order. They protect you if the customer later says the device was different."*
+If you skipped the photos, **Requote** and **Complete** ask for them first. After the photos, tap **Complete** again to go on. A requoted order does not need them to complete.
 
-**Continue to Price** stays disabled until all 6 photos are added.
+Device, ID and requote photos are uploaded in their original quality, so defects stay readable.
+
+Then compare the device with **See what the customer told us** on the order, and choose:
+
+- **Complete** — the device matches, or you agreed a higher price with the customer.
+- **Requote** — the condition is different and the price should change. See [Requote Order](/requote-order).
+- **Fail** — the deal is not happening. See [Out for Pickup or Fail](/out-for-pickup-or-fail).
 
 <Callout kind="info">
 
@@ -92,14 +105,18 @@ The inspection checklist is a guide and does not block the order. It opens from 
 
 ## Confirm the final price
 
-The **Final Price** screen asks *"Is the price the same?"* and offers two choices:
+**Final Price** opens after Customer ID. It shows the price the customer was quoted and, after a requote, the latest requote price (**Requote 1**, **Requote 2** and so on).
 
-- **Same as customer said** — shows the customer price: *"The device matches what the customer told us. You pay this after the customer's ID and signature."* Tap **Continue with ₹X** to start finishing the order.
-- **Send new price** — tap **Answer what is different** to start a [Requote](/requote-order).
+- The amount is filled in with the order price, including any BuyBack bonus. *"If you agreed a different price with the customer, enter it here."*
+- You can enter a **higher** amount. A green label shows how much it is above the order price.
+- You cannot enter a **lower** amount. To lower the price, go back and use **Requote**.
+- If the amount is more than 1.5 times the order price, the app asks you to confirm it. If it looks like the bonus was added twice, the app asks which amount is right.
+- **Amazon gift card** orders: once the gift card bonus is applied, the amount is fixed and cannot be edited.
+- Tap **Complete at ₹X**. *"You pay ₹X. The customer signs for this order, and the final price is saved with it."*
 
-After a requote the question becomes *"Keep this price?"* with **Keep This Price** and **Send New Price**.
+The amount is saved on the phone for this order, so it is still there if you leave and come back.
 
-If the order was requoted, the customer must accept the new price first. When you start finishing, the app checks the customer's answer and shows the waiting screen if it is still open (see [Requote Order](/requote-order#customer-approval-of-the-new-price)).
+The app does not wait for the customer to accept a new price on their phone. See [Requote Order](/requote-order#customer-approval-of-the-new-price).
 
 ## Finish the order
 
@@ -110,13 +127,13 @@ If the order was requoted, the customer must accept the new price first. When yo
 - **Photo of a government ID** — Aadhaar, PAN, driving licence or voter ID, in the seller's name. Needed to finish every order.
 - Tap **Add front** and **Add back**. **See a good example** shows what a good ID photo looks like (whole card in frame, sharp, no glare).
 - If the 6 device photos are not done yet, the **Device photos (6 sides)** row is shown here too. Requoted orders do not need the 6 side photos.
-- Tap **Continue**.
+- Tap **Continue**. The [Final Price](#confirm-the-final-price) page opens, then Pay customer.
 
 </Step>
 
 <Step title="Pay customer (Step 2 of 3)" icon="wallet">
 
-- **Amount to pay** — at least the customer price (including any BuyBack bonus shown as *"Includes ₹X BuyBack bonus"*).
+- **Amount to pay** — filled in from Final Price. If you agreed a higher price it says *"Final price. It was ₹X, +₹Y agreed with the customer."* It must be at least the customer price (including any BuyBack bonus shown as *"Includes ₹X BuyBack bonus"*).
   - Below the minimum: *"Amount too low — Pay at least ₹X."*
   - Much higher than the price: **Check the amount** asks you to confirm or **Fix amount**.
   - If the amount looks like it adds the bonus twice, you are asked whether to keep it or use the correct amount.
@@ -196,7 +213,7 @@ Key business rules on completion:
 
 - Completion **triggers the payout queue** for the order.
 - The order status changes to **Completed** in the Vendor App, Customer App/website and Admin Panel.
-- A requoted order cannot be completed while the customer's approval is pending, declined or expired; the server rejects it and the app shows the waiting screen.
+- A requoted order does not wait for approval in the Customer App (switched off since 23 December 2026).
 - For **Amazon Gift Card** orders, completion triggers gift card issuance instead of a cash/UPI/bank payout.
 
 </Callout>
@@ -229,10 +246,12 @@ If errors persist, keep the order In Progress and escalate to support with full 
 
 <Callout kind="tip">
 
-- Inspection code → selfie (no face check; it is switched off in the code) → inspection timer starts → Inspect device.
-- Continue to Price is blocked until the 6 photos are done (non-requoted orders). The checklist never blocks it.
-- Same price → Customer ID → Pay customer → (UPI/Bank payout + screenshot) → Signature → Finish order → Order done.
-- Requoted orders: completion is gated by the customer's offer status; a 409 on submit opens the waiting screen and resubmits after acceptance.
+- Inspection code → selfie (no face check; it is switched off in the code) → inspection timer starts → 6 device photos → order screen → checklist popup (first visit only).
+- **Complete** is blocked until the 6 photos are done (non-requoted orders). The checklist never blocks it.
+- Complete → Customer ID → Final Price → Pay customer → (UPI/Bank payout + screenshot) → Signature → Finish order → Order done.
+- Final Price: lower than the order price is refused, 1.5 times or more asks for confirmation, gift card orders with the bonus applied are read-only.
+- Requoted orders complete without a waiting screen while `RequoteOfferGate.customerApproval` is `false`.
+- `InspectDevicePage` and `PriceChoicePage` are still in the code but no button opens them.
 - App restart mid-completion shows the resume popup once per session; Start over keeps already-uploaded device photos.
 - Completed and failed orders clear the saved draft and payout state.
 - Fail paths must not trigger the payout queue or the completion credit deduction.

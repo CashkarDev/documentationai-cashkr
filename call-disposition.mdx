@@ -56,7 +56,7 @@ Choose **Connected** or **Not connected**, then one reason chip. **Save** stays 
 
 <Step title="Save" icon="save">
 
-Tap **Save**. The sheet closes, the order refreshes, and the next actions (**Fail** and **Out for pickup**) appear. If saving fails, the error is shown inside the sheet and the order stays locked.
+Tap **Save**. The sheet closes, the order refreshes, and the next actions appear. **Fail** appears after any saved result. **Out for pickup** appears only after **Pickup Confirmed**. If saving fails, the error is shown inside the sheet and the order stays locked.
 
 </Step>
 
@@ -68,11 +68,12 @@ Tap **Save**. The sheet closes, the order refreshes, and the next actions (**Fai
 | --- | --- | --- |
 | **Connected** | **Pickup Confirmed** | Out for Pickup and Fail become available. |
 | **Connected** | **Reschedule Pickup** | The **Move the Pickup** sheet opens straight away. See [Reschedule](/reschedule). |
-| **Connected** | **Wants to cancel / Not interested** | Saved as a result only. The vendor then uses **Fail** with the right reason. |
-| **Connected** | **Call Back Later**, **Customer Not at Location**, **Device Not Ready**, **Wants Higher Price**, **Already Sold Elsewhere**, **Wrong Device or Details**, **Address Issue** | Saved; Out for Pickup and Fail become available. |
-| **Not Connected** | **Ringing / No Answer**, **Switched Off**, **Not reachable / Out of coverage**, **Busy / Call Rejected**, **Wrong / Invalid Number**, **Call Disconnected** | Saved; Out for Pickup and Fail become available. |
+| **Connected** | **Wants to cancel / Not interested** | Saved, then the **Fail** sheet opens with **Not interested in selling** already picked. |
+| **Connected** | **Already Sold Elsewhere** | Saved, then the **Fail** sheet opens with **Sold the device elsewhere** already picked. |
+| **Connected** | **Call Back Later**, **Customer Not at Location**, **Device Not Ready**, **Wants Higher Price**, **Wrong Device or Details**, **Address Issue** | Saved. The order shows **Fail** and **Call Customer**. Call again and save **Pickup Confirmed** to go out for pickup. |
+| **Not Connected** | **Ringing / No Answer**, **Switched Off**, **Not reachable / Out of coverage**, **Busy / Call Rejected**, **Wrong / Invalid Number**, **Call Disconnected** | Saved. The order shows **Fail** and **Call Customer**. Call again later. |
 
-Saving a reason never fails or cancels the order by itself.
+Saving a reason never fails or cancels the order by itself. The order closes only when the vendor finishes the **Fail** sheet. Closing that sheet leaves the order open with the result saved.
 
 The value sent to the backend is the outcome and a short reason together. The sent value can differ from the label on screen:
 
@@ -94,7 +95,8 @@ The other reasons are sent with the same words as the label.
 
 <Callout kind="info">
 
-- A call result must be saved before **Out for pickup** or **Fail** is shown.
+- A call result must be saved before **Fail** is shown.
+- **Out for pickup** needs the result **Pickup Confirmed**.
 - Every call before Out for pickup needs a new result.
 - No result is asked for after Out for pickup.
 - **Connected → Reschedule Pickup** opens the reschedule sheet directly.
@@ -104,6 +106,7 @@ The other reasons are sent with the same words as the label.
 After a call result is saved:
 
 - The next actions unlock on the order page.
+- The call labels (call due, or result not saved) show in the Cashboy's order list as well as the vendor's.
 - The backend stores the result against the order, and it shows in the order's **Order activity** and in Admin activity logs.
 
 <Callout kind="info">
@@ -126,8 +129,9 @@ The record then shows in the Admin Panel order activity log and in reachability/
 ## Common states and errors
 
 - **Save is greyed out** — both an outcome and a reason must be picked.
-- **Save fails** — the error shows inside the sheet; the order stays at **Save call result**. Retry when the connection is back.
-- **Out for pickup / Fail missing** — the call result has not been saved yet.
+- **Save fails** — the error shows inside the sheet; the order stays at **Save call result**. Retry when the connection is back. A reply that says the save was not successful is treated as a failure, and technical server text is replaced with a simple message.
+- **Fail missing** — no call result has been saved yet.
+- **Out for pickup missing** — the last saved result is not **Pickup Confirmed**. Call again and save the new result.
 
 ## Developer and tester notes
 
@@ -135,6 +139,8 @@ The record then shows in the Admin Panel order activity log and in reachability/
 
 - Verify each option sends the expected `Outcome-Reason` value, as listed in the table above.
 - Verify **Connected → Reschedule Pickup** opens the Move the Pickup sheet.
+- Verify **Wants to cancel / Not interested** and **Already Sold Elsewhere** open the Fail sheet with the right reason picked.
+- Verify **Out for pickup** stays hidden for every result except **Pickup Confirmed**.
 - Verify calling after Out for pickup does not ask for a result.
 - Verify the result appears in Order activity and the Admin activity log.
 

@@ -1,13 +1,19 @@
 ---
 title: Requote Order
-description: Change the offered price after on-site inspection when device condition differs from the original answers, wait for the customer to approve it, and continue to completion or failure.
+description: Change the offered price after on-site inspection when device condition differs from the original answers, agree it with the customer in person, and continue to completion or failure.
 ---
 
 ## Overview
 
 Requote lets you change the offered price after inspecting the device, when the actual condition does not match the answers the customer gave while booking.
 
-Use Requote when the customer still wants to sell, but the inspection shows a different age, screen, body, working or accessory condition that affects the price. You answer a short set of questions about the device, take photos of each problem, and CashKr works out the new price from your answers. The customer then has to accept the new price on their phone before you can finish the order.
+Use Requote when the customer still wants to sell, but the inspection shows a different age, screen, body, working or accessory condition that affects the price. You answer a short set of questions about the device, take photos of each problem, and CashKr works out the new price from your answers. Show the customer the new price and ask them in person. If they agree, finish the order. If they do not, fail it.
+
+<Callout kind="info">
+
+Updated 23 December 2026. The app no longer waits for the customer to accept the new price on their phone. See [Customer approval](#customer-approval-of-the-new-price).
+
+</Callout>
 
 ## When you can requote (prerequisites)
 
@@ -15,11 +21,17 @@ The requote option appears only after the inspection has started.
 
 - The order is marked **Out for Pickup** (see [Out for Pickup or Fail](/out-for-pickup-or-fail)).
 - You have reached the customer, entered the 4-digit **inspection code** and taken your **selfie** (see [Complete](/complete#start-the-inspection)).
-- The order screen now shows **Fail**, **Call** and **Inspect Device** at the bottom.
+- The order screen now shows **Fail**, **Requote**, **Call** and **Complete** at the bottom.
 
-Requote starts from the **Final Price** screen: tap **Inspect Device**, take the 6 device photos, tap **Continue to Price**, choose **Send New Price** and tap **Answer What Is Different**. Once the photos are done, **Complete** on the order screen opens Final Price directly. There is no separate New price button on the order screen.
+Tap **Requote** on the order screen. If the 6 device photos are missing, the app takes them first, then opens the questions. After a requote the button reads **Requote Again**, and you can requote more than once.
 
-If the device matches what the customer said, do not requote. Choose **Same as customer said** on the Final price screen and go to [Complete](/complete).
+If the device matches what the customer said, do not requote. Tap **Complete** and follow [Complete](/complete).
+
+<Callout kind="tip">
+
+To pay **more** than the app's price, you do not need a requote. Enter the agreed amount on the **Final Price** page. See [Complete](/complete#confirm-the-final-price).
+
+</Callout>
 
 ## Which devices can be requoted
 
@@ -27,7 +39,7 @@ The step-by-step requote covers **Mobile, Tablet, Mac, Laptop, Watch, Headphone,
 
 <Callout kind="alert">
 
-A newer version with **one question per page** and a **Check Your Answers** review is in the code but is switched off. Vendors see the step wizard described below.
+A newer version with **one question per page**, a **Check Your Answers** review and a **Requote Price** page (shows the new price before it is sent) is in the code but is switched off. Vendors see the step wizard described below.
 
 </Callout>
 
@@ -35,11 +47,10 @@ A newer version with **one question per page** and a **Check Your Answers** revi
 
 <Steps>
 
-<Step title="Open the Final price screen" icon="play-circle">
+<Step title="Tap Requote on the order" icon="play-circle">
 
-- The **Final Price** screen asks *"Is the price the same?"* with two choices: **Same as Customer Said** and **Send New Price**. After an earlier requote it asks *"Keep this price?"* with **Keep This Price** and **Send New Price**.
-- **Send new price** shows the customer's original price (**Customer price was**) and explains: *"Answer a few questions about the device and add photos of each problem. CashKr works out the new price from your answers."*
-- Tap **Answer what is different**.
+- On the order screen tap **Requote** (or **Requote Again**).
+- If the 6 device photos are not done, the camera opens for them first. If you leave before all 6 are taken, the requote does not open.
 
 </Step>
 
@@ -97,43 +108,37 @@ The starting (base) price for the device is fixed by CashKr's backend; your answ
 
 ## Customer approval of the new price
 
-After a requote, the customer must accept the new price on their own phone. The app checks this for you:
+Ask the customer in person. The app does not wait for an answer on the customer's phone.
 
-- When you come back to the order shortly after sending a requote, and whenever you try to finish the order, the app looks up the customer's answer.
-- While the customer has not answered, the **New price** waiting screen opens: **Waiting for the customer** — *"The new price has been sent to the customer. Ask them to accept it on their phone."* It shows the new price and an **Expires In** countdown, and checks every 5 seconds. **What Can Happen** explains the three results: **They Agree**, **They Say No** ("The order fails, not at your fault") and **The Offer Runs Out**.
-- **Move the Pickup** on this screen moves the visit to another day. See [Reschedule](/reschedule).
-- If the server has no offer for the customer, the app shows **Customer Has Not Got the New Price**. Ask the customer in person, then use **Customer Agreed, Finish Order** if they accept.
+| Customer's answer | What to do |
+| --- | --- |
+| **Agrees** | Tap **Complete** and finish the order. See [Complete](/complete). |
+| **Does not agree** | Tap **Fail** and pick **New price not accepted**. See [Fail After Requote](/fail-after-requote). |
+| **Something else is different** | Tap **Requote Again** and answer the questions again. |
+| **Wants another day** | Use **Reschedule** on the Pickup Slot row. See [Reschedule](/reschedule). |
 
-What happens next depends on the customer:
+<Callout kind="alert">
 
-| Customer's answer | What you see | What to do |
-| --- | --- | --- |
-| **Accepts** | The screen closes; *"Price accepted — The customer accepted the new price. You can finish the order now."* | Continue to [Complete](/complete). |
-| **Declines** | **Customer said no. Order cancelled** — CashKr has cancelled the order. | Tap **Close**. Return the device to the customer. **You do not need to fail the order.** |
-| **Does not answer in time** | **The offer expired** — *"Ask them what they want to do."* | Pick one of the three buttons below. |
+**Approval on the customer's phone is built but switched off** in both apps since 23 December 2026. This includes the *Waiting for the customer* screen, the countdown, the New offer page in the Customer App and the automatic cancel when the customer declines. The code is kept so it can be turned on in a later release.
 
-When the offer expires:
-
-- **Customer agreed, finish at ₹X** — continue to completion at the new price.
-- **Customer said no** — go back to the order, tap **Fail** and pick **New price not accepted** (see [Fail After Requote](/fail-after-requote)).
-- **Customer wants a different price** — go back, choose **Send New Price** on the Final Price screen again, then finish at that price.
-
-If you try to submit completion while an offer is still open, the server refuses it and the app opens this same waiting screen; once the customer accepts, the completion is sent again automatically.
+</Callout>
 
 ## After the requote
 
 Once the order is requoted:
 
-- The order's **Steps** jump to **Pay and finish**, and the bottom buttons change to **Fail**, **Call** and **Complete**.
+- The order's **Steps** jump to **Pay and finish**, and the bottom buttons are **Fail**, **Requote Again**, **Call** and **Complete**.
+- The Price card shows **Requotes Sent** with the number of requotes on this order.
+- The [Final Price](/complete#confirm-the-final-price) page shows the customer's first price and the latest requote price.
 - The **Cashboy** row is no longer shown on the order. Cashboy assignment is locked once the inspection has started.
-- The 6 device side photos are not required for requoted orders; the issue photos from the requote replace them.
-- Continue with [Complete](/complete) if the customer accepted, or [Fail After Requote](/fail-after-requote) if they did not.
+- **Complete** does not ask for the 6 device side photos on a requoted order. **Requote** and **Requote Again** ask for them if they are missing.
+- Continue with [Complete](/complete) if the customer agreed, or [Fail After Requote](/fail-after-requote) if they did not.
 
 ## What data is updated in a requote
 
 - **Condition answers** replace the previous answers for the order.
 - **Issue photos** taken during the requote are stored as visual proof.
-- **Revised price** becomes the active offer for the order and is shown to the customer for approval.
+- **Revised price** becomes the price of the order and the minimum you can pay.
 
 These updates are stored against the same lead and are visible in the Admin Panel and the customer views.
 
@@ -143,20 +148,20 @@ These updates are stored against the same lead and are visible in the Admin Pane
   - The order record shows updated pricing (Quoted Price, Requote Price) and condition details.
   - The Activity Timeline shows a **REQUOTED** event.
 - **Customer App / Website**
-  - The customer sees the new price and must accept or decline it before the vendor can finish.
+  - The customer sees the old and new price on their order. They do not accept or decline it in the app for now.
 
 ## Common states and errors
 
-- **Cannot find where to send a new price**
-  - The inspection code must be verified first. Then open **Inspect Device** or **Complete** and choose **Send New Price** on the Final Price screen.
+- **Requote button is not on the order**
+  - The inspection code must be verified first. **Requote** appears after that.
 - **Couldn't load requote questions**
   - The questions or laptop specs failed to load. Tap retry; check the internet connection.
 - **Incomplete Questions**
   - A Yes / No question has no answer. Answer all of them to continue.
 - **Customer disputes the revised price**
   - Show the issue photos. If they still refuse, use [Fail After Requote](/fail-after-requote).
-- **Customer says they never got the new price**
-  - Keep the waiting screen open; it refreshes every 5 seconds. If it expires, ask the customer and pick the matching button.
+- **Customer says they never got a message to accept the price**
+  - That is expected. Approval in the app is off for now. Show them the new price and ask in person.
 
 ## Developer and tester notes
 
@@ -168,7 +173,10 @@ For QA, confirm these behaviours:
 - Every Yes / No question needs an answer before the wizard continues.
 - Every screen/body/working problem requires its photos before the flow continues.
 - The iPhone SIM question appears only for models that have both SIM-tray and eSIM-only variants.
-- After **Submit**, the waiting screen appears on return to the order and before completion; accepted → completion continues, declined → order cancelled with no fail needed, expired → three choices.
-- A completion attempt while the offer is pending is refused by the server and opens the waiting screen.
+- After **Submit**, the order opens again with **Requote Again** and **Complete**. No waiting screen appears.
+- **Requotes Sent** goes up by one after each requote.
+- **Complete** goes to Customer ID without asking about the new price.
+
+In code: the switch is `RequoteOfferGate.customerApproval` in `lib/services/order_flow/requote_offer.dart`. While it is `false`, `beforeComplete` always allows completion and `onConflict` does not open the waiting page, so a 409 from the server is shown as a normal error. The one-question-per-page flow is `_questionFlowOn` in `lib/ui/requote.dart`.
 
 </Callout>

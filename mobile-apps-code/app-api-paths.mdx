@@ -1,0 +1,134 @@
+---
+title: API Paths Used by the Apps
+description: Backend paths called by the Vendor App and Customer App, grouped by feature.
+---
+
+Paths are relative to the API base URL. `:id` stands for an order or item ID. This page shows which app uses which path. For request and response details, use the Backend section.
+
+<Callout kind="info">
+
+The Vendor App list is in `lib/apiendpoints/baseapi_endpoints.dart`. The Customer App lists are in `lib/service/api_endpoints.dart` and in the repositories in `lib/cred/data`.
+
+</Callout>
+
+<Tabs>
+
+<Tab title="Vendor App">
+
+### Login and account
+
+| Path | Used for |
+| --- | --- |
+| `otp/sendotptovendor` | Send login OTP |
+| `otp/verifyotpforvendor` | Verify login OTP |
+| `otp/logoutOtherDevice` | Log out the other phone |
+| `user/getVendor`, `user/getAgent` | Vendor or Cashboy profile |
+| `terms&condition/current`, `terms&condition/accept` | Partner agreement |
+| `user/account-deletion/request`, `/status`, `/cancel` | Delete account |
+| `setFirebaseId` | Save the push token |
+| `vendor/app-config` | App settings from the server |
+
+### Orders
+
+| Path | Used for |
+| --- | --- |
+| `order/available` | New orders |
+| `order/lock` | Accept an order |
+| `order/inProgress` | Booked and active orders |
+| `order/details` | Order details |
+| `order/activity` | Order history |
+| `order/setCallRequest` | Call request status |
+| `order/updateVendorLeadStatus` | Update the order status |
+| `order/reschedule` | Move the pickup |
+| `outForPickup` | Out for Pickup |
+| `orders/:id/route` | Route to the customer |
+| `orders/:id/arrived` | Arrived |
+| `orders/:id/resend-code` | Send the inspection code again |
+| `otp/lead/verify` | Verify the inspection code |
+| `order/inspection/extend` | Extend the inspection time |
+| `evaluateDevice` | Calculate a requote price |
+| `order/requote` | Save the requote |
+| `order/complete` | Complete, and list completed orders |
+| `order/failed` | Fail, and list failed orders |
+| `giftcard/options`, `order/:id/giftcard-status` | Gift card payment |
+| `reviews/vendor`, `reviews/cashboy` | Pickup rating |
+
+### Team, wallet and more
+
+| Path | Used for |
+| --- | --- |
+| `getMyAgents`, `cashboy/assign`, `cashboy/remove` | Cashboys |
+| `attendance/punch-in`, `/punch-out`, `/heartbeat`, `/status`, `/team` | Attendance |
+| `vendor/creditLogs`, `vendor/creditTransactions` | Credits |
+| `vendor/invoices/creditPurchases`, `vendor/invoices/order/pdf` | Invoices |
+| `vendor/stats`, `vendor/leaderboard` | Score and leaderboard |
+| `vendor/trainingVideos` | Training Hub |
+| `vendor/stories` | Stories |
+| `vendor/notifications`, `/counts`, `/read-all`, `/active` | Notifications |
+| `chat/rooms` | Chat |
+| `issue-report` | Report an issue |
+
+</Tab>
+
+<Tab title="Customer App">
+
+### Login and account
+
+| Path | Used for |
+| --- | --- |
+| `otp/sendotptocustomer`, `otp/verifyotpforcustomer` | Login OTP |
+| `otp/sendEmailVerification`, `otp/confirmEmailVerification` | Email verification |
+| `user/getcustomer`, `user/updateCustomerInfo` | Profile |
+| `user/address` | Addresses |
+| `user/payment` | Saved payment details |
+| `user/change-phone/send-code`, `/verify` | Change phone number |
+| `user/data-export` | Download my data |
+| `user/deleteaccount` | Delete account |
+| `updatefirebaseid` | Save the push token |
+
+### Sell and price
+
+| Path | Used for |
+| --- | --- |
+| `brands`, `series`, `device`, `variants` | Device catalogue |
+| `search`, `search/click` | Device search |
+| `device/identify` | Find this phone's model |
+| `evaluateDevice` | Price from the answers |
+| `lead`, `lead/:id` | Save the quote and place the order |
+| `customer/cart`, `customer/cart/:id/reprice` | Saved offers |
+| `coupon/apply`, `promo/validate`, `influencer/apply` | Codes |
+| `model-request` | Ask for a missing model |
+| `customer/sell-together` | Sell with others |
+
+### Pickup and orders
+
+| Path | Used for |
+| --- | --- |
+| `pincodes`, `search/pincode` | Service area |
+| `lead/pickup-slots` | Pickup slots |
+| `customer/orders` | Orders |
+| `order/reschedule`, `order/reschedule-group` | Move the pickup |
+| `customer/cancel-reasons`, `customer/lead/:id/cancel-request` | Cancel |
+| `customer/lead/:id/address`, `/instructions`, `/receipt`, `/report` | Order details |
+| `orders/:id/tracking`, `orders/:id/tracking/route` | Live tracking |
+| `orders/:id/tracking/live-activity-token` | iPhone Live Activity |
+| `giftcard/options`, `lead/:id/giftcard` | Gift card payout |
+| `reviews/customer` | Rating |
+
+### Wallet, support and app
+
+| Path | Used for |
+| --- | --- |
+| `referral/wallet`, `referral/wallet/withdraw`, `referral/my-code`, `referral/my-referrals` | Wallet and referral |
+| `customer/notifications`, `/unread-count`, `/read-all` | Notifications |
+| `customer/notification-settings` | Notification settings |
+| `customer/callbacks`, `customer/requests` | Callback and support requests |
+| `chat/rooms` | Chat with the partner |
+| `customer/invoices` | Invoices |
+| `customer/app-config` | App settings from the server |
+| `attribution/install`, `attribution/event` | Creator attribution |
+| `notifications/opened` | Notification opens |
+
+</Tab>
+
+</Tabs>

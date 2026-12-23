@@ -5,7 +5,7 @@ description: Decide whether to move an In Progress order to pickup or fail it, i
 
 ## Overview
 
-After the call result is saved, the order page shows **Fail**, **Call** and **Out for Pickup** at the bottom.
+After the call result **Pickup Confirmed** is saved, the order page shows **Fail**, **Call** and **Out for Pickup** at the bottom. After any other result it shows **Fail** and **Call Customer**.
 
 - **Out for pickup** — the vendor (or Cashboy) is leaving for the customer. The full address, directions and live location sharing turn on, and the order moves to **Orders → Active**.
 - **Fail** — the order cannot continue. The vendor picks a reason, takes a selfie (and a photo or signature for some reasons), and the order closes as failed.
@@ -20,7 +20,9 @@ After the call result is saved, the order page shows **Fail**, **Call** and **Ou
 
 1. Open the order from **Orders → Booked**.
 2. Call the customer and **Save call result**. See [Call Disposition](/call-disposition).
-3. **Fail** and **Out for pickup** now appear at the bottom of the order page.
+3. **Fail** appears after any saved result. **Out for pickup** appears after **Pickup Confirmed**.
+
+Saving **Wants to cancel / Not interested** or **Already Sold Elsewhere** opens the Fail sheet straight away with the matching reason picked.
 
 ## Out for Pickup flow
 
@@ -73,7 +75,7 @@ Ride with the **App Map** and slide **Arrived** on it, or switch to **Google Map
 
 <Step title="Enter the inspection code" icon="lock">
 
-The **Inspection code** screen opens: *"Ask {name} for the 4-digit inspection code"*. The customer gets it on email or WhatsApp. A selfie is needed to start. After **Verify code**, the inspection timer starts and the app moves on to **Inspect device**. See [Complete](/complete#start-the-inspection).
+The **Inspection code** screen opens: *"Ask {name} for the 4-digit inspection code"*. The customer gets it on email or WhatsApp. A selfie is needed to start. After **Verify code**, the inspection timer starts and the camera opens for the 6 device photos. See [Complete](/complete#start-the-inspection).
 
 **Enter Inspection Code** appears on the order page only after **Arrived**. If the customer is not available, use **Reschedule** on this screen. See [Reschedule](/reschedule).
 
@@ -81,7 +83,7 @@ The **Inspection code** screen opens: *"Ask {name} for the 4-digit inspection co
 
 <Step title="Finish or give a new price" icon="check-circle">
 
-After the code is verified, the order page shows **Fail**, **Call** and **Inspect Device** (or **Complete** once the device photos are done or a new price was given). See [Requote Order](/requote-order) and [Fail After Requote](/fail-after-requote).
+After the code is verified, the order page shows **Fail**, **Requote**, **Call** and **Complete**. After a requote the button reads **Requote Again**. See [Complete](/complete), [Requote Order](/requote-order) and [Fail After Requote](/fail-after-requote).
 
 </Step>
 
@@ -239,7 +241,11 @@ Delay reasons:
 
 ### Fail button missing
 
-The call result has not been saved yet. See [Call Disposition](/call-disposition).
+No call result has been saved yet. See [Call Disposition](/call-disposition).
+
+### Out for Pickup button missing
+
+The last saved call result is not **Pickup Confirmed**. Call the customer again and save the new result.
 
 ### Status not syncing to Customer App or website
 

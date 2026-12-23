@@ -1,0 +1,105 @@
+---
+title: Customer App Architecture
+description: Folder structure, startup steps, network rules, data sources and native code of the Cashkr Customer App.
+---
+
+The Customer App is a Flutter app that uses GetX. The current design lives in its own layer, `lib/cred`, on top of the older shared services.
+
+## Folders
+
+| Folder | What it holds |
+| --- | --- |
+| `lib/cred/app` | Routes, login gate, deep links, session, theme and app-wide states |
+| `lib/cred/features` | Screens: `account`, `book`, `entry`, `home`, `pickup`, `sell`, `support`, `system`, `tabs`, `wallet` |
+| `lib/cred/logic` | Flow logic without a screen, such as `CkSellFlow` and `CkBookFlow` |
+| `lib/cred/data` | Repositories and models |
+| `lib/cred/design` | Colours, sizes, motion and components |
+| `lib/cred/l10n` | Text in 10 languages, including Hindi in English letters |
+| `lib/live_tracking` | Live pickup tracking |
+| `lib/service` | Shared services: network, tokens, notifications, updates, attribution |
+| `lib/controller` | GetX controllers |
+
+## Startup
+
+`_bootstrap()` in `lib/main.dart` runs each step inside `_guarded`. If a step fails or takes too long, the app still opens.
+
+<Steps>
+
+<Step title="Before runApp">
+
+Loads `.env`, Firebase, App Check, Crashlytics, saved preferences, the device key, the login token, lead attribution and common customer data.
+
+</Step>
+
+<Step title="runApp">
+
+The app is drawn. Deep links and notification taps wait until navigation is ready.
+
+</Step>
+
+<Step title="After runApp">
+
+`_initializeNonCriticalServices()` prepares maps, asks for tracking permission on iOS, starts the Facebook SDK, reads the install referrer, fetches Remote Config, checks for updates and sends waiting notification reports.
+
+</Step>
+
+</Steps>
+
+## Network rules
+
+All normal API calls go through `BaseApiService` in `lib/service/base_api_service.dart`.
+
+| Rule | Value |
+| --- | --- |
+| Connect and receive timeout | 30 seconds |
+| Retry | GET only, once, after 0.9 seconds, and only if the first try failed within 12 seconds |
+| Same GET at the same time | One request is sent and every caller gets its answer |
+| 401 on the customer's own token | The customer is logged out once |
+| 500, 502, 503, 504 | Reported to `MaintenanceService`, which can show the maintenance screen |
+
+POST is never retried, because a repeated POST could place a second order.
+
+## Data sources
+
+Every repository method returns a `CkResult`: `CkOk` with data, or `CkFail` with the reason. Screens do not need a `try` block.
+
+Each repository picks its source through `CkRepoConfig`:
+
+- **Live endpoint**: always calls the API, in debug and release.
+- **Backend not built yet**: shows sample data only in debug and profile builds. A release build returns empty, so the section is hidden or shows its empty state.
+
+For development, `--dart-define=CK_FAKE_REPOS=all` forces sample data and `CK_FAKE_REPOS=none` forces the API. Release builds ignore it.
+
+## App-wide states
+
+| Class | When it covers the app |
+| --- | --- |
+| `CkConnectivityGate` | The phone is offline |
+| `CkServerDownGate` | The backend is down |
+| `CkAppErrorFallback` | A part of a screen failed to draw |
+| `CkLoginGate` | A page needs login. It opens login, then returns to the page |
+
+The page below stays open, so the customer returns to the same place.
+
+## Fresh data
+
+- `CkLive` re-reads the open screen in the background when an order changes, when the app returns to the front, and at a fixed interval while the app is on screen.
+- `CkOrderEvents.changed` tells every open pickup screen that an order changed, for example after a push.
+- `RouteRestore` reopens the last screen if Android closed the app in the background.
+
+## Translations
+
+- Fixed texts are in `lib/cred/l10n`.
+- Sell questions and help articles use hand-made translations in `lib/assets/cred/l10n`.
+- Text from the server is translated on the phone by `CkServerText`.
+
+## Native code
+
+| Part | Job |
+| --- | --- |
+| `OrderNotificationService.kt` | Order notification on Android |
+| `InstallReferrerReader.kt` | Reads which campaign brought the install |
+| `WearBridge.kt` and `android/wear` | Wear OS app. Released separately from the phone app |
+| `ios/CashKrWatch`, `WatchBridge.swift` | Apple Watch app. Built, but not packed into the iPhone app yet |
+| `OrderStatusAttributes.swift` | iPhone Live Activity for the pickup. Switched off since 11 December 2026 |
+| `AppIconSwitcher.kt` | App icon change on Android |

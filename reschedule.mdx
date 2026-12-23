@@ -20,11 +20,10 @@ Reschedule (in the app: **Move the pickup**) changes the pickup day and time slo
 
 There are several ways in, and all open the same **Move the Pickup** sheet:
 
-1. **From the pickup row** — on the order page, **Pickup Slot** has a **Change** link. It is shown except while the order is out for pickup.
+1. **From the pickup row** — on the order page, the **Pickup Slot** row has a **Reschedule** button. It is shown except while the order is out for pickup.
 2. **From the bottom bar** — while the order is **Out for Pickup**, the order page has a **Reschedule** button.
 3. **From the call result** — saving **Connected → Reschedule Pickup** opens the sheet automatically. See [Call Disposition](/call-disposition).
 4. **From "Customer not available today?"** — this line with a **Reschedule** button appears on the Inspection Code screen and in the Fail sheet, so a pickup can be moved instead of failed.
-5. **While waiting for a new price** — the waiting screen has **Move the Pickup**. See [Requote Order](/requote-order).
 
 Rescheduling is not offered once the order is completed or failed, or when a customer payment for it is pending.
 
@@ -112,7 +111,7 @@ Same **Move the pickup** sheet as above.
 
 - Follow the buttons on the order page. In the normal case the order is back at the pickup stage: go **Out for pickup**, reach the customer and slide **Arrived** again.
 - The customer receives a **new inspection code**. The old code no longer applies.
-- After the new code is verified, if a new price was already given or completion steps (customer ID, device photos, signature, etc.) were already saved on this phone, the app **skips the inspection** and continues from where the vendor stopped. Otherwise it goes to **Inspect device** as normal.
+- After the new code is verified, if a new price was already given or completion steps (customer ID, device photos, signature, etc.) were already saved on this phone, the app **skips the inspection** and continues from where the vendor stopped. Otherwise the camera opens for the 6 device photos as normal.
 
 </Step>
 
@@ -133,7 +132,7 @@ Saved completion steps are kept on the vendor's phone per order. If the order is
 
 ## Common states and errors
 
-- **Change link not shown**
+- **Reschedule button not shown on the Pickup Slot row**
   - The order is out for pickup — use the **Reschedule** button in the bottom bar.
   - The order is completed or failed, or a customer payment is pending.
 - **"No pickup slots right now. Try again."** — no day had a free slot. Tap **Try again**.
@@ -163,7 +162,7 @@ How the ops team handles reschedule requests.
 
 <Card title="InProgress Orders" href="/inprogress-orders" icon="loader" cta="Order page">
 
-Where the pickup row and Change link live.
+Where the pickup row and Reschedule button live.
 
 </Card>
 

@@ -1,11 +1,11 @@
 ---
 title: Order Confirmation & Tracking
-description: Orders tab, order statuses, live tracking, Cashboy chat, PIN, new offer at the door, rating, cancel and invoices in the redesigned Customer App.
+description: Orders tab, order statuses, live tracking, Cashboy chat, PIN, price change at the door, rating, cancel and invoices in the redesigned Customer App.
 ---
 
 <Callout kind="info">
 
-Updated 19 December 2026 for the redesigned Customer App.
+Updated 23 December 2026. Accepting or declining a new price in the app is switched off for now. See [New price at the door](#new-price-at-the-door).
 
 </Callout>
 
@@ -28,12 +28,12 @@ The **Booked** page confirms the pickup, asks "Get updates?" (before the phone's
 | **Booked** | Pickup booked, Cashboy not yet on the way |
 | **On the way** | Cashboy is travelling to the customer |
 | **Inspecting** | Cashboy is checking the device |
-| **New offer** | Price changed after inspection; customer must accept or decline |
-| **Kept** | Customer declined the new offer and kept the device |
 | **Coming back** | Cashboy will revisit (fresh PIN shown) |
 | **Paying** | Device picked up, payout in progress |
 | **Paid** | Money sent |
 | **Cancelled** | Order cancelled |
+
+When the Cashboy changes the price, the order stays on **Inspecting** and shows the old and the new price. The statuses **New offer** and **Kept** are built but not used while in-app approval is off.
 
 A fresh, unassigned order can be **Reserved** on the backend; the app treats it as Booked.
 
@@ -54,7 +54,7 @@ The current Vendor App sends the Cashboy's location about every 3.5 seconds whil
 
 <Callout kind="warning">
 
-The tracking and new-offer routes were still missing on **production** on 19 Dec 2026 (404). Live map and Accept / Keep my phone work on stage only until the backend puts them live.
+The tracking routes were still missing on **production** when last checked on 19 Dec 2026 (404). The live map works on stage only until the backend puts them live.
 
 </Callout>
 
@@ -73,14 +73,18 @@ The tracking and new-offer routes were still missing on **production** on 19 Dec
 | **Help** | Any time | Running late, Cashboy didn't come, payment not received |
 | **Sell again** | Failed orders | Searches the same device and starts a new sell |
 
-## New offer at the door
+## New price at the door
 
-If the Cashboy finds the device in a different condition, the customer gets a **new offer** (push `REQUOTE_OFFER`). The app shows the new price with a countdown:
+If the Cashboy finds the device in a different condition, they work out a new price in the Vendor App and **ask the customer in person**. If the customer agrees, the Cashboy finishes the order. If not, the Cashboy closes it and the customer keeps the device.
 
-- **Accept** → pickup continues at the new price.
-- **Keep my phone** → order closes, no charge.
+- The order in the app shows the old price and the new price.
+- The customer does not accept or decline anything in the app, and no new-offer notification is shown.
 
-The backend creates this offer only when the new price is **lower** than the previous one. The photos the Cashboy took are shown with the new price; tapping one opens it full screen.
+<Callout kind="alert">
+
+The **New offer** page (Accept / Keep my phone, with a countdown and the Cashboy's photos) and the `REQUOTE_OFFER` push are built but **switched off** since 23 December 2026, in both the Customer App and the Vendor App. They can return in a later release.
+
+</Callout>
 
 ## Rate your pickup
 
@@ -98,7 +102,7 @@ Tipping the Cashboy is designed but hidden, because the backend (`orders/:id/tip
 
 - Book → order appears at the top of Orders as Booked.
 - Assign from Admin and start the pickup in the Vendor App → order shows On the way and the map appears in the app. Nothing shows on the lock screen.
-- Send a new offer from the Vendor App: accept once, decline once.
+- Requote from the Vendor App: the order shows the old and new price, and no New offer page or notification appears.
 - Cancel with each reason; "The time doesn't work" opens Reschedule.
 - Chat with the Cashboy after assignment.
 - Download the invoice after completion.

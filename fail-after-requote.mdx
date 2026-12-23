@@ -39,12 +39,12 @@ Once the inspection has started (inspection code verified), tapping **Fail** on 
 </Callout>
 
 <Callout kind="warning" collapsed="false">
-  **If the customer declines the new price in their own app, you do not need to fail the order.** CashKr cancels it automatically and the app shows *"Customer said no. Order cancelled"* — tap **Close** and return the device. Use Fail with **New price not accepted** only when the customer refuses in person, for example after the price offer expired. See [Requote Order](/requote-order#customer-approval-of-the-new-price).
+  **If the customer does not agree to the new price, you must fail the order yourself.** Ask them in person, then use **Fail** with **New price not accepted**. Accepting or declining in the Customer App, and the automatic cancel after a decline, are switched off since 23 December 2026. See [Requote Order](/requote-order#customer-approval-of-the-new-price).
 </Callout>
 
 ## When to use it
 
-- The customer refuses the revised price in person (or the offer expired and they said no).
+- The customer refuses the revised price in person.
 - The device is on finance / EMI and cannot be sold.
 - The device is the wrong model or a clone.
 - The customer is no longer interested in selling after the inspection.
@@ -158,7 +158,7 @@ The failed order opens a read-only summary showing **Reason**, **Final quote**, 
 
   - Every fail requires the vendor selfie.
 
-  - When the customer declines the requote in their app, the order is cancelled by CashKr — check that the vendor is not asked to fail it.
+  - No approval screen appears after a requote. A refused price is always closed with **Fail**.
 
   - Verify reason, prices, note, signature and photos are visible in the Admin Panel failed-order views.
 </Callout>

@@ -1,0 +1,150 @@
+---
+title: Vendor App Functions
+description: Reference of the main order flow, service and helper functions in the Vendor App code.
+---
+
+This page lists the functions you are most likely to use or change. The order flow code is in `lib/services/order_flow` and `lib/ui/order_flow`. For the same flow in business words, see [Order Flow – Unlock → Pickup → Payment](/order-flow-unlock-pickup-payment).
+
+## Order flow at a glance
+
+```mermaid
+flowchart TD
+  A[LeadLock.lock] --> B[CustomerCall.start]
+  B --> C[CallOutcome.save]
+  C -->|Pickup Confirmed| D[Out for Pickup]
+  C -->|any result| X[OrderFailEntry.start]
+  D --> E[PickupArrival.mark]
+  E --> F[InspectionStart.verifyWithSelfie]
+  F --> G[DevicePhotoStep.ensure]
+  G --> H[Requote]
+  G --> I[CompletionResume.startComplete]
+  H --> I
+  H --> X
+  I --> J[OrderCompletion.post]
+  J --> K[OrderCompletion.goToSuccess]
+```
+
+The order page is `lib/ui/inprogress_detail_page.dart`. It sends every button to one handler: `_hubOutForPickup`, `_hubDirections`, `_hubMovePickup`, `_hubEnterCode`, `_hubRequote`, `_hubFinish` and `_hubFail`. The layout is in `order_hub_view.dart`.
+
+## Accept and call
+
+| Function | What it does |
+| --- | --- |
+| `LeadLock.lock(leadId)` | Accepts an order. Returns `true` when it worked |
+| `AvailableLeadLoader.load(leadId, deviceType)` | Loads the issue list and full details for a new order |
+| `CustomerCall.start(context, leadId)` | Starts a call to the customer |
+| `MaskedCall.requestDid(leadId)` | Asks the server for the number to dial |
+| `MaskedCall.dial(did)` | Opens the dialer |
+| `CallOutcome.save(leadId, deviceType, status, reason)` | Saves the call result |
+| `CallOutcome.allowsPickup(disposition)` | `true` only for Pickup Confirmed |
+| `CallOutcome.isReschedule(status, reason)` | `true` when the result means a new pickup time |
+| `CallOutcome.failReasonFor(status, reason)` | The fail reason to preselect, if any |
+
+## Pickup and arrival
+
+| Function | What it does |
+| --- | --- |
+| `PickupReschedule.load(lead)` | Gets the available pickup slots |
+| `PickupReschedule.save(lead, date, slot)` | Saves the new date and slot |
+| `RevisitReschedule.allowed(lead)` | Whether the order can be moved after the visit has started |
+| `RevisitReschedule.clearVisitState(leadId)` | Clears saved visit data so the next visit starts fresh |
+| `PickupTracking.start(leadId)` | Starts sharing the vendor's location |
+| `PickupArrival.prepare(leadId, deviceType)` | Remembers the active order and its destination |
+| `PickupArrival.openGoogleMaps(leadId)` | Opens directions in Google Maps |
+| `PickupArrival.mark(context, leadId)` | Marks the vendor as arrived |
+
+## Inspection
+
+| Function | What it does |
+| --- | --- |
+| `InspectionCodeResend` | Sends the inspection code to the customer again |
+| `InspectionCodeTimer.start` / `left` | Waiting time before the next resend |
+| `InspectionStart.takeSelfie(context, leadId)` | Takes the vendor selfie |
+| `InspectionStart.verifyWithSelfie(leadId, code, selfie)` | Checks the code together with the selfie |
+| `InspectionStart.markStarted(leadId)` | Marks the inspection as started on the phone |
+| `DevicePhotoStep.isPending(lead, deviceType)` | Whether the 6 device photos are still needed. They are not needed after a requote |
+| `DevicePhotoStep.ensure(lead, deviceType)` | Opens the photo page if needed. Returns `true` when done |
+| `ReassignOtp.isStale(ids)` | `true` when the order was reassigned after the inspection had started |
+
+## Requote
+
+| Function | What it does |
+| --- | --- |
+| `showRequoteSuccess` | Shows the new price after a requote is sent |
+| `RequoteCount.of(facts)` | How many requotes were sent |
+| `RequoteCount.add(leadId)` | Counts a new requote |
+| `RequoteCount.sync(leadId, events)` | Corrects the count from the server's order activity |
+| `RequoteOfferGate.beforeComplete(leadId)` | Would block completion until the customer accepts. Always `true` now, because customer approval is off |
+
+## Payment and completion
+
+| Function | What it does |
+| --- | --- |
+| `CompletionResume.startComplete(lead, deviceType)` | Starts completion, or asks to continue or reset a saved draft |
+| `IdPhotoCapture.open(context, side)` | Takes the front or back ID photo |
+| `FinalPricePage.openThenPay` | Opens the Final Price page, then the payment page |
+| `PayoutRules.minimumAmount` | The requote price if there is one, otherwise the quoted price |
+| `PayoutRules.minimumWithBonus(method)` | The minimum plus the BuyBack bonus |
+| `PayoutRules.amountLocked(method)` | Whether the amount cannot be edited |
+| `PayoutRules.closingAmountForApi` | The final amount in the form the server expects |
+| `PayoutRules.typoCapFactor` | 1.5. Used to catch an amount typed by mistake |
+| `confirmPayAmount` | Asks the vendor to confirm the amount |
+| `OrderCompletion.post(context, input)` | Sends the finished order |
+| `OrderCompletion.resolveGiftCard(orderId)` | Checks the gift card status |
+| `OrderCompletion.switchPayment(...)` | Moves the vendor to another payment method |
+| `OrderCompletion.clearStores(leadId)` | Removes saved drafts for the order |
+| `OrderCompletion.goToSuccess(leadId)` | Opens the Order done page |
+| `PickupReview.submit(leadId, rating, text)` | Sends the vendor's rating of the pickup |
+
+## Fail
+
+| Function | What it does |
+| --- | --- |
+| `OrderFailEntry.start(context, lead, deviceType)` | Starts the fail flow |
+| `FailReasons.forLead(lead)` | Fail reasons for this order. The list changes after a requote |
+| `FailReasons.noteTooShort(note)` | Checks the length of the note |
+| `FailProof.capture(context, leadId)` | Takes the proof photo |
+| `FailSubmit.submit(context, lead, reason, note, proofPhoto)` | Sends the failed order |
+
+## Account and session
+
+| Function | What it does |
+| --- | --- |
+| `SessionExpiryHandler.onUnauthorized` | Handles an ended session |
+| `DeviceIdentity.current()` | Phone brand and model, used for single-phone login |
+| `OtpBlock.forPhone(phone)` | A saved OTP limit or block for a number |
+| `AccountHoldProbe.check()` | Checks whether the account is on hold |
+| `TermsAcceptance.needsAcceptance(terms)` | Whether a new agreement must be signed |
+| `TermsAcceptance.accept(...)` | Sends the signed agreement |
+
+## Notifications
+
+| Function | What it does |
+| --- | --- |
+| `NotificationRouter.ready()` | Waits until the app can open a page from a notification |
+| `PushDedupe.firstMessage(message)` | `false` when the same push was already handled |
+| `FcmTokenService.syncAfterLogin()` | Sends the push token to the server |
+| `FcmTokenService.revokeOnLogout()` | Removes the push token on logout |
+| `FcmTopicSubscriptions` | Subscribes vendors to announcement topics |
+
+## Helpers to reuse
+
+<Callout kind="tip">
+
+Use these instead of the raw Flutter or GetX call. They prevent crashes we have already fixed.
+
+</Callout>
+
+| Helper | Use it for |
+| --- | --- |
+| `safePop`, `safePush`, `safePushNamed` | Navigation that is safe after a page has closed |
+| `safeShowDialog`, `safeShowModalBottomSheet` | Dialogs and sheets |
+| `appSnackbar` | Messages. Repeated identical messages are dropped |
+| `SingleFlight.run(action)` | Ignores a second tap while the first is still running |
+| `FreshCache` | Keeps a result for a short time and shares a running request |
+| `ListMemo.of(source, compute)` | Avoids sorting or filtering the same list again |
+| `asJsonInt`, `asJsonString`, `asJsonList` | Reading server data without a type crash |
+| `SafeCamera`, `SafeImagePicker` | Camera and gallery |
+| `DeviceMemory.isLowRam()` | `true` on Android phones with 3 GB RAM or less |
+| `hideAppLoader` | Closing the loader. Do not use `Get.back` for this |
+| `WebViewPreflight.ensureReady(where)` | Before opening a PhonePe payment |
